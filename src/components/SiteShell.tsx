@@ -21,6 +21,9 @@ export default function SiteShell({ children }: { children: ReactNode }) {
   const pending = useRef<(() => void) | null>(null);
   const first = useRef(true);
 
+  // Marks the first load as done, so the homepage intro only plays on full page loads.
+  useEffect(() => { window.__sibHydrated = true; }, []);
+
   // Old hash links (socialissuesbubble.org/#about) go to their new URL.
   useEffect(() => {
     if (pathname !== '/' || !location.hash) return;

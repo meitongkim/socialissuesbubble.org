@@ -370,17 +370,18 @@
 .sib-mega__logo svg { color: var(--brand-ink); }
 
 /* ================= Homepage intro: 01. The Bubble Portal ================= */
-.portal { display: none; }
-html[data-portal] .portal {
+/* Plays in full on every homepage load (see BubblePortal.tsx). Pure CSS: no script can cut it short. */
+.portal {
   position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; overflow: hidden;
-  background: #111; color: var(--brand-canvas); cursor: pointer;
+  background: #111; color: var(--brand-canvas); --text: var(--brand-canvas);
   clip-path: circle(150% at 50% 50%);
-  animation: portal-close 900ms cubic-bezier(.76, 0, .24, 1) 1700ms forwards;
+  animation: portal-close 950ms cubic-bezier(.76, 0, .24, 1) 1700ms forwards;
 }
-html[data-portal] body { overflow: hidden; }
+.portal.is-skipping { animation: portal-close 420ms cubic-bezier(.76, 0, .24, 1) forwards; }
 .portal__top, .portal__foot { position: absolute; left: var(--page-margin); right: var(--page-margin); display: flex; justify-content: space-between; align-items: center; gap: 16px; font: 500 12px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
 .portal__top { top: 28px; }
 .portal__foot { bottom: 28px; justify-content: flex-start; }
+.portal__foot span, .portal__skip { white-space: nowrap; }
 .portal__bar { display: block; width: 120px; height: 1px; background: currentColor; transform-origin: left; animation: portal-bar 1700ms linear both; }
 .portal__skip { margin-left: auto; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; padding: 8px 12px; cursor: pointer; }
 .portal__rings { position: absolute; width: min(86vmin, 640px); height: auto; overflow: visible; animation: portal-rings 2600ms cubic-bezier(.2, .7, .2, 1) both; }
@@ -388,31 +389,31 @@ html[data-portal] body { overflow: hidden; }
 .portal__ring--1 { stroke: var(--brand-lilac); animation-delay: 150ms; }
 .portal__ring--2 { stroke: var(--brand-blue); stroke-width: 3; animation-delay: 300ms; }
 .portal__ring--3 { stroke: var(--brand-acid); animation-delay: 450ms; }
-.portal__logo { color: var(--brand-canvas); animation: portal-logo 1700ms cubic-bezier(.2, .7, .2, 1) both; }
+.portal__logo, .portal__logo svg { color: var(--brand-canvas) !important; }
+.portal__logo { animation: portal-logo 1700ms cubic-bezier(.2, .7, .2, 1) both; }
 .portal__logo svg { width: min(46vmin, 320px); height: auto; }
-.portal__line { position: absolute; top: calc(50% + min(26vmin, 190px)); margin: 0; font: 500 12px/1 var(--font-mono); letter-spacing: .3em; text-transform: uppercase; animation: portal-fade 700ms ease 500ms both; text-align: center; padding-inline: 16px; }
-html[data-portal] .main > :not(.portal), html[data-portal] .sib-header { animation: portal-settle 1100ms cubic-bezier(.2, .7, .2, 1) 1750ms both; }
-html[data-portal-skip] .portal { animation: portal-close 420ms cubic-bezier(.76, 0, .24, 1) forwards; }
-html[data-portal-skip] .main > :not(.portal), html[data-portal-skip] .sib-header { animation: portal-settle 600ms cubic-bezier(.2, .7, .2, 1) both; }
-@keyframes portal-close { to { clip-path: circle(0% at 50% 50%); } }
+.portal__line { position: absolute; top: calc(50% + min(43vmin, 320px) + 20px); margin: 0; padding-inline: 16px; text-align: center; font: 500 12px/1 var(--font-mono); letter-spacing: .22em; text-transform: uppercase; animation: portal-fade 700ms ease 500ms both; }
+/* The page settles into place as the portal closes. */
+body:has(.portal) .main > :not(.portal), body:has(.portal) .sib-header { animation: portal-settle 950ms cubic-bezier(.2, .7, .2, 1) 1700ms both; }
+body:has(.portal.is-skipping) .main > :not(.portal), body:has(.portal.is-skipping) .sib-header { animation: portal-settle 420ms cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes portal-close { to { clip-path: circle(0% at 50% 50%); visibility: hidden; } }
 @keyframes portal-draw { to { stroke-dashoffset: 0; } }
 @keyframes portal-rings { from { transform: scale(.82) rotate(-25deg); opacity: 0; } 30% { opacity: 1; } to { transform: scale(1.06) rotate(0); } }
 @keyframes portal-logo { from { opacity: 0; transform: scale(.86); filter: blur(6px); } 45% { opacity: 1; filter: blur(0); } to { transform: scale(1.04); } }
 @keyframes portal-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes portal-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes portal-settle { from { transform: scale(1.04); opacity: .6; } to { transform: none; opacity: 1; } }
+@media (max-width: 520px) { .portal__top span + span { display: none; } .portal__bar { width: 48px; } }
+/* The site-wide reduced-motion rule (sib.css) shortens every animation to ~0; the intro is exempt
+   by design and always plays at full length. */
 @media (prefers-reduced-motion: reduce) {
-  html[data-portal] .portal { clip-path: none; animation: portal-out 500ms ease 1500ms forwards; }
-  html[data-portal-skip] .portal { animation: portal-out 300ms ease forwards; }
-  .portal__rings, .portal__logo, .portal__line, .portal__bar, .portal__ring { animation: none !important; }
-  .portal__ring { stroke-dashoffset: 0; }
-  html[data-portal] .main > :not(.portal), html[data-portal] .sib-header, html[data-portal-skip] .main > :not(.portal), html[data-portal-skip] .sib-header { animation: none !important; }
+  html body .portal { animation-duration: 950ms !important; }
+  html body .portal.is-skipping { animation-duration: 420ms !important; }
+  html body .portal__bar { animation-duration: 1700ms !important; }
+  html body .portal__rings { animation-duration: 2600ms !important; }
+  html body .portal__ring { animation-duration: 1300ms !important; }
+  html body .portal__logo { animation-duration: 1700ms !important; }
+  html body .portal__line { animation-duration: 700ms !important; }
+  html body:has(.portal) .main > :not(.portal), html body:has(.portal) .sib-header { animation-duration: 950ms !important; }
+  html body:has(.portal.is-skipping) .main > :not(.portal), html body:has(.portal.is-skipping) .sib-header { animation-duration: 420ms !important; }
 }
-@keyframes portal-out { to { opacity: 0; visibility: hidden; } }
-@media (max-width: 520px) { .portal__top span + span { display: none; } }
-.portal { --text: var(--brand-canvas); }
-.portal__logo, .portal__logo svg { color: var(--brand-canvas) !important; }
-.portal__logo svg path:not([fill]) { fill: var(--brand-canvas); }
-.portal__line { top: calc(50% + min(43vmin, 320px) + 20px); letter-spacing: .22em; }
-.portal__foot span, .portal__skip { white-space: nowrap; }
-@media (max-width: 520px) { .portal__bar { width: 48px; } }

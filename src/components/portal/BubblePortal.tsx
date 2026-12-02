@@ -1,48 +1,33 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useState } from 'react';
 import SIB_DS from '../../legacy/sib-ds';
 
 /**
  * 01. The Bubble Portal: the homepage intro.
  * The SIB° logo sits inside concentric rings; a circular mask then contracts to reveal the
- * homepage, which settles into place. It plays on every full load of the homepage (not when
- * navigating back to home within the site). Any click or key skips it. With reduced motion
- * the rings appear still and the intro simply fades out.
- * The inline script in the root layout decides before first paint (html[data-portal]), so the
- * homepage never flashes first and visitors who skip it never see it at all.
+ * homepage, which settles into place (about 2.6 seconds).
+ *
+ * It is pure CSS animation on server-rendered markup, so it starts with the first paint and
+ * always plays in full; nothing in the page's scripts can cut it short. Only the Skip button
+ * ends it early. It plays on every full load of the homepage; when a visitor clicks back to
+ * Home from another page (client-side navigation) it is not shown.
  */
 const Logo = (SIB_DS as unknown as { Logo: (p: Record<string, unknown>) => React.ReactElement }).Logo;
-const TOTAL_MS = 2700;
+
+declare global { interface Window { __sibHydrated?: boolean } }
 
 export default function BubblePortal() {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    if (!root.hasAttribute('data-portal')) return;
-    let done = false;
-    const finish = () => {
-      if (done) return;
-      done = true;
-      root.removeAttribute('data-portal');
-      root.removeAttribute('data-portal-skip');
-    };
-    const skip = () => {
-      if (done) return;
-      root.setAttribute('data-portal-skip', '');
-      window.setTimeout(finish, 450);
-    };
-    const t = window.setTimeout(finish, TOTAL_MS);
-    const onKey = (e: KeyboardEvent) => { if (!e.metaKey && !e.ctrlKey) skip(); };
-    window.addEventListener('keydown', onKey);
-    const el = ref.current;
-    el?.addEventListener('click', skip);
-    return () => { window.clearTimeout(t); window.removeEventListener('keydown', onKey); el?.removeEventListener('click', skip); finish(); };
-  }, []);
-
+  // True on the first, server-rendered load; false when Home is reached by in-site navigation.
+  const [show, setShow] = useState(() => typeof window === 'undefined' || !window.__sibHydrated);
+  const [skipping, setSkipping] = useState(false);
+  if (!show) return null;
   return (
-    <div ref={ref} className="portal" aria-hidden="true">
+    <div
+      className={'portal' + (skipping ? ' is-skipping' : '')}
+      aria-hidden="true"
+      onAnimationEnd={(e) => { if (e.target === e.currentTarget) setShow(false); }}
+    >
       <div className="portal__top"><span>SIB° — Digital edition</span><span>01 / Entering</span></div>
       <svg className="portal__rings" viewBox="0 0 600 600">
         <circle className="portal__ring portal__ring--3" cx="300" cy="300" r="280" />
@@ -51,7 +36,10 @@ export default function BubblePortal() {
       </svg>
       <div className="portal__logo"><Logo height={120} decorative tone="reversed-blue" /></div>
       <p className="portal__line">A world of interconnected issues.</p>
-      <div className="portal__foot"><span>Entering the bubble</span><i className="portal__bar" /><button type="button" className="portal__skip">Skip intro</button></div>
+      <div className="portal__foot">
+        <span>Entering the bubble</span><i className="portal__bar" />
+        <button type="button" className="portal__skip" tabIndex={-1} onClick={() => setSkipping(true)}>Skip intro</button>
+      </div>
     </div>
   );
 }

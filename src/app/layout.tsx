@@ -57,10 +57,6 @@ export const viewport: Viewport = {
 // Sets the saved or system theme before first paint, so dark mode never flashes light.
 const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('sib-theme');if(!t){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})();`;
 
-// Decides, before first paint, whether the homepage intro plays: any full page load of "/"
-// (not client-side navigation back to home, and not shared search links). See src/components/portal/BubblePortal.tsx.
-const PORTAL_SCRIPT = `(function(){try{if(location.pathname!=='/'||location.search.indexOf('search=')>-1)return;var d=document.documentElement;d.setAttribute('data-portal','');setTimeout(function(){d.removeAttribute('data-portal');d.removeAttribute('data-portal-skip')},4500)}catch(e){}})();`;
-
 const ORG_JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -77,7 +73,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en-GB" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
-        <script dangerouslySetInnerHTML={{ __html: PORTAL_SCRIPT }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSON_LD) }} />
       </head>
       <body>
