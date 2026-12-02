@@ -18,6 +18,7 @@ import '@fontsource/space-grotesk/700.css';
 
 import '../styles/sib.css';
 import '../styles/hero.css';
+import '../styles/editorial.css';
 import '../styles/base.css';
 
 import SiteShell from '../components/SiteShell';
@@ -56,6 +57,10 @@ export const viewport: Viewport = {
 // Sets the saved or system theme before first paint, so dark mode never flashes light.
 const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('sib-theme');if(!t){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})();`;
 
+// Decides, before first paint, whether the homepage intro plays: direct visit to "/", first time this
+// session, and no reduced-motion preference. See src/components/portal/BubblePortal.tsx.
+const PORTAL_SCRIPT = `(function(){try{if(location.pathname!=='/'||location.search.indexOf('search=')>-1)return;if(sessionStorage.getItem('sib-portal'))return;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.documentElement.setAttribute('data-portal','')}catch(e){}})();`;
+
 const ORG_JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -72,6 +77,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en-GB" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: PORTAL_SCRIPT }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSON_LD) }} />
       </head>
       <body>

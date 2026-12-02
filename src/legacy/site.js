@@ -12,6 +12,9 @@ import { CONTACT, PREVIEW, SOCIAL } from '../lib/site';
 import { REAL_ESSAYS, POLICIES } from '../content/library';
 import { CLUSTERS, CLUSTER_OF, TOPICS, T, ESSAY, PEOPLE, P, PUBS, PB, COVERS, KIND, LINKS } from '../content/catalog';
 import HomeHero from '../components/hero/HomeHero';
+import TopicsAtlas from '../components/topics/TopicsAtlas';
+import { STATIC_PAGES } from '../lib/routes';
+import { TOPIC_DESCRIPTIONS } from '../content/topic-descriptions';
 var __exports = {};
 (function () {
 var h = createElement, S = SIB_DS, F = React.Fragment;
@@ -1034,16 +1037,35 @@ function TeamStructure() {
 }
 function Wrap(p) { return h('div', { className: cx('wrap', p.className), style: p.style }, p.children); }
 function Section(p) { return h('section', { className: cx('sec', p.className), 'aria-labelledby': p.id ? p.id + '-h' : undefined, id: p.anchor }, h(Wrap, null, p.children)); }
+// Compact editorial masthead for every inner page (the homepage keeps the big hero).
+// index: section number shown before the kicker ("02 / …"); tabs: [label, href, current?] links under the masthead.
+var CUR = { page: 'home' };
+function autoCrumbs(p) {
+  var r = CUR, parent = SECTION_OF[r.page], here = STATIC_PAGES[r.page];
+  var label = here && here.title ? here.title : typeof p.title === 'string' ? p.title : p.kicker || '';
+  var items = [{ label: 'Home', href: '#home' }];
+  if (parent && STATIC_PAGES[parent]) items.push({ label: STATIC_PAGES[parent].title, href: '#' + parent });
+  items.push({ label: label });
+  return items;
+}
 function PageHead(p) {
-  return h('header', { className: cx('phead', p.tone && 'phead--' + p.tone, p.toneClass) }, h(Wrap, null,
-    p.crumbs && h(S.Breadcrumbs, { items: p.crumbs }),
-    h('div', { className: cx('phead__row', !p.aside && 'phead__row--solo') },
+  var crumbs = p.crumbs || (p.noCrumbs ? null : autoCrumbs(p));
+  var plain = typeof p.title === 'string' && !p.emphasis;
+  var ends = plain && /[.?!…]$/.test(p.title);
+  var long = plain ? p.title.length > 22 : true;
+  return h('header', { className: cx('phead', 'phead--compact', p.tone && 'phead--' + p.tone, p.toneClass, !p.tone && 'phead--band') }, h(Wrap, null,
+    crumbs && h(S.Breadcrumbs, { items: crumbs }),
+    p.kicker && h('p', { className: 'sib-meta phead__kicker' }, p.index && h('span', { className: 'phead__index' }, p.index + ' / '), p.kicker),
+    h('div', { className: cx('phead__row', !(p.aside || p.intro) && 'phead__row--solo') },
       h('div', { className: 'phead__main' },
         p.art && h('span', { className: 'phead__art', 'aria-hidden': 'true' }, h('img', { src: p.art, alt: '', width: 480, height: 480 })),
-        p.kicker && h('p', { className: 'sib-meta phead__kicker' }, p.kicker),
-        h('h1', { className: cx('phead__title', p.serif && 'is-serif') }, p.title, p.emphasis && ' ', p.emphasis && h('em', null, p.emphasis)),
-        p.intro && h('p', { className: 'phead__intro' }, p.intro)),
-      p.aside && h('div', { className: 'phead__aside' }, p.aside))));
+        h('h1', { className: cx('phead__title', p.serif && 'is-serif', long && 'is-long') }, p.title, p.emphasis && ' ', p.emphasis && h('em', null, p.emphasis), plain && !ends && !p.serif && h('span', { className: 'phead__dot', 'aria-hidden': 'true' }, '.'))),
+      (p.intro || p.aside) && h('div', { className: 'phead__side' },
+        p.intro && h('p', { className: 'phead__intro' }, p.intro),
+        p.aside && h('div', { className: 'phead__aside' }, p.aside)))),
+    p.tabs && h('nav', { className: 'phead__tabs', 'aria-label': p.tabsLabel || 'Sections' }, h(Wrap, null, h('ul', null, p.tabs.map(function (t) {
+      return h('li', { key: t[1] }, h('a', { href: t[1], 'aria-current': t[2] ? 'page' : undefined }, t[0]));
+    })))));
 }
 function SampleNote() { return h('p', { className: 'samplenote sib-meta' }, h('span', { className: 'samplenote__dot', 'aria-hidden': 'true' }), 'Prototype · items marked Sample are illustrative; everything else is real SIB° content'); }
 function TopicChips(p) { return h('ul', { className: 'chips', 'aria-label': p.label || 'Topics' }, p.ids.map(function (id) { return h('li', { key: id }, h(S.Tag, { href: '#topic-' + id }, T[id].label)); })); }
@@ -1175,7 +1197,7 @@ function Archive(p) {
   if (sort === 'old') items = items.slice().reverse();
   if (sort === 'az') items = items.slice().sort(function (a, b) { return a.title.localeCompare(b.title); });
   if (sort === 'short') items = items.slice().sort(function (a, b) { return a.mins - b.mins; });
-  var per = 9, pages = Math.max(1, Math.ceil(items.length / per)), shown = items.slice((page - 1) * per, page * per);
+  var per = p.layout === 'index' ? 20 : 9, pages = Math.max(1, Math.ceil(items.length / per)), shown = items.slice((page - 1) * per, page * per);
   return h(F, null,
     h('div', { className: 'filters' },
       !p.kind && h('div', { className: 'filters__kinds', role: 'group', 'aria-label': 'Publication' }, [['all', 'Everything'], ['research', 'Research'], ['perspectives', 'Perspectives'], ['dialogue', 'Dialogues'], ['podcast', 'Podcast'], ['review', 'The SIB Review']].map(function (k) {
@@ -1186,23 +1208,96 @@ function Archive(p) {
         h('div', { className: 'filters__sort' }, h(S.Dropdown, { label: 'Sort', value: sort, onChange: setSort, items: [{ id: 'new', label: 'Newest first' }, { id: 'old', label: 'Oldest first' }, { id: 'short', label: 'Shortest read' }, { id: 'az', label: 'A–Z' }] }))),
       h('p', { className: 'sib-meta filters__count', 'aria-live': 'polite' }, items.length + (items.length === 1 ? ' publication' : ' publications'))),
     shown.length === 0 ? (kind !== 'all' && !HAS(kind) && !topics.length ? h(S.EmptyState, { title: 'Coming soon.', body: KIND[kind] + ' is a format SIB° is preparing. Nothing is published here yet.', action: { label: 'Help make it', href: '#get-involved' } }) : h(S.EmptyState, { action: { label: 'Clear filters', onClick: function () { setTopics([]); setKind(p.kind || 'all'); } } }))
+      : p.layout === 'index' ? h('ol', { className: 'idx' }, shown.map(IndexRow))
       : h('div', { className: cx('archive', p.layout && 'archive--' + p.layout) }, shown.map(function (x, i) { return card(x, { standfirst: true, ratio: p.ratio || (i === 0 && !p.layout ? '16 / 9' : '4 / 5'), size: i === 0 && !p.layout ? 'l' : 'm', className: i === 0 && !p.layout ? 'archive__lead' : undefined }); })),
     pages > 1 && h(S.Pagination, { page: page, pages: pages, onChange: setPage }));
 }
 
+
+/* ---------------- 03 · page compositions ---------------- */
+function byDate(list) { return list.slice().sort(function (a, b) { return (b.iso || '').localeCompare(a.iso || ''); }); }
+function metaLine(x) { return [authorNames(x), x.date, x.mins ? x.mins + (x.kind === 'podcast' ? ' min listen' : ' min read') : ''].filter(Boolean).join(' · '); }
+// One row in a compact publication index: date, format, title, byline on one line.
+function IndexRow(x) {
+  return h('li', { key: x.id, className: 'idx__row' }, h('a', { href: linkTo(x), className: 'idx__link', 'data-cursor': 'read' },
+    h('span', { className: 'idx__date' }, x.date || ''),
+    h('span', { className: 'idx__kind' }, KIND[x.kind]),
+    h('span', { className: 'idx__title' }, x.title),
+    h('span', { className: 'idx__by' }, [authorNames(x), x.mins ? x.mins + ' min' : ''].filter(Boolean).join(' · '))));
+}
+// Newspaper front: one lead story, two secondary stories.
+function FrontPage() {
+  var all = byDate(PUBS), lead = all[0], second = all.slice(1, 3);
+  if (!lead) return h(S.EmptyState, { title: 'Nothing published yet.', body: 'The first SIB° pieces will appear here.' });
+  return h('div', { className: 'front' },
+    h('div', { className: 'front__lead' }, h('p', { className: 'front__label' }, 'Lead story'), card(lead, { standfirst: true, ratio: '3 / 2', size: 'l', level: 2 })),
+    h('div', { className: 'front__side' }, second.map(function (x, i) {
+      return h('article', { key: x.id, className: 'front__second front__second--' + i },
+        h('p', { className: 'front__kicker' }, KIND[x.kind] + ' · ' + T[x.topics[0]].label),
+        h('h3', { className: 'front__title' }, h('a', { href: linkTo(x), 'data-cursor': 'read' }, x.title)),
+        x.standfirst && h('p', { className: 'front__stand' }, x.standfirst),
+        h('p', { className: 'front__meta' }, metaLine(x)));
+    })));
+}
+// Two essays that share a topic, read side by side.
+function sidePair() {
+  // Skip the lead essay so the pair adds something new.
+  var es = byDate(PUBS.filter(function (x) { return x.kind === 'perspectives'; })).slice(1);
+  for (var i = 0; i < es.length; i++) for (var j = i + 1; j < es.length; j++) {
+    var shared = es[i].topics.filter(function (t) { return es[j].topics.indexOf(t) > -1; });
+    if (shared.length) return { a: es[i], b: es[j], topic: shared[0] };
+  }
+  return es.length > 1 ? { a: es[0], b: es[1], topic: null } : null;
+}
+function EssayColumn(p) {
+  var x = p.item, who = authorsOf(x)[0];
+  return h('article', { className: 'cmp__col cmp__col--' + p.side },
+    h('p', { className: 'cmp__label' }, 'Perspective · ' + (T[x.topics[0]] ? T[x.topics[0]].label : '')),
+    h('h3', { className: 'cmp__title' }, h('a', { href: linkTo(x), 'data-cursor': 'read' }, x.title)),
+    x.standfirst && h('p', { className: 'cmp__stand' }, x.standfirst),
+    who && h('div', { className: 'cmp__who' }, h('span', { className: 'cmp__init', 'aria-hidden': 'true' }, initialsOf(who.name)), h('span', null, h('a', { href: personHref(who.id) }, who.name), h('span', { className: 'cmp__role' }, who.role))),
+    h('p', { className: 'cmp__meta' }, [x.date, x.mins ? x.mins + ' min read' : ''].filter(Boolean).join(' · ')));
+}
 function Publications() {
-  return h(F, null, h(PageHead, { kicker: 'Publications · ' + PUBS.length + (PUBS.length === 1 ? ' piece' : ' pieces'), title: 'Publications', intro: 'Research, essays, conversations, a magazine and a podcast. Five ways of looking at the same connected world.',
-    aside: h('ul', { className: 'publist' }, [['research', 'Research', '#research'], ['perspectives', 'Perspectives', '#perspectives'], ['dialogues', 'Dialogues', '#dialogues'], ['review', 'The SIB Review', '#review'], ['podcast', 'The Bubble Podcast', '#podcast']].map(function (x) { return h('li', { key: x[0] }, h('a', { href: x[2] }, h(S.PublicationLabel, { pub: x[0] }, x[1]), h(S.Icon, { name: 'arrow-right', size: 18 }))); })) }),
-    h(Section, null, h(Archive, null)));
+  return h(F, null, h(PageHead, { index: '01', kicker: 'The editorial desk · ' + PUBS.length + (PUBS.length === 1 ? ' piece' : ' pieces'), title: 'Publications', intro: 'Research, essays, conversations, a magazine and a podcast. Five ways of looking at the same connected world.',
+    tabsLabel: 'Publication formats', tabs: [['All', '#publications', true], ['Perspectives', '#perspectives'], ['Research', '#research'], ['Dialogues', '#dialogues'], ['The SIB Review', '#review'], ['The Bubble Podcast', '#podcast']] }),
+    h(Section, { className: 'sec--tight' }, h(FrontPage, null)),
+    h(Section, { id: 'index', className: 'sec--tight' }, h(S.SectionHeader, { number: '02', title: 'The index', id: 'index-h' }), h(Archive, { layout: 'index' })));
 }
 function ResearchPage() {
-  return h(F, null, h(PageHead, { kicker: 'SIB Research', title: 'Research', intro: 'Structured, evidence-led briefs and explainers. Every finding carries its source, its method and its limits.', tone: 'research' }),
-    h(Section, null, h('div', { className: 'soongrid' }, RESEARCH_FORMATS.map(function (f) { return h(Soon, { key: f[0], img: f[2], title: f[0], body: f[1], level: 'h2' }); })),
-      h('p', { className: 'soon__more' }, 'Want to research with us? ', h('a', { className: 'sib-link', href: '#get-involved' }, 'Join as a researcher'), '.')));
+  var items = byDate(PUBS.filter(function (x) { return x.kind === 'research'; }));
+  return h(F, null, h(PageHead, { index: '04', kicker: 'SIB Research · repository', title: 'Research', intro: 'Structured, evidence-led briefs and explainers. Every finding carries its source, its method and its limits.', tone: 'research' }),
+    h(Section, { className: 'sec--tight' }, h('div', { className: 'repo' },
+      h('aside', { className: 'repo__side', 'aria-label': 'Browse the repository' },
+        h('p', { className: 'repo__h' }, 'Formats'),
+        h('ul', { className: 'repo__facets' }, RESEARCH_FORMATS.map(function (f) { return h('li', { key: f[0] }, h('span', null, f[0]), h('span', { className: 'repo__n' }, items.filter(function (x) { return x.format === f[0]; }).length)); })),
+        h('p', { className: 'repo__h' }, 'Topics'),
+        h(TopicChips, { ids: TOPICS.map(function (t) { return t.id; }).slice(0, 16), label: 'Research topics' })),
+      h('div', { className: 'repo__main' },
+        h('p', { className: 'repo__count sib-meta', 'aria-live': 'polite' }, items.length + (items.length === 1 ? ' entry' : ' entries')),
+        items.length ? h('ol', { className: 'repo__list' }, items.map(function (x) {
+          return h('li', { key: x.id, className: 'repo__entry' },
+            h('p', { className: 'repo__meta' }, [x.format || 'Research brief', x.date].filter(Boolean).join(' · ')),
+            h('h2', { className: 'repo__title' }, h('a', { href: linkTo(x) }, x.title)),
+            x.standfirst && h('p', { className: 'repo__abstract' }, x.standfirst),
+            h('p', { className: 'repo__by' }, authorNames(x)));
+        })) : h(S.EmptyState, { title: 'No research published yet.', body: 'SIB Research is in preparation. Published briefs will be listed here with their abstract, method, date and a ready-made citation.', action: { label: 'Join as a researcher', href: '#get-involved' } }),
+        h('div', { className: 'repo__spec' },
+          h('p', { className: 'repo__h' }, 'Every entry will carry'),
+          h('ul', null, ['An abstract of the question and finding', 'A methodology label and the sources used', 'Publication and update dates', 'Topic tags that link to the Issue Universe', 'A citation you can copy'].map(function (t) { return h('li', { key: t }, t); }))),
+        h('div', { className: 'repo__formats' }, RESEARCH_FORMATS.map(function (f) { return h('div', { key: f[0], className: 'repo__format' }, h('h3', null, f[0]), h('p', null, f[1])); }))))));
 }
 function PerspectivesPage() {
-  return h(F, null, h(PageHead, { kicker: 'SIB Perspectives · Essays', serif: true, title: h(F, null, 'Essays that start from a ', h('span', { style: { whiteSpace: 'nowrap' } }, h('span', { className: 'annot' }, 'person'), ','), ' not a position.'), intro: 'Longform reflections and arguments that sit at the intersection of lived experience and structural critique. These pieces privilege voice, depth, and moral clarity over immediacy or spectacle.', tone: 'perspectives' }),
-    h(Section, null, h(Archive, { kind: 'perspectives', layout: 'essays', ratio: '4 / 5' })));
+  var es = byDate(PUBS.filter(function (x) { return x.kind === 'perspectives'; })), lead = es[0], pair = sidePair();
+  var writers = []; es.forEach(function (x) { authorsOf(x).forEach(function (a) { if (writers.indexOf(a) < 0) writers.push(a); }); });
+  return h(F, null, h(PageHead, { index: '02', kicker: 'SIB Perspectives · Essays', serif: true, title: h(F, null, 'Essays that start from a ', h('span', { style: { whiteSpace: 'nowrap' } }, h('span', { className: 'annot' }, 'person'), ','), ' not a position.'), intro: 'Longform reflections and arguments at the intersection of lived experience and structural critique.', tone: 'perspectives' }),
+    lead && h(Section, { className: 'sec--tight' }, h('div', { className: 'leadbar' }, h('span', null, 'Lead essay'), h('span', null, metaLine(lead))), card(lead, { standfirst: true, ratio: '16 / 9', size: 'l', level: 2 })),
+    pair && h(Section, { className: 'sec--tight' },
+      h(S.SectionHeader, { number: '02', title: 'Side by side', emphasis: pair.topic ? 'on ' + T[pair.topic].label.toLowerCase() : undefined }),
+      h('div', { className: 'cmp' }, h(EssayColumn, { item: pair.a, side: 'a' }), h('span', { className: 'cmp__vs', 'aria-hidden': 'true' }, '&'), h(EssayColumn, { item: pair.b, side: 'b' })),
+      h('p', { className: 'cmp__note' }, h('strong', null, 'Opinion and evidence. '), 'Perspectives are first-person arguments. Each essay links the sources it relies on; for structured evidence, see ', h('a', { className: 'sib-link', href: '#research' }, 'SIB Research'), '.')),
+    h(Section, { className: 'sec--tight' }, h(S.SectionHeader, { number: '03', title: 'All essays' }), h(Archive, { kind: 'perspectives', layout: 'essays', ratio: '4 / 5' })),
+    writers.length > 0 && h(Section, { className: 'sec--tight' }, h(S.SectionHeader, { number: '04', title: 'The writers' }), h('div', { className: 'people3' }, writers.map(function (x) { return h(S.AuthorCard, { key: x.id, name: pname(x), role: x.role, href: personHref(x.id) }); }))));
 }
 function DialoguesPage() {
   return h(F, null, h(PageHead, { kicker: 'SIB Dialogues', serif: true, title: 'Conversations across the bubble', intro: 'Interviews, roundtables and transcripts. We print the question as well as the answer.', tone: 'dialogues' }),
@@ -1210,21 +1305,47 @@ function DialoguesPage() {
       h('p', { className: 'soon__more' }, 'Know someone we should talk to? ', h('a', { className: 'sib-link', href: 'mailto:' + CONTACT.editorial + '?subject=' + encodeURIComponent('Dialogue idea') }, 'Suggest a conversation'), '.')));
 }
 function ReviewPage() {
-  return h(F, null, h(PageHead, { kicker: 'The SIB Review', title: 'The SIB Review', intro: 'A curated digital magazine. Each issue takes one idea and follows it across every topic, with its own art direction.', tone: 'review' }),
-    h(Section, null, h(Soon, { className: 'soon--wide soon--cover', art: h(ReviewCover, { no: '00', title: 'First issue in planning', art: true }), title: 'Issue 00 is in planning', body: REVIEW_BLURB + ' Essays, interviews, art and archives from contributors around the world.', cta: ['Contribute to the first issue', '#get-involved'], level: 'h2' })));
+  var issues = PUBS.filter(function (x) { return x.kind === 'review'; });
+  return h(F, null, h(PageHead, { index: '06', kicker: 'The SIB Review · library', title: 'The SIB Review', intro: 'A curated digital magazine. Each issue takes one idea and follows it across every topic, with its own art direction.', tone: 'review' }),
+    h('section', { className: 'shelf' }, h(Wrap, null,
+      h('div', { className: 'shelf__head' }, h('p', { className: 'shelf__label' }, 'The library'), h('p', { className: 'shelf__count' }, issues.length ? issues.length + ' issues' : 'First issue in planning')),
+      h('ol', { className: 'shelf__row' },
+        h('li', { className: 'shelf__item' }, h(ReviewCover, { no: '00', title: 'First issue in planning', art: true }), h('p', { className: 'shelf__no' }, 'Issue 00'), h('p', { className: 'shelf__state' }, 'In planning')),
+        h('li', { className: 'shelf__item shelf__item--next', 'aria-label': 'Future issues' }, h('div', { className: 'shelf__slot' }, h('span', null, 'Next issues appear here')))))),
+    h(Section, { className: 'sec--tight' }, h('div', { className: 'issue' },
+      h('div', { className: 'issue__main' }, h(S.SectionHeader, { number: '02', title: 'Issue 00', emphasis: 'in planning' }), h('p', { className: 'issue__abstract' }, REVIEW_BLURB + ' Essays, interviews, art and archives from contributors around the world.')),
+      h('dl', { className: 'facts issue__facts' },
+        h('dt', null, 'Contributors'), h('dd', null, 'To be announced with the issue'),
+        h('dt', null, 'Read'), h('dd', null, 'Digital edition at launch'),
+        h('dt', null, 'Download'), h('dd', null, 'PDF edition at launch')),
+      h('div', { className: 'issue__cta' }, h(S.Button, { href: '#get-involved', iconEnd: 'arrow-right' }, 'Contribute to Issue 00')))));
 }
 function PodcastPage() {
-  return h(F, null,
-    h('header', { className: 'podhead' }, h(Wrap, null, h('div', { className: 'podhead__grid' },
-      h('div', { className: 'podhead__art', 'aria-hidden': 'true' }, h('span', { className: 'podhead__ring' }), h('span', { className: 'podhead__wave' }, Array.from({ length: 21 }, function (_, i) { return h('i', { key: i, style: { height: (10 + Math.abs(Math.sin(i * .6)) * 70) + '%' } }); }))),
-      h('div', null, h(S.PublicationLabel, { pub: 'podcast' }), h('h1', { className: 'podhead__title' }, 'The Bubble Podcast'), h('p', { className: 'phead__intro' }, 'Audio-first conversations about the issues that won’t stay in their lanes.'))))),
-    h(Section, null, h(Soon, { className: 'soon--wide', img: '/img/ep-01-800.webp', title: 'Episode 00 is in planning', body: PODCAST_BLURB + ' Every episode will come with a transcript.', cta: ['Host or produce with us', '#get-involved'], level: 'h2' })));
+  var eps = byDate(PUBS.filter(function (x) { return x.kind === 'podcast'; })), feat = eps[0];
+  var bars = Array.from({ length: 48 }, function (_, i) { return 18 + Math.round(Math.abs(Math.sin(i * .55) * Math.cos(i * .23)) * 78); });
+  return h(F, null, h(PageHead, { index: '05', kicker: 'The Bubble Podcast · studio', title: 'The Bubble Podcast', intro: 'Audio-first conversations about the issues that won’t stay in their lanes.' }),
+    h('section', { className: 'studio' }, h(Wrap, null,
+      h('div', { className: 'studio__deck' },
+        h('p', { className: 'studio__label' }, feat ? 'Featured episode' : 'Episode 00 · in planning'),
+        h('h2', { className: 'studio__title' }, feat ? feat.title : 'The first episode is being recorded'),
+        h('div', { className: 'player', role: 'group', 'aria-label': 'Audio player' },
+          h('button', { type: 'button', className: 'player__play', disabled: !feat, 'aria-label': feat ? 'Play' : 'Play (no audio yet)' }, h('svg', { viewBox: '0 0 24 24', width: 28, height: 28, 'aria-hidden': 'true' }, h('path', { d: 'M8 5v14l11-7z', fill: 'currentColor' }))),
+          h('div', { className: 'player__wave', 'aria-hidden': 'true' }, bars.map(function (b, i) { return h('i', { key: i, style: { height: b + '%' } }); })),
+          h('span', { className: 'player__time' }, feat && feat.mins ? '0:00 / ' + feat.mins + ':00' : '--:--')),
+        h('p', { className: 'studio__note' }, feat ? metaLine(feat) : PODCAST_BLURB + ' Every episode will come with a full transcript.')))),
+    h(Section, { className: 'sec--tight' }, h('div', { className: 'studio__grid' },
+      h('div', null, h(S.SectionHeader, { number: '02', title: 'Episode index' }),
+        eps.length ? h('ol', { className: 'idx' }, eps.map(IndexRow)) : h(S.EmptyState, { title: 'No episodes yet.', body: 'Episodes will be listed here with their guests, length, transcript and the research behind them.', action: { label: 'Host or produce with us', href: '#get-involved' } })),
+      h('aside', { className: 'studio__side' },
+        h('p', { className: 'repo__h' }, 'With every episode'),
+        h('ul', null, ['A full transcript', 'Show notes and sources', 'Links to related essays and research', 'Listen on Spotify and YouTube'].map(function (t) { return h('li', { key: t }, t); }))))));
 }
 function TopicsPage() {
-  return h(F, null, h(PageHead, { kicker: 'Topics', title: '16 issues, ', emphasis: 'one map', intro: 'Each topic page gathers every publication tagged with it and shows the topics it connects to.' }),
-    h(Section, null, h('ol', { className: 'topicgrid' }, TOPICS.map(function (t) {
+  return h(F, null, h(PageHead, { index: '03', kicker: 'Topics · knowledge atlas', title: '16 issues, ', emphasis: 'one map', intro: 'Search the atlas, pick an issue and follow its connections to everything SIB° has published.' }),
+    h('section', { className: 'atlas-sec sib-band' }, h(Wrap, null, h(TopicsAtlas, null))),
+    h(Section, { className: 'sec--tight' }, h(S.SectionHeader, { number: '02', title: 'All topics' }), h('ol', { className: 'topicgrid' }, TOPICS.map(function (t) {
       return h('li', { key: t.id }, h('a', { href: '#topic-' + t.id, className: 'topictile tone-' + t.tone, 'data-cursor': 'explore' },
-        h('span', { className: 'topictile__n' }, t.n), h('span', { className: 'topictile__art', 'aria-hidden': 'true' }, h('img', { src: '/img/topic-' + t.id + '.webp', alt: '', loading: 'lazy', width: 480, height: 480 })), h(S.Icon, { name: t.icon, size: 32 }), h('span', { className: 'topictile__name' }, t.label), h('span', { className: 'sib-meta topictile__meta' }, (CLUSTERS.filter(function (c) { return c[0] === t.tone; })[0][1]) + ' · ' + COUNT[t.id] + ' pieces · ' + linked(t.id).length + ' links')));
+        h('span', { className: 'topictile__n' }, t.n), h('span', { className: 'topictile__art', 'aria-hidden': 'true' }, h('img', { src: '/img/topic-' + t.id + '.webp', alt: '', loading: 'lazy', width: 480, height: 480 })), h(S.Icon, { name: t.icon, size: 32 }), h('span', { className: 'topictile__name' }, t.label), h('span', { className: 'sib-meta topictile__meta' }, (CLUSTERS.filter(function (c) { return c[0] === t.tone; })[0][1]) + ' · ' + COUNT[t.id] + (COUNT[t.id] === 1 ? ' piece · ' : ' pieces · ') + linked(t.id).length + (linked(t.id).length === 1 ? ' link' : ' links'))));
     }))));
 }
 function TopicDetail(p) {
@@ -1534,24 +1655,189 @@ function Contact() {
 }
 
 /* ---------------- Search ---------------- */
+/* ---------------- Search: the discovery engine ----------------
+ * Everything runs in the browser over the catalogue that ships with the site: titles, standfirsts,
+ * topics, authors and the full text of published essays. No external search service is involved.
+ */
+var SEARCH_FILTERS = [['all', 'All'], ['publications', 'Publications'], ['research', 'Research'], ['perspectives', 'Perspectives'], ['podcast', 'Podcast'], ['topics', 'Topics'], ['people', 'People'], ['programmes', 'Programmes']];
+function fold(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, ''); }
+function wordsOf(s) { return fold(s).split(/[^a-z0-9]+/).filter(function (w) { return w.length > 1; }); }
+function essayText(id) {
+  var e = REAL_ESSAYS[id]; if (!e || !e.sections) return '';
+  return e.sections.map(function (s) { return [s.h || ''].concat(s.p || []).join(' '); }).join(' ');
+}
+var SEARCH_INDEX = null;
+function searchIndex() {
+  if (SEARCH_INDEX) return SEARCH_INDEX;
+  var items = [];
+  PUBS.forEach(function (x) {
+    var cat = x.kind === 'research' ? 'research' : x.kind === 'podcast' ? 'podcast' : x.kind === 'perspectives' ? 'perspectives' : 'publications';
+    items.push({ key: 'p-' + x.id, cat: cat, pub: true, label: KIND[x.kind], title: x.title, desc: x.standfirst || '', people: authorNames(x), topics: x.topics, href: linkTo(x), body: x.real ? essayText(x.id) : '', sample: !x.real, iso: x.iso || '' });
+  });
+  TOPICS.forEach(function (t) {
+    var n = PUBS.filter(function (x) { return x.topics.indexOf(t.id) > -1; }).length;
+    items.push({ key: 't-' + t.id, cat: 'topics', label: 'Topic', title: t.label, desc: (TOPIC_DESCRIPTIONS[t.id] || '') + (n ? ' ' + n + (n === 1 ? ' piece.' : ' pieces.') : ''), topics: [t.id], href: '#topic-' + t.id });
+  });
+  PEOPLE.forEach(function (x) {
+    items.push({ key: 'c-' + x.id, cat: 'people', label: 'Contributor', title: pname(x), desc: x.role, body: x.bio || '', topics: x.topics, href: personHref(x.id), sample: !x.real });
+  });
+  [!HELD['essay-competition-2026'] && ['essay-competition-2026', 'Across Borders, Unequal Futures', 'SIB° × YSP international youth essay competition, 2026.', ['international-affairs', 'inequality', 'youth']],
+   ['ambassadors', 'Founding Ambassadors', 'Represent SIB° in your school or city.', ['youth', 'community']],
+   ['chapters-start', 'Start a SIB° chapter', 'Bring SIB° conversations to your campus or community.', ['community', 'youth']],
+   ['events', 'Events', 'Talks, workshops and gatherings.', ['community']],
+   ['get-involved', 'Get involved', 'Write, edit, design, research or organise with SIB°.', ['youth']],
+   ['research', 'SIB Research', 'Youth-led research on interconnected social issues.', []],
+   ['podcast', 'The Bubble Podcast', 'Conversations about interconnected social issues.', []],
+   ['review', 'The SIB Review', 'The SIB° print and digital journal.', ['culture']]
+  ].filter(Boolean).forEach(function (r) { items.push({ key: 'g-' + r[0], cat: 'programmes', label: 'Programme', title: r[1], desc: r[2], topics: r[3], href: '#' + r[0] }); });
+  items.forEach(function (it) {
+    it.f = { title: fold(it.title), desc: fold(it.desc), people: fold(it.people), topics: fold((it.topics || []).map(function (t) { return T[t] ? T[t].label : t; }).join(' ')), body: fold(it.body) };
+    it.w = wordsOf([it.title, it.desc, it.people, it.f.topics].join(' '));
+  });
+  return (SEARCH_INDEX = items);
+}
+// Edit distance, capped: returns max+1 as soon as it is clear the words are too far apart.
+function editDist(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  var prev = [], cur, i, j;
+  for (j = 0; j <= b.length; j++) prev[j] = j;
+  for (i = 1; i <= a.length; i++) {
+    cur = [i]; var low = i;
+    for (j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (cur[j] < low) low = cur[j]; }
+    if (low > max) return max + 1;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+var FIELD_WEIGHT = { title: 12, topics: 6, people: 6, desc: 4, body: 1 };
+// Score one item for the query tokens. Every token must match somewhere (exactly, as a prefix, or within 1–2 typos).
+function scoreItem(it, toks) {
+  var total = 0, near = [];
+  for (var k = 0; k < toks.length; k++) {
+    var t = toks[k], best = 0;
+    Object.keys(FIELD_WEIGHT).forEach(function (f) { var s = it.f[f]; if (s && s.indexOf(t) > -1) best = Math.max(best, FIELD_WEIGHT[f] * (f === 'title' && s.indexOf(t) === 0 ? 1.5 : 1)); });
+    if (!best && t.length >= 4) {
+      var max = t.length >= 7 ? 2 : 1;
+      for (var w = 0; w < it.w.length; w++) {
+        var word = it.w[w]; var cand = word.length > t.length ? word.slice(0, t.length) : word;
+        if (editDist(t, cand, max) <= max) { best = it.f.title.indexOf(word) > -1 ? 9 : 3; near.push(word); break; }
+      }
+    }
+    if (!best) return null;
+    total += best;
+  }
+  return { score: total + (it.pub ? 1 : 0), near: near };
+}
+function runSearch(q, filter) {
+  var toks = wordsOf(q).length ? wordsOf(q) : fold(q).trim() ? [fold(q).trim()] : [];
+  var idx = searchIndex();
+  if (!toks.length) return { toks: [], hits: idx.filter(function (it) { return (filter === 'all' ? it.cat === 'topics' || it.cat === 'programmes' : it.cat === filter || (filter === 'publications' && it.pub)); }).slice(0, filter === 'all' ? 9 : 40) };
+  var hits = [];
+  idx.forEach(function (it) {
+    if (filter !== 'all' && it.cat !== filter && !(filter === 'publications' && it.pub)) return;
+    var s = scoreItem(it, toks); if (s) hits.push(Object.assign({}, it, { score: s.score, near: s.near }));
+  });
+  hits.sort(function (a, b) { return b.score - a.score || (b.iso || '').localeCompare(a.iso || ''); });
+  return { toks: toks, hits: hits };
+}
+function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+// Wrap matched words in <mark>, ignoring accents and case.
+function Hl(p) {
+  var text = String(p.text || ''); var terms = (p.terms || []).filter(Boolean);
+  if (!terms.length || !text) return text;
+  var folded = fold(text); if (folded.length !== text.length) return text;
+  var re = new RegExp(terms.map(escRe).sort(function (a, b) { return b.length - a.length; }).join('|'), 'g');
+  var out = [], last = 0, m;
+  while ((m = re.exec(folded))) { if (!m[0].length) { re.lastIndex++; continue; } if (m.index > last) out.push(text.slice(last, m.index)); out.push(h('mark', { key: m.index }, text.slice(m.index, m.index + m[0].length))); last = m.index + m[0].length; }
+  out.push(text.slice(last));
+  return h(F, null, out);
+}
+function snippet(body, terms) {
+  var f = fold(body), at = -1;
+  terms.forEach(function (t) { var i = f.indexOf(t); if (i > -1 && (at < 0 || i < at)) at = i; });
+  if (at < 0) return '';
+  var s = Math.max(0, at - 70), e = Math.min(body.length, at + 130);
+  return (s > 0 ? '…' : '') + body.slice(s, e).trim() + (e < body.length ? '…' : '');
+}
+function setSearchParam(q) {
+  try {
+    var u = new URL(location.href);
+    if (q == null) u.searchParams.delete('search'); else u.searchParams.set('search', q);
+    history.replaceState(history.state, '', u.pathname + (u.searchParams.toString() ? '?' + u.searchParams.toString() : '') + u.hash);
+  } catch (e) { }
+}
 function Search(p) {
-  var _q = useState(''), q = _q[0], setQ = _q[1];
-  var ql = q.trim().toLowerCase();
-  var hits = ql ? PUBS.filter(function (x) { return (x.title + ' ' + x.standfirst + ' ' + x.topics.join(' ')).toLowerCase().indexOf(ql) > -1; }) : [];
-  var thits = ql ? TOPICS.filter(function (t) { return t.label.toLowerCase().indexOf(ql) > -1; }) : [];
-  return h(S.Modal, { open: p.open, onClose: p.onClose, title: 'Search SIB°', size: 'wide' },
-    h(S.SearchField, { size: 'l', onChange: setQ, onSubmit: setQ, autoFocus: true }),
-    h('div', { className: 'searchres', 'aria-live': 'polite' },
-      !ql ? h('p', { className: 'sib-meta' }, 'Try “care”, “youth” or “climate”') :
-        hits.length + thits.length === 0 ? h(S.EmptyState, { title: 'No matches for “' + q + '”.', body: 'Try a topic name, or browse all topics.', action: { label: 'Browse topics', href: '#topics' } }) :
-          h(F, null, thits.length > 0 && h(TopicChips, { ids: thits.map(function (t) { return t.id; }) }), h('ul', { className: 'mappanel__list' }, hits.map(function (x) { return h('li', { key: x.id }, h('a', { href: linkTo(x), onClick: p.onClose }, h('span', { className: 'sib-meta' }, KIND[x.kind] + ' · sample'), h('span', { className: 'mappanel__title' }, x.title))); })))));
+  var _q = useState(p.initial || ''), q = _q[0], setQ = _q[1];
+  var _f = useState('all'), filter = _f[0], setFilter = _f[1];
+  var _c = useState(false), copied = _c[0], setCopied = _c[1];
+  var inputRef = useRef(null);
+  useEffect(function () { if (p.open) { setQ(p.initial || ''); setTimeout(function () { inputRef.current && inputRef.current.focus(); }, 30); } }, [p.open, p.initial]);
+  useEffect(function () { if (p.open) setSearchParam(q.trim() ? q : ''); }, [q, p.open]);
+  var res = useMemo(function () { return runSearch(q, filter); }, [q, filter]);
+  var terms = res.toks.concat([].concat.apply([], res.hits.map(function (x) { return x.near || []; })));
+  var related = useMemo(function () {
+    if (!res.toks.length) return [];
+    var c = {}, shown = {};
+    res.hits.forEach(function (x) { if (x.cat === 'topics') shown[x.topics[0]] = 1; });
+    res.hits.slice(0, 12).forEach(function (x) { (x.topics || []).forEach(function (t) { if (!shown[t] && T[t]) c[t] = (c[t] || 0) + 1; }); });
+    return Object.keys(c).sort(function (a, b) { return c[b] - c[a]; }).slice(0, 6);
+  }, [res]);
+  var counts = useMemo(function () { var c = {}; SEARCH_FILTERS.forEach(function (f) { c[f[0]] = runSearch(q, f[0]).hits.length; }); return c; }, [q]);
+  function close() { setSearchParam(null); p.onClose(); }
+  function share() {
+    var u = location.origin + location.pathname + '?search=' + encodeURIComponent(q.trim());
+    try { navigator.clipboard.writeText(u).then(function () { setCopied(true); setTimeout(function () { setCopied(false); }, 1800); }); } catch (e) { }
+  }
+  var title = h('span', { className: 'srch__title' }, h('span', { className: 'srch__kicker' }, 'SIB° / Discovery engine', h('kbd', { className: 'srch__kbd', title: 'Open search from anywhere' }, typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || '') ? '⌘ K' : 'Ctrl K')), 'Search the Universe', h('span', { className: 'phead__dot', 'aria-hidden': 'true' }, '.'));
+  return h(S.Modal, { open: p.open, onClose: close, title: title, size: 'wide', className: 'srch' },
+    h('form', { role: 'search', className: 'srch__field', onSubmit: function (e) { e.preventDefault(); var a = document.querySelector('.srch__list a'); if (a) a.click(); } },
+      h('label', { htmlFor: 'srch-q', className: 'sib-vh' }, 'Search SIB°'),
+      h(S.Icon, { name: 'search', size: 24 }),
+      h('input', { id: 'srch-q', ref: inputRef, type: 'search', value: q, autoComplete: 'off', spellCheck: false, placeholder: 'Search an issue, topic, person or publication…', onChange: function (e) { setQ(e.target.value); } }),
+      q && h('button', { type: 'button', className: 'srch__clear', onClick: function () { setQ(''); inputRef.current && inputRef.current.focus(); } }, 'Clear')),
+    h('div', { className: 'srch__filters', role: 'group', 'aria-label': 'Filter results' }, SEARCH_FILTERS.map(function (f) {
+      return h('button', { key: f[0], type: 'button', className: 'srch__chip', 'aria-pressed': filter === f[0], onClick: function () { setFilter(f[0]); } }, f[1], res.toks.length > 0 && h('span', { className: 'srch__n' }, counts[f[0]]));
+    })),
+    h('div', { className: 'srch__bar' },
+      h('p', { 'aria-live': 'polite' }, res.toks.length ? res.hits.length + (res.hits.length === 1 ? ' result' : ' results') + ' for “' + q.trim() + '”' : 'Explore SIB°'),
+      res.toks.length > 0 && h('button', { type: 'button', className: 'srch__share', onClick: share }, copied ? 'Link copied' : 'Copy link to this search')),
+    res.toks.length > 0 && res.hits.length === 0 ? h(S.EmptyState, { title: 'Nothing matches “' + q.trim() + '” yet.', body: filter !== 'all' ? 'Try All instead of one category, or another spelling.' : 'Try a topic name, a contributor, or a broader word.', action: { label: 'Browse all topics', href: '#topics' } }) :
+      h('ol', { className: 'srch__list' }, res.hits.slice(0, 40).map(function (x) {
+        var snip = res.toks.length && x.body && !res.toks.every(function (t) { return (x.f.title + ' ' + x.f.desc).indexOf(t) > -1; }) ? snippet(x.body, res.toks) : '';
+        return h('li', { key: x.key }, h('a', { href: x.href, onClick: close, className: 'srch__hit' },
+          h('span', { className: 'srch__cat' }, x.label, x.sample && h('span', { className: 'srch__sample' }, 'Sample'), x.people && h('span', { className: 'srch__by' }, h(Hl, { text: x.people, terms: terms }))),
+          h('span', { className: 'srch__name' }, h(Hl, { text: x.title, terms: terms })),
+          x.desc && h('span', { className: 'srch__desc' }, h(Hl, { text: x.desc, terms: terms })),
+          snip && h('span', { className: 'srch__snip' }, h(Hl, { text: snip, terms: terms })),
+          h(S.Icon, { name: 'arrow-up-right', size: 20, className: 'srch__arrow' })));
+      })),
+    related.length > 0 && h('div', { className: 'srch__related' }, h('p', { className: 'srch__kicker' }, 'Related topics'), h(TopicChips, { ids: related, label: 'Related topics' })));
 }
 
+// The 404 page: a bubble that has drifted out of the universe.
+function NotFoundPage() {
+  return h('section', { className: 'nf404', 'aria-labelledby': 'nf404-h' }, h(Wrap, null,
+    h('div', { className: 'nf404__card' },
+      h('div', { className: 'nf404__text' },
+        h('p', { className: 'nf404__kicker' }, 'SIB° / Error 404'),
+        h('p', { className: 'nf404__code', 'aria-hidden': 'true' }, '404', h('span', null, '.')),
+        h('h1', { id: 'nf404-h', className: 'nf404__title' }, 'A disconnected bubble.'),
+        h('p', { className: 'nf404__lede' }, 'This page seems to have drifted away from our universe. The link may be old, or the address mistyped.'),
+        h('div', { className: 'nf404__actions' },
+          h('a', { href: '#home', className: 'nf404__btn' }, 'Return to the bubble ', h(S.Icon, { name: 'arrow-up-right', size: 18 })),
+          h('button', { type: 'button', className: 'nf404__ghost', onClick: function () { window.dispatchEvent(new CustomEvent('sib:search')); } }, h(S.Icon, { name: 'search', size: 18 }), ' Search the Universe')),
+        h('p', { className: 'nf404__routes' }, 'Or float over to ', h('a', { href: '#publications' }, 'Publications'), ', ', h('a', { href: '#topics' }, 'Topics'), ' or ', h('a', { href: '#contact' }, 'Contact'), '.')),
+      h('svg', { className: 'nf404__art', viewBox: '0 0 260 240', 'aria-hidden': 'true' },
+        h('line', { x1: 168, y1: 92, x2: 205, y2: 62, stroke: 'var(--brand-ink)', strokeWidth: 4, strokeDasharray: '6 6' }),
+        h('circle', { className: 'nf404__main', cx: 112, cy: 140, r: 82, fill: 'var(--brand-blue)', stroke: 'var(--brand-ink)', strokeWidth: 4, strokeDasharray: '10 7' }),
+        h('circle', { className: 'nf404__moon', cx: 218, cy: 48, r: 28, fill: 'var(--brand-lilac, #C8B8FF)', stroke: 'var(--brand-ink)', strokeWidth: 4 })))));
+}
 /* ---------------- App shell ---------------- */
 function getTheme() { try { return localStorage.getItem('sib-theme'); } catch (e) { return null; } }
 // The page for a route. Rendered by each Next.js route (src/app).
 function PageView(p) {
   var route = p.route || { page: 'not-found' };
+  CUR = route;
   switch (route.page) {
     case 'home': return h(Home); case 'publications': return h(Publications); case 'research': return h(ResearchPage); case 'perspectives': return h(PerspectivesPage);
     case 'dialogues': return h(DialoguesPage); case 'review': return h(ReviewPage); case 'podcast': return h(PodcastPage); case 'topics': return h(TopicsPage);
@@ -1561,14 +1847,42 @@ function PageView(p) {
     case 'events': return h(Events); case 'about': return h(About); case 'get-involved': return h(GetInvolved); case 'privacy': case 'ambassador-terms': case 'ambassador-tracking-policy': case 'chapter-terms': return h(PolicyPage, { id: route.page, key: route.page });
     case 'standards': return h(Standards);
     case 'impact': return h(Impact); case 'contact': return h(Contact); case 'essay-competition-2026': return h(Competition); case 'ambassadors': return h(Ambassadors); case 'chapters-start': return h(Chapters);
-    default: return h('div', { className: 'nf' }, h(S.NotFound, { homeHref: '#home', topicsHref: '#topics' }), h('img', { className: 'nf__art', src: '/img/not-found.webp', alt: '', 'aria-hidden': 'true', width: 800, height: 800 }));
+    default: return h(NotFoundPage);
   }
+}
+// What the full-screen menu shows besides the six sections: the open competition when it is live,
+// otherwise the newest real publication; the six busiest topics; and two short columns.
+function menuContent() {
+  var latest = byDate(PUBS.filter(function (x) { return x.real; }))[0] || byDate(PUBS)[0];
+  var featured = !HELD['essay-competition-2026'] ? { kicker: 'Featured / Open call', title: 'Across Borders, Unequal Futures.', meta: 'SIB° × YSP international youth essay competition', label: 'Enter the competition', href: '#essay-competition-2026' }
+    : latest ? { kicker: 'Featured / Latest ' + KIND[latest.kind].toLowerCase(), title: latest.title, meta: metaLine(latest), label: 'Read now', href: linkTo(latest) } : null;
+  var counts = TOPICS.map(function (t) { return { t: t, n: PUBS.filter(function (x) { return x.topics.indexOf(t.id) > -1; }).length }; }).sort(function (a, b) { return b.n - a.n; });
+  return {
+    featured: featured,
+    topics: counts.slice(0, 6).map(function (c) { return { label: c.t.label, href: '#topic-' + c.t.id, count: c.n || null }; }).concat([{ label: 'All 16 topics', href: '#topics' }]),
+    groups: [
+      { title: 'Participate', links: [{ label: 'Write for SIB°', href: 'mailto:' + CONTACT.submissions + '?subject=' + encodeURIComponent('Pitch for SIB°') }, { label: 'Join the team', href: '#get-involved' }, { label: 'Partner with us', href: 'mailto:' + CONTACT.partnerships }, { label: 'Events', href: '#events' }] },
+      { title: 'Institution', links: [{ label: 'About SIB°', href: '#about' }, { label: 'Masthead', href: '/about#team' }, { label: 'Editorial standards', href: '#standards' }, { label: 'Contact', href: '#contact' }] }]
+  };
 }
 // Header, footer, search and cursor around every page. Rendered once by the root layout.
 function Shell(p) {
   var route = p.route || { page: 'not-found' };
   var _s = useState(false), search = _s[0], setSearch = _s[1];
+  var _sq = useState(''), searchInit = _sq[0], setSearchInit = _sq[1];
   var _t = useState(null), theme = _t[0], setTheme = _t[1];
+  useEffect(function () {
+    // ?search=… opens the search with that query, so a search can be shared as a link.
+    try { var q0 = new URLSearchParams(location.search).get('search'); if (q0 != null) { setSearchInit(q0); setSearch(true); } } catch (e) { }
+    function key(e) {
+      if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); setSearchInit(''); setSearch(function (o) { return !o; }); }
+      else if (e.key === '/' && !e.metaKey && !e.ctrlKey && !/INPUT|TEXTAREA|SELECT/.test((e.target && e.target.tagName) || '') && !(e.target && e.target.isContentEditable)) { e.preventDefault(); setSearchInit(''); setSearch(true); }
+    }
+    function ev(e) { setSearchInit((e.detail && e.detail.q) || ''); setSearch(true); }
+    document.addEventListener('keydown', key);
+    window.addEventListener('sib:search', ev);
+    return function () { document.removeEventListener('keydown', key); window.removeEventListener('sib:search', ev); };
+  }, []);
   useEffect(function () {
     // The inline script in the layout set data-theme before paint; adopt it.
     setTheme(document.documentElement.getAttribute('data-theme') || getTheme() || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
@@ -1586,13 +1900,19 @@ function Shell(p) {
   }, []);
   useEffect(function () { if (theme) document.documentElement.setAttribute('data-theme', theme); }, [theme]);
   var current = SECTION_OF[route.page] || route.page;
+  var menu = useMemo(menuContent, []);
   return h(F, null,
     h(S.SiteHeader, { nav: NAV.map(function (n) { return { label: n[1], href: '#' + n[0], current: current === n[0] }; }), secondary: SECONDARY.map(function (n) { return { label: n[1], href: '#' + n[0] }; }),
-      onSearch: function () { setSearch(true); }, onToggleTheme: function () { var n = theme === 'dark' ? 'light' : 'dark'; setTheme(n); try { localStorage.setItem('sib-theme', n); } catch (e) { } }, dark: theme === 'dark', subscribeHref: '#subscribe', homeHref: '#home', skipHref: '#main' }),
+      onSearch: function () { setSearchInit(''); setSearch(true); }, routeKey: route.page + ':' + (route.id || ''), featured: menu.featured, menuTopics: menu.topics, menuGroups: menu.groups, tagline: 'Stay curious. Stay informed.', onToggleTheme: function () { var n = theme === 'dark' ? 'light' : 'dark'; setTheme(n); try { localStorage.setItem('sib-theme', n); } catch (e) { } }, dark: theme === 'dark', subscribeHref: '#subscribe', homeHref: '#home', skipHref: '#main' }),
     h('main', { id: 'main', tabIndex: -1, className: 'main', 'data-page': route.page }, p.children),
-    h('div', { id: 'subscribe' }, h(S.Footer, { legal: '© ' + new Date().getFullYear() + ' Social Issues Bubble (SIB°).', columns: [{ title: 'Read', links: [{ label: 'Publications', href: '#publications' }, { label: 'Perspectives', href: '#perspectives' }, { label: 'Topics', href: '#topics' }, { label: 'Research', href: '#research' }, { label: 'Dialogues', href: '#dialogues' }, { label: 'The SIB Review', href: '#review' }, { label: 'The Bubble Podcast', href: '#podcast' }, { label: 'On Substack', href: SUBSTACK }] }, { title: 'Organisation', links: [{ label: 'About', href: '#about' }, { label: 'Our work', href: '#our-work' }, { label: 'Contributors', href: '#contributors' }, { label: 'Contact', href: '#contact' }] }, { title: 'Join', links: [{ label: 'Get involved', href: '#get-involved' }, { label: 'Founding Ambassadors', href: '#ambassadors' }, { label: 'Start a chapter', href: '#chapters-start' }, { label: 'Events', href: '#events' }, { label: 'Editorial standards', href: '#standards' }, { label: 'Impact & transparency', href: '#impact' }, { label: 'Privacy notice', href: '#privacy' }] }],
+    h('div', { id: 'subscribe' }, h(S.Footer, { legal: '© ' + new Date().getFullYear() + ' Social Issues Bubble (SIB°).',
+      newsletterDesc: 'New essays, research and curations from SIB°, delivered by Substack.',
+      columns: [
+        { title: 'Explore', links: [{ label: 'Publications', href: '#publications' }, { label: 'Perspectives', href: '#perspectives' }, { label: 'Topics', href: '#topics' }, { label: 'Research', href: '#research' }, { label: 'Dialogues', href: '#dialogues' }, { label: 'The SIB Review', href: '#review' }, { label: 'Podcast', href: '#podcast' }] },
+        { title: 'Participate', links: [{ label: 'Write for SIB°', href: 'mailto:' + CONTACT.submissions + '?subject=' + encodeURIComponent('Pitch for SIB°') }].concat(HELD['essay-competition-2026'] ? [] : [{ label: 'Competitions', href: '#essay-competition-2026' }]).concat([{ label: 'Join the team', href: '#get-involved' }, { label: 'Founding Ambassadors', href: '#ambassadors' }, { label: 'Start a chapter', href: '#chapters-start' }, { label: 'Partnerships', href: 'mailto:' + CONTACT.partnerships }, { label: 'Events', href: '#events' }]) },
+        { title: 'Institution', links: [{ label: 'About us', href: '#about' }, { label: 'Masthead', href: '/about#team' }, { label: 'Our work', href: '#our-work' }, { label: 'Contributors', href: '#contributors' }, { label: 'Editorial standards', href: '#standards' }, { label: 'Impact & transparency', href: '#impact' }, { label: 'Privacy policy', href: '#privacy' }, { label: 'Contact', href: '#contact' }] }],
       social: [{ label: 'Instagram', href: 'https://www.instagram.com/socialissuesbubble/' }, { label: 'TikTok', href: 'https://www.tiktok.com/@socialissuesbubble' }, { label: 'Substack', href: SUBSTACK }, { label: 'Email', href: 'mailto:' + EMAIL }] })),
-    h(Search, { open: search, onClose: function () { setSearch(false); } }),
+    h(Search, { open: search, initial: searchInit, onClose: function () { setSearch(false); } }),
     h(S.BubbleCursor, null));
 }
 
