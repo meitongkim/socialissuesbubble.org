@@ -401,7 +401,14 @@ html[data-portal-skip] .main > :not(.portal), html[data-portal-skip] .sib-header
 @keyframes portal-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes portal-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes portal-settle { from { transform: scale(1.04); opacity: .6; } to { transform: none; opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { html[data-portal] .portal { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  html[data-portal] .portal { clip-path: none; animation: portal-out 500ms ease 1500ms forwards; }
+  html[data-portal-skip] .portal { animation: portal-out 300ms ease forwards; }
+  .portal__rings, .portal__logo, .portal__line, .portal__bar, .portal__ring { animation: none !important; }
+  .portal__ring { stroke-dashoffset: 0; }
+  html[data-portal] .main > :not(.portal), html[data-portal] .sib-header, html[data-portal-skip] .main > :not(.portal), html[data-portal-skip] .sib-header { animation: none !important; }
+}
+@keyframes portal-out { to { opacity: 0; visibility: hidden; } }
 @media (max-width: 520px) { .portal__top span + span { display: none; } }
 .portal { --text: var(--brand-canvas); }
 .portal__logo, .portal__logo svg { color: var(--brand-canvas) !important; }

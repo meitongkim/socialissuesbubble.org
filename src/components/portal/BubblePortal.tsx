@@ -6,8 +6,9 @@ import SIB_DS from '../../legacy/sib-ds';
 /**
  * 01. The Bubble Portal: the homepage intro.
  * The SIB° logo sits inside concentric rings; a circular mask then contracts to reveal the
- * homepage, which settles into place. It plays once per browser session, only on a direct visit
- * to the homepage, never with reduced motion, and any click or key skips it.
+ * homepage, which settles into place. It plays on every full load of the homepage (not when
+ * navigating back to home within the site). Any click or key skips it. With reduced motion
+ * the rings appear still and the intro simply fades out.
  * The inline script in the root layout decides before first paint (html[data-portal]), so the
  * homepage never flashes first and visitors who skip it never see it at all.
  */
@@ -24,7 +25,6 @@ export default function BubblePortal() {
     const finish = () => {
       if (done) return;
       done = true;
-      try { sessionStorage.setItem('sib-portal', '1'); } catch { /* storage off: it simply plays again */ }
       root.removeAttribute('data-portal');
       root.removeAttribute('data-portal-skip');
     };

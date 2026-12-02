@@ -57,9 +57,9 @@ export const viewport: Viewport = {
 // Sets the saved or system theme before first paint, so dark mode never flashes light.
 const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('sib-theme');if(!t){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})();`;
 
-// Decides, before first paint, whether the homepage intro plays: direct visit to "/", first time this
-// session, and no reduced-motion preference. See src/components/portal/BubblePortal.tsx.
-const PORTAL_SCRIPT = `(function(){try{if(location.pathname!=='/'||location.search.indexOf('search=')>-1)return;if(sessionStorage.getItem('sib-portal'))return;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.documentElement.setAttribute('data-portal','')}catch(e){}})();`;
+// Decides, before first paint, whether the homepage intro plays: any full page load of "/"
+// (not client-side navigation back to home, and not shared search links). See src/components/portal/BubblePortal.tsx.
+const PORTAL_SCRIPT = `(function(){try{if(location.pathname!=='/'||location.search.indexOf('search=')>-1)return;var d=document.documentElement;d.setAttribute('data-portal','');setTimeout(function(){d.removeAttribute('data-portal');d.removeAttribute('data-portal-skip')},4500)}catch(e){}})();`;
 
 const ORG_JSON_LD = {
   '@context': 'https://schema.org',
