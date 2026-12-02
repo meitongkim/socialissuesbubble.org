@@ -1,0 +1,14 @@
+/* Page-level resets that the original page set inline. */
+body { margin: 0; padding: 0; }
+img { max-width: 100%; }
+[hidden]:not([hidden=until-found i]) { display: none !important; }
+a { color: #2442D6; }
+a:hover { color: #111111; }
+
+/* Contact page: the directory of official addresses. */
+.contactdir { margin: 8px 0 0; }
+.contactdir dd { display: flex; flex-direction: column; gap: 2px; }
+.contactdir__use { font: 400 13px/1.4 var(--font-sans); color: var(--text-muted); }
+
+/* Error page body (src/app/error.tsx). */
+.errpage { padding-block: var(--space-8); }
