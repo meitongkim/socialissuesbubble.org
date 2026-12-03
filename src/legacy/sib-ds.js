@@ -527,7 +527,7 @@ function AuthorCard(p) {
   var initials = p.initials || (p.name || '').split(/\s+/).map(function (s) { return s.replace(/[^A-Za-z]/g, '')[0] || ''; }).join('').slice(0, 2);
   var H = 'h' + (p.level || 3);
   return h('article', { className: cx('sib-author', p.size === 'l' && 'is-large', p.className) },
-    h('span', { className: 'sib-author__avatar', 'aria-hidden': 'true' }, initials),
+    p.photo ? h('span', { className: 'sib-author__avatar has-photo' }, h('img', Object.assign({ alt: '', loading: 'lazy', decoding: 'async' }, p.photo))) : h('span', { className: 'sib-author__avatar', 'aria-hidden': 'true' }, initials),
     h('div', { className: 'sib-author__body' },
       h(H, { className: 'sib-author__name' }, p.href ? h('a', { href: p.href, className: 'sib-card__link' }, p.name) : p.name),
       p.role && h('p', { className: 'sib-author__role' }, p.role),

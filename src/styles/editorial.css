@@ -417,3 +417,11 @@ body:has(.portal.is-skipping) .main > :not(.portal), body:has(.portal.is-skippin
   html body:has(.portal) .main > :not(.portal), html body:has(.portal) .sib-header { animation-duration: 950ms !important; }
   html body:has(.portal.is-skipping) .main > :not(.portal), html body:has(.portal.is-skipping) .sib-header { animation-duration: 420ms !important; }
 }
+
+/* ================= Supplied artwork & portraits ================= */
+.has-photo { overflow: hidden; padding: 0; }
+.has-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.teamrole__pic { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; border: var(--border-strong, 2px) solid var(--outline); background: var(--tint-lilac); color: var(--on-highlight); font: 600 20px/1 var(--font-display); flex: none; }
+.teamrole.is-filled { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 14px; align-items: start; }
+.teamrole.is-filled > :not(.teamrole__pic) { grid-column: 2; }
+.teamrole.is-filled > .teamrole__pic { grid-row: 1 / span 3; }

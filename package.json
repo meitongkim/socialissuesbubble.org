@@ -2,11 +2,13 @@
   "name": "social-issues-bubble",
   "version": "1.0.0",
   "private": true,
-  "description": "Social Issues Bubble (SIB°) — website. Next.js App Router, deployed on Vercel.",
+  "description": "Social Issues Bubble (SIB\u00b0) \u2014 website. Next.js App Router, deployed on Vercel.",
   "scripts": {
-    "dev": "next dev",
+    "dev": "node scripts/art.mjs && next dev",
+    "prebuild": "node scripts/art.mjs",
     "build": "next build",
     "start": "next start",
+    "art": "node scripts/art.mjs",
     "typecheck": "tsc --noEmit"
   },
   "engines": {

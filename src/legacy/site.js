@@ -15,6 +15,7 @@ import HomeHero from '../components/hero/HomeHero';
 import TopicsAtlas from '../components/topics/TopicsAtlas';
 import { STATIC_PAGES } from '../lib/routes';
 import { TOPIC_DESCRIPTIONS } from '../content/topic-descriptions';
+import ART from '../content/art-manifest.json';
 var __exports = {};
 (function () {
 var h = createElement, S = SIB_DS, F = React.Fragment;
@@ -866,7 +867,27 @@ function pname(person) { return person.name + (person.real ? '' : ' (sample)'); 
 // Same rule as AuthorCard: first letter of each word, at most two.
 function initialsOf(name) { return name.split(/\s+/).map(function (w) { return w.replace(/[^A-Za-z]/g, '')[0] || ''; }).join('').slice(0, 2).toUpperCase(); }
 function ratioOf(r) { if (!r) return 0.8; var m = String(r).split('/'); return m.length === 2 ? parseFloat(m[0]) / parseFloat(m[1]) : 1; }
+// Supplied artwork (public/art/, processed by scripts/art.mjs). Picks the closest shape to the slot:
+// 16x9 featured, 4x3 cards, 3x4 magazine covers, 1x1 portraits and podcast. Falls back to the next best shape.
+var SHAPE_ORDER = { '16x9': ['16x9', '4x3', '1x1', '3x4'], '4x3': ['4x3', '16x9', '1x1', '3x4'], '1x1': ['1x1', '4x3', '3x4', '16x9'], '3x4': ['3x4', '1x1', '4x3', '16x9'] };
+function shapeFor(ratio) { var r = typeof ratio === 'number' ? ratio : ratioOf(ratio); return r >= 1.55 ? '16x9' : r >= 1.12 ? '4x3' : r >= 0.9 ? '1x1' : '3x4'; }
+function artFor(key, ratio, sizes) {
+  var a = ART[key]; if (!a) return null;
+  var shape = SHAPE_ORDER[shapeFor(ratio)].filter(function (k) { return a[k]; })[0]; if (!shape) return null;
+  var e = a[shape], big = e.srcSet[e.srcSet.length - 1];
+  return { src: big[0], srcSet: e.srcSet.map(function (x) { return x[0] + ' ' + x[1] + 'w'; }).join(', '), sizes: sizes || '(min-width: 1280px) 60vw, 100vw', alt: e.alt || '', credit: e.credit || undefined, sample: false, supplied: true };
+}
+// Portraits: public/art/portrait-<first name>-1x1.jpg
+function slugName(name) { return String(name || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[\s.]+/)[0].replace(/[^a-z0-9-]/g, ''); }
+function portraitFor(name, px) { var a = artFor('portrait-' + slugName(name), 1, (px || 120) + 'px'); return a ? a : null; }
+function AuthorCardP(p) { var pic = portraitFor(String(p.name).replace(/ \(sample\)$/, ''), p.size === 'l' ? 240 : 120); return h(S.AuthorCard, pic ? Object.assign({}, p, { photo: { src: pic.src, srcSet: pic.srcSet, sizes: pic.sizes } }) : p); }
+function Avatar(p) {
+  var pic = portraitFor(p.name, p.size);
+  if (!pic) return h('span', { className: p.className, 'aria-hidden': 'true' }, p.text != null ? p.text : initialsOf(p.name));
+  return h('span', { className: cx(p.className, 'has-photo') }, h('img', { src: pic.src, srcSet: pic.srcSet, sizes: pic.sizes, alt: '', loading: 'lazy', decoding: 'async', width: p.size || 120, height: p.size || 120 }));
+}
 function coverImg(id, ratio, sizes) {
+  var sup = artFor(id, ratio, sizes); if (sup) return Object.assign(sup, { alt: sup.alt || COVERS[id] || '' });
   if (!COVERS[id]) return null;
   var tall = ratioOf(ratio) < 1.15, b = '/img/cover-' + id + (tall ? '-card' : '');
   return { src: b + (tall ? '-1024' : '-1536') + '.webp', srcSet: tall ? b + '-560.webp 560w, ' + b + '-1024.webp 1024w' : b + '-800.webp 800w, ' + b + '-1536.webp 1536w',
@@ -1026,7 +1047,7 @@ var TEAM = { lead: ['Founder and Editor-in-Chief', 'Sets SIB°’s direction, ed
     ['Partnerships & Outreach', [['Director of Partnerships & Outreach', 'Collaborations, outreach and partner organisations.', 'Edith Hoeijaya'], ['Programmes Coordinator', 'Founding Ambassadors and chapters.', 'contributor-mei-tong-k', 'acting']]]] };
 function TeamStructure() {
   var role = function (r, key) { var who = r[2] && P[r[2]], label = who ? who.name : r[2], suffix = r[3] ? ' (' + r[3] + ')' : '';
-    return h('li', { key: key, className: cx('teamrole', label && 'is-filled') }, h('p', { className: 'teamrole__t' }, r[0]), h('p', { className: 'teamrole__d' }, r[1]),
+    return h('li', { key: key, className: cx('teamrole', label && 'is-filled') }, label && h(Avatar, { name: label, size: 64, className: 'teamrole__pic' }), h('p', { className: 'teamrole__t' }, r[0]), h('p', { className: 'teamrole__d' }, r[1]),
       who ? h('a', { className: 'teamrole__who', href: personHref(who.id) }, label + suffix)
         : label ? h('p', { className: 'teamrole__who' }, label + suffix)
         : h('a', { className: 'teamrole__open', href: '#get-involved' }, 'Open role · apply →')); };
@@ -1151,7 +1172,7 @@ function Home() {
     // I — From the community
     h(Section, { id: 'community' }, h(Reveal, { kind: 'sweep' }, h(S.SectionHeader, { number: h(Scramble, { text: '08', hidden: true }), id: 'community-h', title: 'From the', emphasis: 'community', action: { label: 'Contributors', href: '#contributors' } })),
       h('div', { className: 'community' },
-        h('div', { className: 'community__people' }, PEOPLE.slice(0, 3).map(function (p) { return h(S.AuthorCard, { key: p.id, name: pname(p), role: p.role, bio: p.bio, href: personHref(p.id), topics: p.topics.map(function (t) { return T[t].label; }) }); })),
+        h('div', { className: 'community__people' }, PEOPLE.slice(0, 3).map(function (p) { return h(AuthorCardP, { key: p.id, name: pname(p), role: p.role, bio: p.bio, href: personHref(p.id), topics: p.topics.map(function (t) { return T[t].label; }) }); })),
         h('div', { className: 'community__events' }, h('p', { className: 'sib-meta' }, 'Join us'),
           h('a', { className: 'compteaser', href: '#ambassadors' }, h('span', { className: 'compteaser__tag' }, 'Applications open'), h('span', { className: 'compteaser__title' }, 'Founding Ambassador Programme'), h('span', { className: 'compteaser__sub' }, 'Apply by 20 November 2026'), h('span', { className: 'compteaser__go' }, 'Read more →')),
           h('a', { className: 'compteaser', href: '#get-involved' }, h('span', { className: 'compteaser__tag' }, 'Volunteer'), h('span', { className: 'compteaser__title' }, 'Volunteer with SIB°'), h('span', { className: 'compteaser__sub' }, 'Flexible, remote roles, from a few hours a month'), h('span', { className: 'compteaser__go' }, 'See the roles →'))),
@@ -1255,7 +1276,7 @@ function EssayColumn(p) {
     h('p', { className: 'cmp__label' }, 'Perspective · ' + (T[x.topics[0]] ? T[x.topics[0]].label : '')),
     h('h3', { className: 'cmp__title' }, h('a', { href: linkTo(x), 'data-cursor': 'read' }, x.title)),
     x.standfirst && h('p', { className: 'cmp__stand' }, x.standfirst),
-    who && h('div', { className: 'cmp__who' }, h('span', { className: 'cmp__init', 'aria-hidden': 'true' }, initialsOf(who.name)), h('span', null, h('a', { href: personHref(who.id) }, who.name), h('span', { className: 'cmp__role' }, who.role))),
+    who && h('div', { className: 'cmp__who' }, h(Avatar, { name: who.name, size: 40, className: 'cmp__init' }), h('span', null, h('a', { href: personHref(who.id) }, who.name), h('span', { className: 'cmp__role' }, who.role))),
     h('p', { className: 'cmp__meta' }, [x.date, x.mins ? x.mins + ' min read' : ''].filter(Boolean).join(' · ')));
 }
 function Publications() {
@@ -1297,7 +1318,7 @@ function PerspectivesPage() {
       h('div', { className: 'cmp' }, h(EssayColumn, { item: pair.a, side: 'a' }), h('span', { className: 'cmp__vs', 'aria-hidden': 'true' }, '&'), h(EssayColumn, { item: pair.b, side: 'b' })),
       h('p', { className: 'cmp__note' }, h('strong', null, 'Opinion and evidence. '), 'Perspectives are first-person arguments. Each essay links the sources it relies on; for structured evidence, see ', h('a', { className: 'sib-link', href: '#research' }, 'SIB Research'), '.')),
     h(Section, { className: 'sec--tight' }, h(S.SectionHeader, { number: '03', title: 'All essays' }), h(Archive, { kind: 'perspectives', layout: 'essays', ratio: '4 / 5' })),
-    writers.length > 0 && h(Section, { className: 'sec--tight' }, h(S.SectionHeader, { number: '04', title: 'The writers' }), h('div', { className: 'people3' }, writers.map(function (x) { return h(S.AuthorCard, { key: x.id, name: pname(x), role: x.role, href: personHref(x.id) }); }))));
+    writers.length > 0 && h(Section, { className: 'sec--tight' }, h(S.SectionHeader, { number: '04', title: 'The writers' }), h('div', { className: 'people3' }, writers.map(function (x) { return h(AuthorCardP, { key: x.id, name: pname(x), role: x.role, href: personHref(x.id) }); }))));
 }
 function DialoguesPage() {
   return h(F, null, h(PageHead, { kicker: 'SIB Dialogues', serif: true, title: 'Conversations across the bubble', intro: 'Interviews, roundtables and transcripts. We print the question as well as the answer.', tone: 'dialogues' }),
@@ -1345,7 +1366,7 @@ function TopicsPage() {
     h('section', { className: 'atlas-sec sib-band' }, h(Wrap, null, h(TopicsAtlas, null))),
     h(Section, { className: 'sec--tight' }, h(S.SectionHeader, { number: '02', title: 'All topics' }), h('ol', { className: 'topicgrid' }, TOPICS.map(function (t) {
       return h('li', { key: t.id }, h('a', { href: '#topic-' + t.id, className: 'topictile tone-' + t.tone, 'data-cursor': 'explore' },
-        h('span', { className: 'topictile__n' }, t.n), h('span', { className: 'topictile__art', 'aria-hidden': 'true' }, h('img', { src: '/img/topic-' + t.id + '.webp', alt: '', loading: 'lazy', width: 480, height: 480 })), h(S.Icon, { name: t.icon, size: 32 }), h('span', { className: 'topictile__name' }, t.label), h('span', { className: 'sib-meta topictile__meta' }, (CLUSTERS.filter(function (c) { return c[0] === t.tone; })[0][1]) + ' · ' + COUNT[t.id] + (COUNT[t.id] === 1 ? ' piece · ' : ' pieces · ') + linked(t.id).length + (linked(t.id).length === 1 ? ' link' : ' links'))));
+        h('span', { className: 'topictile__n' }, t.n), h('span', { className: 'topictile__art', 'aria-hidden': 'true' }, h('img', { src: (artFor('topic-' + t.id, 1, '240px') || { src: '/img/topic-' + t.id + '.webp' }).src, alt: '', loading: 'lazy', width: 480, height: 480 })), h(S.Icon, { name: t.icon, size: 32 }), h('span', { className: 'topictile__name' }, t.label), h('span', { className: 'sib-meta topictile__meta' }, (CLUSTERS.filter(function (c) { return c[0] === t.tone; })[0][1]) + ' · ' + COUNT[t.id] + (COUNT[t.id] === 1 ? ' piece · ' : ' pieces · ') + linked(t.id).length + (linked(t.id).length === 1 ? ' link' : ' links'))));
     }))));
 }
 function TopicDetail(p) {
@@ -1353,12 +1374,12 @@ function TopicDetail(p) {
   var ids = [t.id].concat(near), mini = layout(ids, LINKS, 1.4);
   var people = PEOPLE.filter(function (x) { return x.topics.indexOf(t.id) > -1; });
   return h(F, null,
-    h(PageHead, { crumbs: [{ label: 'Home', href: '#home' }, { label: 'Topics', href: '#topics' }, { label: t.label }], kicker: 'Topic ' + t.n + ' of 16 · ' + CLUSTERS.filter(function (c) { return c[0] === t.tone; })[0][1] + ' cluster', title: t.label, tone: 'topic', toneClass: 'tone-' + t.tone, art: '/img/topic-' + t.id + '.webp', intro: 'Everything SIB° has published on ' + t.label.toLowerCase() + ', and the issues it connects to.',
+    h(PageHead, { crumbs: [{ label: 'Home', href: '#home' }, { label: 'Topics', href: '#topics' }, { label: t.label }], kicker: 'Topic ' + t.n + ' of 16 · ' + CLUSTERS.filter(function (c) { return c[0] === t.tone; })[0][1] + ' cluster', title: t.label, tone: 'topic', toneClass: 'tone-' + t.tone, art: (artFor('topic-' + t.id, '16 / 9') || { src: '/img/topic-' + t.id + '.webp' }).src, intro: 'Everything SIB° has published on ' + t.label.toLowerCase() + ', and the issues it connects to.',
       aside: h('div', { className: 'topicmap' }, h(S.IssueMap, { issues: mini, links: LINKS, selected: t.id, onSelect: function (id) { if (id && id !== t.id) navigate('#topic-' + id); }, label: t.label + ' and its linked topics' })) }),
     h(Section, null,
       h('div', { className: 'topicmeta' }, h('p', { className: 'sib-meta' }, 'Connected topics (from tagged publications)'), near.length ? h(TopicChips, { ids: near }) : h('p', null, 'No tagged links yet.')),
       items.length ? h('div', { className: 'archive' }, items.map(function (x) { return card(x, { standfirst: true }); })) : h(S.EmptyState, { title: 'Nothing published on ' + t.label.toLowerCase() + ' yet.', body: 'Pieces tagged with this topic will appear here.', action: { label: 'Browse all publications', href: '#publications' } }),
-      people.length > 0 && h('div', { className: 'topicpeople' }, h('h2', { className: 'subhead' }, 'Who writes about ' + t.label.toLowerCase()), h('div', { className: 'people3' }, people.map(function (x) { return h(S.AuthorCard, { key: x.id, name: pname(x), role: x.role, href: personHref(x.id) }); })))));
+      people.length > 0 && h('div', { className: 'topicpeople' }, h('h2', { className: 'subhead' }, 'Who writes about ' + t.label.toLowerCase()), h('div', { className: 'people3' }, people.map(function (x) { return h(AuthorCardP, { key: x.id, name: pname(x), role: x.role, href: personHref(x.id) }); })))));
 }
 
 /* --- Detail pages --- */
@@ -1389,7 +1410,7 @@ function Article(p) {
         h('div', { className: 'byline' },
           real ? h('p', { className: 'byline__who byline__who--many' }, h('span', { className: 'byline__avs', 'aria-hidden': 'true' }, aus.map(function (x) { return h('span', { key: x.id, className: 'byline__av' }, initialsOf(x.name)); })),
               h('span', null, h('span', { className: 'byline__name' }, aus.map(function (x, i) { return h(F, { key: x.id }, i ? (i === aus.length - 1 ? ' and ' : ', ') : '', h('a', { href: personHref(x.id) }, x.name)); })), h('span', { className: 'sib-meta' }, 'Perspectives' + (a.format ? ' · ' + a.format : ''))))
-            : h('a', { className: 'byline__who', href: personHref(au.id) }, h('span', { className: 'byline__av', 'aria-hidden': 'true' }, au.name.split(' ').pop()), h('span', null, h('span', { className: 'byline__name' }, au.name), h('span', { className: 'sib-meta' }, au.role))),
+            : h('a', { className: 'byline__who', href: personHref(au.id) }, h(Avatar, { name: au.name, text: au.name.split(' ').pop(), size: 44, className: 'byline__av' }), h('span', null, h('span', { className: 'byline__name' }, au.name), h('span', { className: 'sib-meta' }, au.role))),
           h('p', { className: 'sib-meta byline__dates' }, h('span', null, 'Published ', h('time', { dateTime: real ? a.iso : undefined }, a.date)), !real && h('span', null, 'Updated ', h('time', null, '[Date]')), h('span', null, (isEpisode ? a.mins + ' min listen' : a.mins + ' min read'))),
           h(Share, null))),
       isEpisode ? h('div', { className: 'article__player' }, h(S.AudioPlayer, { kicker: 'The Bubble Podcast · Ep. ' + a.ep, art: epArt(a.id), title: a.title, duration: a.mins * 60, transcriptHref: '#transcript' }))
@@ -1403,8 +1424,8 @@ function Article(p) {
           h(S.Notice, { tone: 'info', word: 'Correction', title: 'Sample correction notice.' }, h('p', null, 'An earlier version of this piece gave the wrong [detail]. This was corrected on [date]. Read our ', h('a', { href: '#standards' }, 'corrections policy'), '.')),
           h(S.Footnotes, { items: ['[Author], [Title] ([Publisher], [Year]).', '[Dataset name], [table or page], [Year].', '[Interview with the author, date]. Quoted with permission.'] }),
           h('section', { className: 'refs', 'aria-labelledby': 'refs-h' }, h('h2', { id: 'refs-h', className: 'sib-footnotes__title' }, 'References'), h('ul', null, h('li', null, '[Reference 1, full citation]'), h('li', null, '[Reference 2, full citation]')))),
-          real ? h('div', { className: 'article__author' }, h('p', { className: 'sib-meta' }, 'About the authors'), aus.map(function (x) { return h(S.AuthorCard, { key: x.id, name: x.name, role: x.role, bio: x.bio, href: personHref(x.id), topics: x.topics.map(function (t) { return T[t].label; }) }); }))
-          : h('div', { className: 'article__author' }, h('p', { className: 'sib-meta' }, 'About the ' + (isEpisode ? 'host' : 'author')), h(S.AuthorCard, { name: pname(au), role: au.role, bio: au.bio, href: personHref(au.id), topics: au.topics.map(function (t) { return T[t].label; }) }))))),
+          real ? h('div', { className: 'article__author' }, h('p', { className: 'sib-meta' }, 'About the authors'), aus.map(function (x) { return h(AuthorCardP, { key: x.id, name: x.name, role: x.role, bio: x.bio, href: personHref(x.id), topics: x.topics.map(function (t) { return T[t].label; }) }); }))
+          : h('div', { className: 'article__author' }, h('p', { className: 'sib-meta' }, 'About the ' + (isEpisode ? 'host' : 'author')), h(AuthorCardP, { name: pname(au), role: au.role, bio: au.bio, href: personHref(au.id), topics: au.topics.map(function (t) { return T[t].label; }) }))))),
     h('section', { className: 'sec related', 'aria-labelledby': 'rel-h' }, h(Wrap, null, h(S.SectionHeader, { id: 'rel-h', title: 'Connected', emphasis: 'reading' }), h('div', { className: 'archive archive--three' }, related.map(function (x) { return card(x, {}); })))),
     h('section', { className: 'sec', 'aria-label': 'Newsletter' }, h(Wrap, null, h('div', { className: 'newsbox' }, h(S.NewsletterForm, null)))));
 }
@@ -1508,12 +1529,12 @@ function Contributors() {
   return h(F, null, h(PageHead, { kicker: 'Contributors', title: 'The people in the bubble', intro: 'The core team, writers and editors behind SIB°. People appear here with their consent.' }),
     h(Section, { id: 'core-team' }, h(S.SectionHeader, { id: 'core-team-h', title: 'Core', emphasis: 'team' }), h(TeamStructure)),
     h(Section, null, h(S.SectionHeader, { title: 'Contributors' }), h(S.TopicFilter, { topics: TOPICS.filter(function (x) { return PEOPLE.some(function (p) { return p.topics.indexOf(x.id) > -1; }); }).map(function (x) { return { id: x.id, label: x.label }; }), value: t, onChange: setT }),
-      list.length ? h('div', { className: 'people3 peoplegrid' }, list.map(function (p) { return h(S.AuthorCard, { key: p.id, name: pname(p), role: p.role, bio: p.bio, href: personHref(p.id), topics: p.topics.map(function (x) { return T[x].label; }) }); })) : h(S.EmptyState, null)));
+      list.length ? h('div', { className: 'people3 peoplegrid' }, list.map(function (p) { return h(AuthorCardP, { key: p.id, name: pname(p), role: p.role, bio: p.bio, href: personHref(p.id), topics: p.topics.map(function (x) { return T[x].label; }) }); })) : h(S.EmptyState, null)));
 }
 function Profile(p) {
   var c = P[p.id], items = PUBS.filter(function (x) { return (x.authors || [x.author]).indexOf(c.id) > -1; });
   return h(F, null, h('header', { className: 'phead' }, h(Wrap, null, h(S.Breadcrumbs, { items: [{ label: 'Home', href: '#home' }, { label: 'Contributors', href: '#contributors' }, { label: c.name }] }),
-    h('div', { className: 'profilehead' }, h(S.AuthorCard, { name: pname(c), role: c.role, bio: c.bio, size: 'l', level: 1, topics: c.topics.map(function (x) { return T[x].label; }) }),
+    h('div', { className: 'profilehead' }, h(AuthorCardP, { name: pname(c), role: c.role, bio: c.bio, size: 'l', level: 1, topics: c.topics.map(function (x) { return T[x].label; }) }),
       h('dl', { className: 'facts' }, h('dt', null, 'Pieces'), h('dd', null, items.length), h('dt', null, 'Writes about'), h('dd', null, c.topics.map(function (x) { return T[x].label; }).join(', ')), h('dt', null, c.real ? 'Contact' : 'Elsewhere'), h('dd', null, c.real ? h(F, null, h('a', { href: 'mailto:' + CONTACT.editorial }, CONTACT.editorial), (c.links || []).map(function (l) { return h(F, { key: l.label }, h('br'), h(S.TextLink, { href: l.href, external: true }, l.label)); })) : '[Links the contributor chooses to share]'))))),
     c.quote && h(Section, { className: 'profilequote' }, h(S.PullQuote, { tone: 'perspectives', cite: '— ' + c.quoteBy + ' · chosen by ' + c.name }, c.quote)),
     h(Section, null, h(S.SectionHeader, { title: 'Published', emphasis: 'work' }), items.length ? h('div', { className: 'archive archive--three' }, items.map(function (x) { return card(x, { standfirst: true }); })) : h('p', { className: 'profile__none' }, 'Nothing published on the site yet. New pieces will appear here.')));

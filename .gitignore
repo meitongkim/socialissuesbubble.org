@@ -20,3 +20,6 @@ next-env.d.ts
 npm-debug.log*
 .DS_Store
 Thumbs.db
+
+# Generated artwork sizes (rebuilt from public/art/ on every build)
+/public/art/_gen/

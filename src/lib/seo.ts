@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { P, PB, PUBS, T } from '../content/catalog';
 import { POLICIES } from '../content/library';
 import { TOPIC_DESCRIPTIONS } from '../content/topic-descriptions';
+import ART from '../content/art-manifest.json';
 import { routeToPath, STATIC_PAGES, type Route } from './routes';
 import { SITE_DESCRIPTION, SITE_NAME } from './site';
 
@@ -11,6 +12,9 @@ const DEFAULT_OG = { url: '/og/default.png', width: 1200, height: 630, alt: 'Soc
 
 /** A per-page share image if one was generated (public/og/<id>.jpg), else the site default. */
 function ogImage(id?: string, alt?: string) {
+  // Supplied 16:9 artwork wins (public/art/<id>-16x9.*, cropped to 1200×630 by scripts/art.mjs).
+  const supplied = id ? (ART as Record<string, { '16x9'?: { og?: string; alt?: string } }>)[id]?.['16x9'] : undefined;
+  if (supplied?.og) return { url: supplied.og, width: 1200, height: 630, alt: alt || supplied.alt || '' };
   if (id && fs.existsSync(path.join(process.cwd(), 'public', 'og', id + '.jpg'))) {
     return { url: `/og/${id}.jpg`, width: 1200, height: 630, alt: alt || '' };
   }
