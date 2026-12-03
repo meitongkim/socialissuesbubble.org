@@ -21,6 +21,26 @@
       "og": "/art/_gen/grammar-of-power-og.jpg"
     }
   },
+  "podcast": {
+    "1x1": {
+      "srcSet": [
+        [
+          "/art/_gen/podcast-1x1-320.webp",
+          320
+        ],
+        [
+          "/art/_gen/podcast-1x1-800.webp",
+          800
+        ],
+        [
+          "/art/_gen/podcast-1x1-1254.webp",
+          1254
+        ]
+      ],
+      "alt": "Illustration: two microphones on a desk with headphones, an open notebook and pen, a mug and a lamp, under a trailing plant.",
+      "credit": ""
+    }
+  },
   "portrait-harman": {
     "1x1": {
       "srcSet": [
@@ -74,6 +94,22 @@
         ]
       ],
       "alt": "Portrait of Ryna, SIB° contributor",
+      "credit": ""
+    }
+  },
+  "review-00": {
+    "3x2": {
+      "srcSet": [
+        [
+          "/art/_gen/review-00-3x2-800.webp",
+          800
+        ],
+        [
+          "/art/_gen/review-00-3x2-1536.webp",
+          1536
+        ]
+      ],
+      "alt": "A collage of the issue's scenes: prayer at a temple, commuters on their phones, women talking around a table, a student studying, a speaker at a podium, a civic building and a podcast desk.",
       "credit": ""
     }
   },

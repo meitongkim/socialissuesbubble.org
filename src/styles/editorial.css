@@ -429,3 +429,15 @@ body:has(.portal.is-skipping) .main > :not(.portal), body:has(.portal.is-skippin
 .teamrole.is-filled > .teamrole__pic { grid-row: 1 / span 3; }
 .teamrole.is-filled { row-gap: 4px; align-content: start; grid-auto-rows: min-content; }
 .byline__av.has-photo { background: var(--bg-raised); }
+/* The SIB Review: a landscape collage sits on paper stock between the masthead band and the title label. */
+.cover.has-art.is-landscape { background: var(--brand-canvas); container-type: inline-size; }
+.cover.has-art.is-landscape img { inset: auto; left: 5cqw; right: 5cqw; top: 31cqw; width: 90cqw; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border: .8cqw solid var(--brand-ink); }
+.covers__item .cover.has-art.is-landscape { background: var(--brand-canvas); }
+
+/* Podcast studio: show cover beside the deck */
+.studio__cover { margin: 0 0 var(--space-5); max-width: 420px; border: var(--border-poster) solid var(--brand-canvas); box-shadow: 8px 8px 0 var(--brand-acid); }
+.studio__cover img { display: block; width: 100%; height: auto; }
+@media (min-width: 900px) {
+  .studio__cover { float: left; width: 34%; margin: 0 var(--space-6) var(--space-4) 0; }
+  .studio__deck { overflow: hidden; }
+}

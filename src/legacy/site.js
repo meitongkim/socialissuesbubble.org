@@ -858,7 +858,7 @@ var RC_SIZES = '(min-width: 1280px) 400px, (min-width: 720px) 45vw, 90vw';
 // Where a wide crop (16:9, 21:9) should anchor when the subject sits high in the 3:2 artwork.
 var WIDE_FOCUS = { 'brief-02': '50% 28%' };
 // Batch 04: podcast, Review and event art. Concept illustrations; titles and issue details stay live text.
-function epArt(id) { return { src: '/img/' + id + '-800.webp', srcSet: '/img/' + id + '-400.webp 400w, img/' + id + '-800.webp 800w', sample: true }; }
+function epArt(id) { var pc = artFor(id, 1, '160px') || artFor('podcast', 1, '160px'); if (pc) return pc; return { src: '/img/' + id + '-800.webp', srcSet: '/img/' + id + '-400.webp 400w, img/' + id + '-800.webp 800w', sample: true }; }
 var EVENT_ART = { Roundtable: ['roundtable', 'Illustration: people seated around a Lilac oval table with papers, seen from above.'], Workshop: ['workshop', 'Illustration: hands editing pages with a pencil on a worktable, seen from above.'], 'Listening session': ['listening', 'Illustration: small groups at round tables under hanging Acid and Red lights.'] };
 function eventImg(format) { var e = EVENT_ART[format]; if (!e) return undefined; var b = '/img/event-' + e[0]; return { src: b + '-800.webp', srcSet: b + '-400.webp 400w, ' + b + '-800.webp 800w', sizes: '(min-width: 640px) 240px, 90vw', alt: e[1], sample: true }; }
 function authorsOf(p) { return (p.authors || [p.author]).map(function (id) { return P[id]; }).filter(Boolean); }
@@ -869,7 +869,7 @@ function initialsOf(name) { return name.split(/\s+/).map(function (w) { return w
 function ratioOf(r) { if (!r) return 0.8; var m = String(r).split('/'); return m.length === 2 ? parseFloat(m[0]) / parseFloat(m[1]) : 1; }
 // Supplied artwork (public/art/, processed by scripts/art.mjs). Picks the closest shape to the slot:
 // 16x9 featured, 4x3 cards, 3x4 magazine covers, 1x1 portraits and podcast. Falls back to the next best shape.
-var SHAPE_ORDER = { '16x9': ['16x9', '4x3', '1x1', '3x4'], '4x3': ['4x3', '16x9', '1x1', '3x4'], '1x1': ['1x1', '4x3', '3x4', '16x9'], '3x4': ['3x4', '1x1', '4x3', '16x9'] };
+var SHAPE_ORDER = { '16x9': ['16x9', '3x2', '4x3', '1x1', '3x4'], '4x3': ['4x3', '3x2', '16x9', '1x1', '3x4'], '1x1': ['1x1', '4x3', '3x2', '3x4', '16x9'], '3x4': ['3x4', '1x1', '4x3', '3x2', '16x9'] };
 function shapeFor(ratio) { var r = typeof ratio === 'number' ? ratio : ratioOf(ratio); return r >= 1.55 ? '16x9' : r >= 1.12 ? '4x3' : r >= 0.9 ? '1x1' : '3x4'; }
 function artFor(key, ratio, sizes) {
   var a = ART[key]; if (!a) return null;
@@ -879,6 +879,7 @@ function artFor(key, ratio, sizes) {
   var out = { src: big[0], srcSet: e.srcSet.map(function (x) { return x[0] + ' ' + x[1] + 'w'; }).join(', '), sizes: sizes || (want === '16x9' ? '(min-width: 1280px) 60vw, 100vw' : '(min-width: 1280px) 30vw, (min-width: 720px) 45vw, 90vw'), alt: e.alt || '', sample: false, supplied: true };
   if (e.credit) out.credit = e.credit;
   if (e.position) out.focus = e.position;
+  out.shape = shape;
   return out;
 }
 // Portraits: public/art/portrait-<first name>-1x1.jpg
@@ -1168,7 +1169,7 @@ function Home() {
     // G — The Bubble Podcast (preview)
     h('section', { className: 'sec podband', 'aria-labelledby': 'pod-h' }, h(Wrap, null,
       h(Reveal, { kind: 'sweep' }, h(S.SectionHeader, { number: h(Scramble, { text: '06', hidden: true }), id: 'pod-h', title: 'The Bubble', emphasis: 'Podcast', action: { label: 'About the podcast', href: '#podcast' } })),
-      h(Soon, { className: 'soon--wide soon--band', img: '/img/ep-00-800.webp', title: 'The Bubble Podcast', body: PODCAST_BLURB, cta: ['Help make the podcast', '#get-involved'] }))),
+      h(Soon, { className: 'soon--wide soon--band', img: (artFor('podcast', 1, '(min-width: 900px) 33vw, 90vw') || { src: '/img/ep-00-800.webp' }).src, title: 'The Bubble Podcast', body: PODCAST_BLURB, cta: ['Help make the podcast', '#get-involved'] }))),
 
     // H — The SIB Review (preview)
     h(Section, { id: 'review-home' }, h(Reveal, { kind: 'sweep' }, h(S.SectionHeader, { number: h(Scramble, { text: '07', hidden: true }), id: 'review-home-h', title: 'The SIB', emphasis: 'Review', action: { label: 'About the Review', href: '#review' } })),
@@ -1188,6 +1189,14 @@ function Home() {
 }
 
 function ReviewCover(p) {
+  var sup = artFor('review-' + p.no, 2 / 3, '(min-width: 768px) 34vw, 90vw');
+  if (sup) {
+    var wide = sup.shape !== '3x4';
+    return h('div', { className: cx('cover has-art is-supplied', wide && 'is-landscape'), role: 'img', 'aria-label': 'The SIB Review, Issue ' + p.no + ': ' + p.title + '. ' + (sup.alt || 'Cover illustration.') },
+      h('img', { src: sup.src, srcSet: sup.srcSet, sizes: sup.sizes, alt: '', loading: 'lazy', decoding: 'async' }),
+      h('span', { className: 'cover__band' }, h('span', { className: 'cover__mast' }, 'The SIB Review'), h('span', { className: 'cover__no' }, 'No. ' + p.no)),
+      h('span', { className: 'cover__label' }, h('span', { className: 'cover__title' }, p.title), h('span', { className: 'cover__foot' }, 'Issue ' + p.no + (p.note ? ' · ' + p.note : '') + ' · Coming soon')));
+  }
   if (p.art) {
     var b = '/img/review-cover-' + p.no;
     return h('div', { className: 'cover has-art', role: 'img', 'aria-label': 'The SIB Review, Issue ' + p.no + ': ' + p.title + '. Cover illustration.' },
@@ -1351,6 +1360,7 @@ function PodcastPage() {
   var bars = Array.from({ length: 48 }, function (_, i) { return 18 + Math.round(Math.abs(Math.sin(i * .55) * Math.cos(i * .23)) * 78); });
   return h(F, null, h(PageHead, { index: '05', kicker: 'The Bubble Podcast · studio', title: 'The Bubble Podcast', intro: 'Audio-first conversations about the issues that won’t stay in their lanes.' }),
     h('section', { className: 'studio' }, h(Wrap, null,
+      (function () { var pc = artFor('podcast', 1, '(min-width: 900px) 30vw, 90vw'); return pc && h('figure', { className: 'studio__cover' }, h('img', { src: pc.src, srcSet: pc.srcSet, sizes: pc.sizes, alt: pc.alt, width: 1200, height: 1200, decoding: 'async' })); })(),
       h('div', { className: 'studio__deck' },
         h('p', { className: 'studio__label' }, feat ? 'Featured episode' : 'Episode 00 · in planning'),
         h('h2', { className: 'studio__title' }, feat ? feat.title : 'The first episode is being recorded'),

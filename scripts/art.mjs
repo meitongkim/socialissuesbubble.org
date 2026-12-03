@@ -3,7 +3,7 @@
 // File names: <key>-<shape>.<jpg|jpeg|png|webp>
 //   key   = an article id (spirituality), topic-<topic id> (topic-healthcare),
 //           portrait-<first name> (portrait-harman), or a page key (review-00, podcast, about…)
-//   shape = 16x9 (featured), 4x3 (cards), 3x4 (magazine covers), 1x1 (portraits, podcast)
+//   shape = 16x9 (featured), 4x3 (cards), 3x4 (magazine covers), 1x1 (portraits, podcast), 3x2 (landscape spreads)
 // Optional details per image live in public/art/credits.json: { "<key>-<shape>": { alt, credit, finish, palette } }
 //   position: CSS object-position for crops on the site, e.g. "78% 35%" (subject on the right)
 //   finish: "print"   adds the SIB° paper grain and halftone texture
@@ -20,7 +20,7 @@ const SRC = path.join(ROOT, 'public/art');
 const OUT = path.join(SRC, '_gen');
 const MANIFEST = path.join(ROOT, 'src/content/art-manifest.json');
 const COLORS = { blue: '#3155FF', acid: '#DFFF52', lilac: '#C8B8FF', red: '#FF4D42', paper: '#F4F1EA', ink: '#111111' };
-const SHAPES = { '16x9': [16, 9, [800, 1600, 2400]], '4x3': [4, 3, [600, 1200, 1600]], '3x4': [3, 4, [600, 1200, 1500]], '1x1': [1, 1, [320, 800, 1600]] };
+const SHAPES = { '16x9': [16, 9, [800, 1600, 2400]], '4x3': [4, 3, [600, 1200, 1600]], '3x4': [3, 4, [600, 1200, 1500]], '1x1': [1, 1, [320, 800, 1600]], '3x2': [3, 2, [800, 1536, 2400]] };
 
 const hex = (c) => { const v = (COLORS[c] || c).replace('#', ''); return [0, 2, 4].map((i) => parseInt(v.slice(i, i + 2), 16)); };
 const credits = fs.existsSync(path.join(SRC, 'credits.json')) ? JSON.parse(fs.readFileSync(path.join(SRC, 'credits.json'), 'utf8')) : {};
@@ -52,10 +52,10 @@ async function finish(img, opts, w, h) {
 }
 
 fs.mkdirSync(OUT, { recursive: true });
-const files = fs.existsSync(SRC) ? fs.readdirSync(SRC).filter((f) => /^[a-z0-9-]+-(16x9|4x3|3x4|1x1)\.(jpe?g|png|webp)$/i.test(f)) : [];
+const files = fs.existsSync(SRC) ? fs.readdirSync(SRC).filter((f) => /^[a-z0-9-]+-(16x9|4x3|3x4|1x1|3x2)\.(jpe?g|png|webp)$/i.test(f)) : [];
 const manifest = {};
 for (const f of files.sort()) {
-  const m = /^(.+)-(16x9|4x3|3x4|1x1)\.[a-z]+$/i.exec(f);
+  const m = /^(.+)-(16x9|4x3|3x4|1x1|3x2)\.[a-z]+$/i.exec(f);
   const key = m[1].toLowerCase(), shape = m[2], name = key + '-' + shape;
   const [rw, rh, widths] = SHAPES[shape];
   const opts = credits[name] || credits[key] || {};
