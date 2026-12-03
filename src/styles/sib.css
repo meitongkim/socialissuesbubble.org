@@ -1,3 +1,5 @@
+/* SIB° plays its motion for every visitor (owner's decision, Dec 2026). The original reduced-motion
+   rules are kept but switched off: '(update: none)' only matches print/e-ink. Remove it to restore them. */
 /* SIB° design system stylesheet (tokens, components, pages). Ported unchanged from the Claude Design project. */
 /* Direction B · Collision. Tokens from the SIB° design system. */
 :root {
@@ -868,7 +870,7 @@ textarea.sib-input { min-height: 120px; resize: vertical; }
 .sib-meta { font: 500 12px/1.4 var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); }
 
 /* Reduced motion: no marquee, no pops, instant transitions */
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (update: none) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
   .sib-ticker__track { animation: none !important; }
   .sib-ticker__viewport { overflow-x: auto; }
@@ -1085,7 +1087,7 @@ textarea.sib-input { min-height: 120px; resize: vertical; }
 .sib-band { --accent: var(--brand-acid); --outline: var(--brand-ink); border-block: var(--border-poster) solid var(--brand-ink); }
 .sib-band--red { background: var(--band-red); color: var(--on-band-red); --text: var(--on-band-red); --border: var(--on-band-red); --link: var(--on-band-red); --text-muted: var(--on-band-red); --on-band: var(--on-band-red); --focus: var(--on-band-red); --focus-on-band: var(--on-band-red); }
 .sib-prose h3 { font-weight: 700; }
-@media (prefers-reduced-motion: reduce) { .sib-btn:hover, .sib-card:hover, .sib-rcard:hover, .sib-chip:hover, .sib-iconbtn:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) and (update: none) { .sib-btn:hover, .sib-card:hover, .sib-rcard:hover, .sib-chip:hover, .sib-iconbtn:hover { transform: none; } }
 /* cluster tones on map nodes and bubbles (after base fills; selection wins) */
 .sib-map__node.tone-power, .sib-bubble.tone-power { background: var(--tone-power); color: var(--brand-ink); }
 .sib-map__node.tone-wellbeing, .sib-bubble.tone-wellbeing { background: var(--tone-wellbeing); color: var(--brand-ink); }
@@ -1151,7 +1153,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @keyframes sib-vt-circle { from { clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 30%)); } to { clip-path: circle(150vmax at var(--vt-x, 50%) var(--vt-y, 30%)); } }
 ::view-transition-old(root) { animation: none; }
 ::view-transition-new(root) { animation: sib-vt-circle var(--dur-reveal) var(--ease-inout); }
-@media (prefers-reduced-motion: reduce) { ::view-transition-new(root) { animation: none; } }
+@media (prefers-reduced-motion: reduce) and (update: none) { ::view-transition-new(root) { animation: none; } }
 
 /* ---------- Hero ---------- */
 .home-hero { border-bottom: 1px solid var(--border); padding-block: var(--space-7) var(--space-8); background-image: linear-gradient(var(--border-muted) 1px, transparent 1px); background-size: 100% 96px; background-position: 0 -1px; }
@@ -1747,7 +1749,7 @@ html[data-theme=dark] .universe .mappanel { --outline: var(--brand-canvas); }
 .tx-sweep.is-still .sib-sechead__title em { transition: none; background-size: 100% 100%; color: var(--on-selected); }
 .tx-bubble.is-still .sib-bigq__q { clip-path: none; transition: none; } .tx-bubble.is-still .sib-bigq__head::before, .tx-bubble.is-still .sib-bigq__head::after { display: none; }
 .tx-ring.is-still .tx-ring__svg path { transition: none; animation: none; stroke-dashoffset: 0; }
-@media (prefers-reduced-motion: reduce) { .tx-drop__w { opacity: 1 !important; animation: none !important; } .tx-bubble .sib-bigq__q { clip-path: none !important; } .tx-bubble .sib-bigq__head::before, .tx-bubble .sib-bigq__head::after { display: none; } .tx-ring__svg path { animation: none !important; stroke-dashoffset: 0 !important; } .tx-sweep .sib-sechead__num { transform: none !important; opacity: 1 !important; } }
+@media (prefers-reduced-motion: reduce) and (update: none) { .tx-drop__w { opacity: 1 !important; animation: none !important; } .tx-bubble .sib-bigq__q { clip-path: none !important; } .tx-bubble .sib-bigq__head::before, .tx-bubble .sib-bigq__head::after { display: none; } .tx-ring__svg path { animation: none !important; stroke-dashoffset: 0 !important; } .tx-sweep .sib-sechead__num { transform: none !important; opacity: 1 !important; } }
 
 /* Section number pops in alongside its scramble */
 .tx-sweep .sib-sechead__num { transform: scale(.3) rotate(-25deg); opacity: 0; transition: transform .7s cubic-bezier(.3, 1.6, .5, 1), opacity .2s; }

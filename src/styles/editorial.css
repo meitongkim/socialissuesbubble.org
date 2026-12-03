@@ -1,3 +1,5 @@
+/* SIB° plays its motion for every visitor (owner's decision, Dec 2026). The original reduced-motion
+   rules are kept but switched off: '(update: none)' only matches print/e-ink. Remove it to restore them. */
 /* =====================================================================
    Editorial system, round 2
    02 compact page mastheads · 03 per-page compositions
@@ -240,8 +242,8 @@
 .atlas__main { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); align-items: start; }
 @media (min-width: 1200px) { .atlas__main { grid-template-columns: minmax(0, 63fr) minmax(0, 37fr); gap: var(--space-6); } }
 
-/* Section headings: one consistent, smaller size; the number sits on the same line */
-.sib-sechead__main { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+/* Section headings: one consistent, smaller size; the number sits above the title, at its left edge */
+.sib-sechead__main { align-items: flex-start; }
 .sib-sechead__title { font-size: clamp(28px, 3.4vw, 52px) !important; line-height: .95 !important; }
 
 /* ================= 01. Navigation: compact sticky header + the SIB° command centre ================= */
@@ -297,7 +299,7 @@
 /* Staggered entrance */
 .sib-mega[open] .sib-mega__primary li, .sib-mega[open] .sib-mega__side > * { animation: mega-item 420ms var(--ease-out, ease-out) both; animation-delay: calc(60ms + var(--i, 0) * 45ms); }
 @keyframes mega-item { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .sib-menu.sib-mega[open], .sib-mega[open] .sib-mega__primary li, .sib-mega[open] .sib-mega__side > * { animation: none; } .sib-mega__label { transition: none; } }
+@media (prefers-reduced-motion: reduce) and (update: none) { .sib-menu.sib-mega[open], .sib-mega[open] .sib-mega__primary li, .sib-mega[open] .sib-mega__side > * { animation: none; } .sib-mega__label { transition: none; } }
 @media (max-width: 520px) { .sib-mega__search span { display: none; } .sib-mega__search { padding: 0 12px; } .sib-mega__primary a { grid-template-columns: 28px minmax(0, 1fr) auto; } .sib-mega__arrow { width: 20px; height: 20px; } }
 
 /* ================= 02. Search the Universe ================= */
@@ -364,7 +366,7 @@
 .nf404__main { animation: nf-spin 40s linear infinite; transform-origin: 112px 140px; }
 @keyframes nf-drift { 50% { transform: translate(10px, -8px); } }
 @keyframes nf-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .nf404__moon, .nf404__main { animation: none; } }
+@media (prefers-reduced-motion: reduce) and (update: none) { .nf404__moon, .nf404__main { animation: none; } }
 
 .sib-mega__top { --text: var(--brand-ink); --accent: var(--brand-blue); }
 .sib-mega__logo svg { color: var(--brand-ink); }
@@ -406,7 +408,7 @@ body:has(.portal.is-skipping) .main > :not(.portal), body:has(.portal.is-skippin
 @media (max-width: 520px) { .portal__top span + span { display: none; } .portal__bar { width: 48px; } }
 /* The site-wide reduced-motion rule (sib.css) shortens every animation to ~0; the intro is exempt
    by design and always plays at full length. */
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (update: none) {
   html body .portal { animation-duration: 950ms !important; }
   html body .portal.is-skipping { animation-duration: 420ms !important; }
   html body .portal__bar { animation-duration: 1700ms !important; }

@@ -18,7 +18,7 @@ function useUid(prefix) {
   return r.current;
 }
 function prefersReducedMotion() {
-  return typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return false; // motion plays for every visitor (owner's decision, Dec 2026)
 }
 function VisuallyHidden(p) { return h('span', { className: 'sib-vh' }, p.children); }
 

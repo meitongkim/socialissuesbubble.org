@@ -942,7 +942,8 @@ var SECTION_OF = { ambassadors: 'get-involved', 'chapters-start': 'get-involved'
 /* ---------------- Homepage text motion ----------------
    Each effect runs once, when its element first scrolls into view.
    Reduced motion: text is shown as is. Screen readers always get the plain text. */
-var REDUCED = (function () { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+// Motion plays for every visitor (owner's decision, Dec 2026); set this back to the media query to honour Reduce motion.
+var REDUCED = false;
 // Fires once the element's top edge passes the lower fifth of the viewport, however tall the element is.
 function useInView(ref) {
   var _s = useState(false), seen = _s[0], setSeen = _s[1];

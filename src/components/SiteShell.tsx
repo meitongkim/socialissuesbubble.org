@@ -35,7 +35,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     const go = (href: string) => {
       const doc = document as DocWithVT;
-      const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      const calm = false; // motion plays for every visitor (owner's decision, Dec 2026)
       if (!doc.startViewTransition || calm) { router.push(href); return; }
       doc.startViewTransition(() => new Promise<void>((resolve) => {
         const done = () => { pending.current = null; resolve(); };
