@@ -554,9 +554,11 @@ function PullQuote(p) {
 function BigQuestion(p) {
   var H = 'h' + (p.level || 2);
   return h('section', { className: cx('sib-bigq', p.className), 'aria-labelledby': 'bigq-title' },
-    h('div', { className: 'sib-bigq__head' }, h('p', { className: 'sib-bigq__kicker' }, p.kicker || 'The Big Question'), h(H, { id: 'bigq-title', className: 'sib-bigq__q' }, p.question),
-      p.art ? h('div', { className: 'sib-bigq__lede' }, p.intro && h('p', { className: 'sib-bigq__intro' }, p.intro), h('figure', { className: 'sib-bigq__art' }, h('img', { src: p.art.src, srcSet: p.art.srcSet, sizes: p.art.sizes, alt: p.art.alt || '', loading: 'lazy', decoding: 'async', style: p.art.focus ? { objectPosition: p.art.focus } : undefined })))
-        : p.intro && h('p', { className: 'sib-bigq__intro' }, p.intro)),
+    p.art
+      ? h('div', { className: 'sib-bigq__head has-art' },
+          h('div', { className: 'sib-bigq__text' }, h('p', { className: 'sib-bigq__kicker' }, p.kicker || 'The Big Question'), h(H, { id: 'bigq-title', className: 'sib-bigq__q' }, p.question), p.intro && h('p', { className: 'sib-bigq__intro' }, p.intro)),
+          h('figure', { className: 'sib-bigq__art' }, h('img', { src: p.art.src, srcSet: p.art.srcSet, sizes: p.art.sizes, alt: p.art.alt || '', loading: 'lazy', decoding: 'async', style: p.art.focus ? { objectPosition: p.art.focus } : undefined })))
+      : h('div', { className: 'sib-bigq__head' }, h('p', { className: 'sib-bigq__kicker' }, p.kicker || 'The Big Question'), h(H, { id: 'bigq-title', className: 'sib-bigq__q' }, p.question), p.intro && h('p', { className: 'sib-bigq__intro' }, p.intro)),
     h('ol', { className: 'sib-bigq__views' }, (p.viewpoints || []).map(function (v, i) {
       return h('li', { key: i, className: 'sib-bigq__view' }, h('span', { className: 'sib-bigq__n', 'aria-hidden': 'true' }, String(i + 1).padStart(2, '0')),
         h('p', { className: 'sib-bigq__label' }, v.label), h('p', { className: 'sib-bigq__sum' }, v.summary), v.source && h('p', { className: 'sib-bigq__src' }, 'Source: ', v.source), v.href && h('a', { href: v.href, className: 'sib-bigq__more' }, 'Read this view', h(VisuallyHidden, null, ': ' + v.label), ' →'));
