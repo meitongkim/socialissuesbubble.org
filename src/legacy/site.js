@@ -422,7 +422,7 @@ var AMB = {
   // Eligibility details: shown publicly only once filled in. Empty = unresolved and hidden.
   eligibility: { age: '16 and above', geography: 'Open internationally. Applicants confirm their country in the form.', language: 'English is the working language. You can run local activities in your own language.' },
   // Resolved 3 November 2026: Programme Terms and Ambassador Handbook (Claude Docs), tracking policy in force,
-  // Mei Tong K. acting coordinator (named in the handbook), no expenses reimbursed, chapter form live.
+  // Mei Tong acting coordinator (named in the handbook), no expenses reimbursed, chapter form live.
   confirm: {
     coordinator: { label: 'Programme coordinator appointed (named in the handbook, not on this page)', ok: true },
     handbook: { label: 'Ambassador handbook, orientation and templates ready', ok: true },
@@ -646,7 +646,7 @@ var CHP = {
   // International chapters shown on the page, in this order, with their current status.
   international: [{ name: 'SIB India', status: 'Planned', note: 'Our first country chapter. Founding team forming.' }, { name: 'SIB UK', status: 'Planned', note: 'Founding team forming.' }],
   eligibility: { age: '16 and above. Organisers aged 16–17 need a parent or guardian’s written consent.', locations: 'Any campus or city, worldwide. One chapter per campus or city during the pilot.' },
-  // Resolved 3 November 2026: Chapter Terms and Charter + Chapter Handbook (Claude Docs); Mei Tong K. acting chapters
+  // Resolved 3 November 2026: Chapter Terms and Charter + Chapter Handbook (Claude Docs); Mei Tong acting chapters
   // coordinator; activities reviewed centrally 14 days ahead; no funding, fundraising or money handled in the pilot.
   confirm: {
     arrangements: { label: 'Application arrangements (form, interview scheduling, decision timing)', ok: true },
@@ -1046,11 +1046,11 @@ var DIALOGUE_FORMATS = [['Interviews', 'One-to-one conversations, printed with t
 var EVENT_FORMATS = [['Roundtables', 'Small, facilitated conversations on one issue.', '/img/event-roundtable-800.webp'], ['Workshops', 'Hands-on sessions on writing, research and design.', '/img/event-workshop-800.webp'], ['Listening sessions', 'We go where the issue is and write down what people tell us.', '/img/event-listening-800.webp']];
 // Team roster. r[2] is a PEOPLE id (links to their profile) or a plain name; leave it out to show the role as open.
 // Only people who have accepted their role are named here.
-var TEAM = { lead: ['Founder and Editor-in-Chief', 'Sets SIB°’s direction, edits the publication, and leads the website, LinkedIn and shared content calendar.', 'contributor-mei-tong-k'],
+var TEAM = { lead: ['Founder and Editor-in-Chief', 'Sets SIB°’s direction, edits the publication, and leads the website, LinkedIn and shared content calendar.', 'contributor-mei-tong'],
   groups: [['Editorial & Zine', [['Director of Editorial & Zine', 'Runs the publishing calendar, edits every piece and leads the SIB° Review zine.'], ['Research & Discussions', 'Research briefs, source checks and discussion prompts.']]],
-    ['Creative & Design', [['Director of Creative & Design', 'Visual identity, infographics, covers and art direction.', 'Tasya'], ['TikTok Lead', 'SIB° on TikTok: short-form video and series.', 'Naya'], ['Social Media & Marketing', 'Instagram, campaigns and audience growth.', 'Sofia N.']]],
+    ['Creative & Design', [['Director of Creative & Design', 'Visual identity, infographics, covers and art direction.', 'Tasya'], ['TikTok Lead', 'SIB° on TikTok: short-form video and series.', 'Naya'], ['Social Media & Marketing', 'Instagram, campaigns and audience growth.', 'Sofia']]],
     ['Interviews & Audio', [['Director of Interviews & Audio', 'Interviews, roundtables and The Bubble Podcast.']]],
-    ['Partnerships & Outreach', [['Director of Partnerships & Outreach', 'Collaborations, outreach and partner organisations.', 'Edith Hoeijaya'], ['Programmes Coordinator', 'Founding Ambassadors and chapters.', 'contributor-mei-tong-k', 'acting']]]] };
+    ['Partnerships & Outreach', [['Director of Partnerships & Outreach', 'Collaborations, outreach and partner organisations.', 'Edith'], ['Programmes Coordinator', 'Founding Ambassadors and chapters.', 'contributor-mei-tong', 'acting']]]] };
 function TeamStructure() {
   var role = function (r, key) { var who = r[2] && P[r[2]], label = who ? who.name : r[2], suffix = r[3] ? ' (' + r[3] + ')' : '';
     return h('li', { key: key, className: cx('teamrole', label && 'is-filled') }, label && h(Avatar, { name: label, size: 64, className: 'teamrole__pic' }), h('p', { className: 'teamrole__t' }, r[0]), h('p', { className: 'teamrole__d' }, r[1]),
@@ -1135,7 +1135,7 @@ function Home() {
         h('article', { className: 'board__finding' }, h('div', { className: 'board__row sib-meta' }, h('span', null, 'Research finding'), h('span', { className: 'soon__tag' }, 'Coming soon')),
           h('p', { className: 'board__obstext' }, 'SIB Research briefs will put one finding here each month, with its source, method and limits.'), h('a', { href: '#research', className: 'board__more' }, 'About SIB Research →')),
         h('a', { href: '#bigq', className: 'board__question', 'data-cursor': 'explore' }, h('span', { className: 'sib-meta' }, 'The Big Question'), h('span', { className: 'board__q' }, 'Who decides what counts as a “social issue”?'), h('span', { className: 'sib-meta' }, 'Coming soon →')),
-        h('div', { className: 'board__quote' }, h(S.PullQuote, { tone: 'dialogues', cite: '— Harman and Mei Tong K., The Things We Don’t Pause On' }, 'Your attention remains one of the few resources you control.')),
+        h('div', { className: 'board__quote' }, h(S.PullQuote, { tone: 'dialogues', cite: '— Harman and Mei Tong, The Things We Don’t Pause On' }, 'Your attention remains one of the few resources you control.')),
         h('article', { className: 'board__pod' }, h('p', { className: 'sib-meta' }, 'The Bubble Podcast · coming soon'), h('p', null, 'Audio-first conversations, planned for Spotify and YouTube.'), h('a', { href: '#podcast', className: 'board__more' }, 'About the podcast →')),
         h('article', { className: 'board__obs' }, h('p', { className: 'sib-meta' }, 'Observation'), h('p', { className: 'board__obstext' }, 'Our first five pieces touch ', h('mark', null, String(TOPICS.filter(function (t) { return COUNT[t.id] > 0; }).length) + ' of 16'), ' topics on the Issue Universe.'), h('p', { className: 'sib-meta' }, 'Filed by the editors')),
         h('figure', { className: 'board__photo' }, h(S.ImagePlaceholder, Object.assign({ ratio: '3 / 2', tone: 'blue', src: '/img/notice-photo-1536.webp', srcSet: '/img/notice-photo-800.webp 800w, img/notice-photo-1536.webp 1536w', sizes: '(min-width: 1280px) 56vw, 100vw', focus: '50% 60%', alt: 'Illustration: three young people seen from behind share one phone on a bench at a void deck, in Blue duotone.' }, artFor('section-noticing', '3 / 2', '(min-width: 1280px) 56vw, 100vw'))), h('figcaption', { className: 'sib-meta' }, 'Illustration: SIB°')))),
@@ -1583,7 +1583,7 @@ function About() {
         h('p', { className: 'lede' }, 'Social issues are often framed as distant: headlines that belong to “elsewhere”, problems that exist outside our personal lives. In reality, they live quietly among us, in the languages we inherit, the systems we move through, the histories we’re taught to forget and the identities we’re still learning how to name.'),
         P('Social Issues Bubble was created from this understanding. We believe that storytelling, education and community-based activism are not separate practices, but deeply interconnected ones.'),
         h('h2', null, 'How we began'),
-        h('p', null, 'Social Issues Bubble was founded by ', h('a', { href: '#contributor-mei-tong-k' }, 'Mei Tong K.'), ' and is supported by students and creatives across disciplines: people who came to social awareness not through a single academic path, but through lived experience, curiosity and the discomfort of unanswered questions.'),
+        h('p', null, 'Social Issues Bubble was founded by ', h('a', { href: '#contributor-mei-tong' }, 'Mei Tong'), ' and is supported by students and creatives across disciplines: people who came to social awareness not through a single academic path, but through lived experience, curiosity and the discomfort of unanswered questions.'),
         P('We found that many conversations around justice were either oversimplified for virality or locked behind inaccessible circles. Nuance was lost. Empathy became a performance. Young voices were, more often than not, spoken about rather than listened to.'),
         P('This platform exists to slow that process down. We navigate the intersections of mental health, identity, race, gender, class, culture, education and belonging: not as isolated topics, but as overlapping realities. We are built around learning, unlearning and listening. Together, we imagine a world where understanding is not passive, but practised.')),
       h('div', { className: 'aboutlogo' }, h(S.Logo, { height: 120, animated: true }), h('p', { className: 'sib-meta' }, 'Social Issues Bubble · SIB°')))),
