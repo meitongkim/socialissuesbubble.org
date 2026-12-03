@@ -33,5 +33,29 @@
   },
   "review-00-3x2": {
     "alt": "A collage of the issue's scenes: prayer at a temple, commuters on their phones, women talking around a table, a student studying, a speaker at a podium, a civic building and a podcast desk."
+  },
+  "section-noticing-4x3": {
+    "alt": "Illustration: three young friends sit together at a void deck under HDB blocks, smiling at something on one phone.",
+    "position": "55% 45%"
+  },
+  "research-briefs-4x3": {
+    "alt": "Illustration: a young woman in glasses reads a report and annotates it at a desk of books, charts and a laptop.",
+    "position": "50% 40%"
+  },
+  "data-notes-4x3": {
+    "alt": "Illustration: hands hold a magnifying glass over bar charts, pie charts and maps spread on a desk beside a globe.",
+    "position": "50% 50%"
+  },
+  "explainers-4x3": {
+    "alt": "Illustration: a student in glasses reads among stacks of books at a library desk under a lamp.",
+    "position": "55% 40%"
+  },
+  "big-question-16x9": {
+    "alt": "Illustration: young people around a table debate a question, one speaking with open hands while others listen.",
+    "position": "50% 35%"
+  },
+  "bubble-brief-16x9": {
+    "alt": "Illustration: a desk with a folded newspaper, coffee, an open notebook and pen, envelopes and a laptop by a window.",
+    "position": "50% 50%"
   }
 }

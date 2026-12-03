@@ -1035,7 +1035,7 @@ function card(p, opts) {
 // A preview of a format SIB° is preparing: art, what it will be, a way to help. No invented titles, findings or people.
 function Soon(p) {
   return h('article', { className: cx('soon', p.className) },
-    p.art ? h('div', { className: 'soon__art' }, p.art) : p.img && h('div', { className: 'soon__art' }, h('img', { src: p.img, alt: '', loading: 'lazy', decoding: 'async' })),
+    p.art ? h('div', { className: 'soon__art' }, p.art) : p.img && h('div', { className: 'soon__art' }, h('img', { src: p.img, srcSet: p.imgSet, sizes: p.imgSizes, alt: '', loading: 'lazy', decoding: 'async', style: p.imgFocus ? { objectPosition: p.imgFocus } : undefined })),
     h('div', { className: 'soon__body' }, h('span', { className: 'soon__tag' }, p.tag || 'Coming soon'), h(p.level || 'h3', { className: 'soon__t' }, p.title), h('p', { className: 'soon__d' }, p.body),
       p.cta && h(S.Button, { href: p.cta[1], variant: 'secondary', size: 's', iconEnd: 'arrow-right' }, p.cta[0])));
 }
@@ -1138,7 +1138,7 @@ function Home() {
         h('div', { className: 'board__quote' }, h(S.PullQuote, { tone: 'dialogues', cite: '— Harman and Mei Tong K., The Things We Don’t Pause On' }, 'Your attention remains one of the few resources you control.')),
         h('article', { className: 'board__pod' }, h('p', { className: 'sib-meta' }, 'The Bubble Podcast · coming soon'), h('p', null, 'Audio-first conversations, planned for Spotify and YouTube.'), h('a', { href: '#podcast', className: 'board__more' }, 'About the podcast →')),
         h('article', { className: 'board__obs' }, h('p', { className: 'sib-meta' }, 'Observation'), h('p', { className: 'board__obstext' }, 'Our first five pieces touch ', h('mark', null, String(TOPICS.filter(function (t) { return COUNT[t.id] > 0; }).length) + ' of 16'), ' topics on the Issue Universe.'), h('p', { className: 'sib-meta' }, 'Filed by the editors')),
-        h('figure', { className: 'board__photo' }, h(S.ImagePlaceholder, { ratio: '3 / 2', tone: 'blue', src: '/img/notice-photo-1536.webp', srcSet: '/img/notice-photo-800.webp 800w, img/notice-photo-1536.webp 1536w', sizes: '(min-width: 1280px) 56vw, 100vw', focus: '50% 60%', alt: 'Illustration: three young people seen from behind share one phone on a bench at a void deck, in Blue duotone.' }), h('figcaption', { className: 'sib-meta' }, 'Illustration: SIB°')))),
+        h('figure', { className: 'board__photo' }, h(S.ImagePlaceholder, Object.assign({ ratio: '3 / 2', tone: 'blue', src: '/img/notice-photo-1536.webp', srcSet: '/img/notice-photo-800.webp 800w, img/notice-photo-1536.webp 1536w', sizes: '(min-width: 1280px) 56vw, 100vw', focus: '50% 60%', alt: 'Illustration: three young people seen from behind share one phone on a bench at a void deck, in Blue duotone.' }, artFor('section-noticing', '3 / 2', '(min-width: 1280px) 56vw, 100vw'))), h('figcaption', { className: 'sib-meta' }, 'Illustration: SIB°')))),
 
     // C — The latest
     h(Section, { id: 'latest', className: 'sec--tight' }, h(Reveal, { kind: 'sweep' }, h(S.SectionHeader, { number: h(Scramble, { text: '03', hidden: true }), id: 'latest-h', title: 'The latest', action: { label: 'Archive', href: '#publications' } })),
@@ -1158,13 +1158,13 @@ function Home() {
 
     // E — The Big Question (format preview)
     h('section', { className: 'sib-band bigq-band', id: 'bigq' }, h(Wrap, null,
-      h(Reveal, { kind: 'bubble' }, h(S.BigQuestion, { kicker: 'The Big Question · coming soon', question: 'Who decides what counts as a “social issue”?', intro: 'A recurring feature: one question, several positions in their holders’ own terms, each attributed to its sources when published. The first edition will explore these four.',
+      h(Reveal, { kind: 'bubble' }, h(S.BigQuestion, { art: artFor('big-question', '16 / 9', '(min-width: 1024px) 40vw, 90vw'), kicker: 'The Big Question · coming soon', question: 'Who decides what counts as a “social issue”?', intro: 'A recurring feature: one question, several positions in their holders’ own terms, each attributed to its sources when published. The first edition will explore these four.',
         viewpoints: [{ label: 'Lived experience first', summary: 'An issue is social when the people living it say it is, whether or not it is measured yet.' }, { label: 'Evidence first', summary: 'An issue becomes social when data shows a pattern beyond individual choice.' }, { label: 'Rights first', summary: 'An issue is social when it touches rights a society has already agreed to protect.' }, { label: 'Attention first', summary: 'In practice, media and politics decide by choosing what to cover and fund.' }],
         related: [{ label: 'The Things We Don’t Pause On', href: '#article-things-we-dont-pause-on' }, { label: 'The Grammar of Power', href: '#article-grammar-of-power' }, { label: 'Editorial standards', href: '#standards' }] })))),
 
     // F — SIB Research (preview)
     h(Section, { id: 'research-home' }, h(Reveal, { kind: 'sweep' }, h(S.SectionHeader, { number: h(Scramble, { text: '05', hidden: true }), id: 'research-home-h', title: 'SIB', emphasis: 'Research', action: { label: 'About research', href: '#research' } })),
-      h('div', { className: 'soongrid' }, RESEARCH_FORMATS.map(function (f) { return h(Soon, { key: f[0], img: f[2], title: f[0], body: f[1] }); }))),
+      h('div', { className: 'soongrid' }, RESEARCH_FORMATS.map(function (f, i) { var a = artFor(['research-briefs', 'data-notes', 'explainers'][i], '4 / 3', '(min-width: 900px) 30vw, 90vw'); return h(Soon, { key: f[0], img: a ? a.src : f[2], imgSet: a && a.srcSet, imgSizes: a && a.sizes, imgFocus: a && a.focus, title: f[0], body: f[1] }); }))),
 
     // G — The Bubble Podcast (preview)
     h('section', { className: 'sec podband', 'aria-labelledby': 'pod-h' }, h(Wrap, null,
@@ -1442,7 +1442,7 @@ function Article(p) {
           real ? h('div', { className: 'article__author' }, h('p', { className: 'sib-meta' }, 'About the authors'), aus.map(function (x) { return h(AuthorCardP, { key: x.id, name: x.name, role: x.role, bio: x.bio, href: personHref(x.id), topics: x.topics.map(function (t) { return T[t].label; }) }); }))
           : h('div', { className: 'article__author' }, h('p', { className: 'sib-meta' }, 'About the ' + (isEpisode ? 'host' : 'author')), h(AuthorCardP, { name: pname(au), role: au.role, bio: au.bio, href: personHref(au.id), topics: au.topics.map(function (t) { return T[t].label; }) }))))),
     h('section', { className: 'sec related', 'aria-labelledby': 'rel-h' }, h(Wrap, null, h(S.SectionHeader, { id: 'rel-h', title: 'Connected', emphasis: 'reading' }), h('div', { className: 'archive archive--three' }, related.map(function (x) { return card(x, {}); })))),
-    h('section', { className: 'sec', 'aria-label': 'Newsletter' }, h(Wrap, null, h('div', { className: 'newsbox' }, h(S.NewsletterForm, null)))));
+    h('section', { className: 'sec', 'aria-label': 'Newsletter' }, h(Wrap, null, h('div', { className: cx('newsbox', ART['bubble-brief'] && 'has-art') }, (function () { var a = artFor('bubble-brief', '16 / 9', '(min-width: 900px) 360px, 90vw'); return a && h('figure', { className: 'newsbox__art' }, h('img', { src: a.src, srcSet: a.srcSet, sizes: a.sizes, alt: a.alt, loading: 'lazy', decoding: 'async', style: a.focus ? { objectPosition: a.focus } : undefined })); })(), h(S.NewsletterForm, { title: 'The Bubble Brief' })))));
 }
 // APA reference list: *text* is italic (titles, journals, volumes); URLs and DOIs become links.
 function refParts(t) {

@@ -441,3 +441,14 @@ body:has(.portal.is-skipping) .main > :not(.portal), body:has(.portal.is-skippin
   .studio__cover { float: left; width: 34%; margin: 0 var(--space-6) var(--space-4) 0; }
   .studio__deck { overflow: hidden; }
 }
+
+/* Collection 002: Big Question art beside the intro, newsletter art in the sign-up box */
+.sib-bigq__lede { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); align-items: start; margin-top: var(--space-4); }
+@media (min-width: 1024px) { .sib-bigq__lede { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-6); } }
+.sib-bigq__lede .sib-bigq__intro { margin: 0; }
+.sib-bigq__art { margin: 0; aspect-ratio: 16 / 9; border: var(--border-poster) solid var(--brand-canvas); box-shadow: 8px 8px 0 var(--brand-red); overflow: hidden; }
+.sib-bigq__art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.newsbox.has-art { max-width: 1040px; display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); align-items: center; }
+@media (min-width: 900px) { .newsbox.has-art { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); } }
+.newsbox__art { margin: 0; aspect-ratio: 16 / 9; border: var(--border-strong, 2px) solid var(--outline); overflow: hidden; }
+.newsbox__art img { display: block; width: 100%; height: 100%; object-fit: cover; }

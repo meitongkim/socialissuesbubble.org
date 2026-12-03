@@ -1,4 +1,90 @@
 {
+  "big-question": {
+    "16x9": {
+      "srcSet": [
+        [
+          "/art/_gen/big-question-16x9-800.webp",
+          800
+        ],
+        [
+          "/art/_gen/big-question-16x9-1600.webp",
+          1600
+        ],
+        [
+          "/art/_gen/big-question-16x9-1672.webp",
+          1672
+        ]
+      ],
+      "alt": "Illustration: young people around a table debate a question, one speaking with open hands while others listen.",
+      "credit": "",
+      "position": "50% 35%",
+      "og": "/art/_gen/big-question-og.jpg"
+    }
+  },
+  "bubble-brief": {
+    "16x9": {
+      "srcSet": [
+        [
+          "/art/_gen/bubble-brief-16x9-800.webp",
+          800
+        ],
+        [
+          "/art/_gen/bubble-brief-16x9-1600.webp",
+          1600
+        ],
+        [
+          "/art/_gen/bubble-brief-16x9-1672.webp",
+          1672
+        ]
+      ],
+      "alt": "Illustration: a desk with a folded newspaper, coffee, an open notebook and pen, envelopes and a laptop by a window.",
+      "credit": "",
+      "position": "50% 50%",
+      "og": "/art/_gen/bubble-brief-og.jpg"
+    }
+  },
+  "data-notes": {
+    "4x3": {
+      "srcSet": [
+        [
+          "/art/_gen/data-notes-4x3-600.webp",
+          600
+        ],
+        [
+          "/art/_gen/data-notes-4x3-1200.webp",
+          1200
+        ],
+        [
+          "/art/_gen/data-notes-4x3-1448.webp",
+          1448
+        ]
+      ],
+      "alt": "Illustration: hands hold a magnifying glass over bar charts, pie charts and maps spread on a desk beside a globe.",
+      "credit": "",
+      "position": "50% 50%"
+    }
+  },
+  "explainers": {
+    "4x3": {
+      "srcSet": [
+        [
+          "/art/_gen/explainers-4x3-600.webp",
+          600
+        ],
+        [
+          "/art/_gen/explainers-4x3-1200.webp",
+          1200
+        ],
+        [
+          "/art/_gen/explainers-4x3-1448.webp",
+          1448
+        ]
+      ],
+      "alt": "Illustration: a student in glasses reads among stacks of books at a library desk under a lamp.",
+      "credit": "",
+      "position": "55% 40%"
+    }
+  },
   "grammar-of-power": {
     "16x9": {
       "srcSet": [
@@ -97,6 +183,27 @@
       "credit": ""
     }
   },
+  "research-briefs": {
+    "4x3": {
+      "srcSet": [
+        [
+          "/art/_gen/research-briefs-4x3-600.webp",
+          600
+        ],
+        [
+          "/art/_gen/research-briefs-4x3-1200.webp",
+          1200
+        ],
+        [
+          "/art/_gen/research-briefs-4x3-1448.webp",
+          1448
+        ]
+      ],
+      "alt": "Illustration: a young woman in glasses reads a report and annotates it at a desk of books, charts and a laptop.",
+      "credit": "",
+      "position": "50% 40%"
+    }
+  },
   "review-00": {
     "3x2": {
       "srcSet": [
@@ -111,6 +218,27 @@
       ],
       "alt": "A collage of the issue's scenes: prayer at a temple, commuters on their phones, women talking around a table, a student studying, a speaker at a podium, a civic building and a podcast desk.",
       "credit": ""
+    }
+  },
+  "section-noticing": {
+    "4x3": {
+      "srcSet": [
+        [
+          "/art/_gen/section-noticing-4x3-600.webp",
+          600
+        ],
+        [
+          "/art/_gen/section-noticing-4x3-1200.webp",
+          1200
+        ],
+        [
+          "/art/_gen/section-noticing-4x3-1448.webp",
+          1448
+        ]
+      ],
+      "alt": "Illustration: three young friends sit together at a void deck under HDB blocks, smiling at something on one phone.",
+      "credit": "",
+      "position": "55% 45%"
     }
   },
   "solving-procrastination": {
