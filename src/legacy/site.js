@@ -875,7 +875,11 @@ function artFor(key, ratio, sizes) {
   var a = ART[key]; if (!a) return null;
   var shape = SHAPE_ORDER[shapeFor(ratio)].filter(function (k) { return a[k]; })[0]; if (!shape) return null;
   var e = a[shape], big = e.srcSet[e.srcSet.length - 1];
-  return { src: big[0], srcSet: e.srcSet.map(function (x) { return x[0] + ' ' + x[1] + 'w'; }).join(', '), sizes: sizes || '(min-width: 1280px) 60vw, 100vw', alt: e.alt || '', credit: e.credit || undefined, sample: false, supplied: true };
+  var want = shapeFor(ratio);
+  var out = { src: big[0], srcSet: e.srcSet.map(function (x) { return x[0] + ' ' + x[1] + 'w'; }).join(', '), sizes: sizes || (want === '16x9' ? '(min-width: 1280px) 60vw, 100vw' : '(min-width: 1280px) 30vw, (min-width: 720px) 45vw, 90vw'), alt: e.alt || '', sample: false, supplied: true };
+  if (e.credit) out.credit = e.credit;
+  if (e.position) out.focus = e.position;
+  return out;
 }
 // Portraits: public/art/portrait-<first name>-1x1.jpg
 function slugName(name) { return String(name || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[\s.]+/)[0].replace(/[^a-z0-9-]/g, ''); }
@@ -1415,7 +1419,7 @@ function Article(p) {
           h('p', { className: 'sib-meta byline__dates' }, h('span', null, 'Published ', h('time', { dateTime: real ? a.iso : undefined }, a.date)), !real && h('span', null, 'Updated ', h('time', null, '[Date]')), h('span', null, (isEpisode ? a.mins + ' min listen' : a.mins + ' min read'))),
           h(Share, null))),
       isEpisode ? h('div', { className: 'article__player' }, h(S.AudioPlayer, { kicker: 'The Bubble Podcast · Ep. ' + a.ep, art: epArt(a.id), title: a.title, duration: a.mins * 60, transcriptHref: '#transcript' }))
-        : COVERS[a.id] ? h(S.ImageFigure, Object.assign({ ratio: '16 / 9', tone: a.img.tone, shape: a.kind === 'perspectives' ? 'arch' : 'rect', eager: true, caption: real ? a.caption : 'Sample cover · concept illustration generated for layout, to be replaced by commissioned artwork.', credit: real ? 'Illustration: SIB°' : 'Illustration: [Artist] for SIB°', className: 'article__hero' }, coverImg(a.id, '16 / 9', '(min-width: 1280px) 1200px, 100vw')))
+        : COVERS[a.id] ? h(S.ImageFigure, Object.assign({ ratio: '16 / 9', tone: a.img.tone, shape: a.kind === 'perspectives' && !ART[a.id] ? 'arch' : 'rect', eager: true, caption: real ? a.caption : 'Sample cover · concept illustration generated for layout, to be replaced by commissioned artwork.', credit: real ? 'Illustration: SIB°' : 'Illustration: [Artist] for SIB°', className: 'article__hero' }, coverImg(a.id, '16 / 9', '(min-width: 1280px) 1200px, 100vw')))
         : h(S.ImageFigure, { ratio: '16 / 9', tone: a.img.tone, shape: a.kind === 'perspectives' ? 'arch' : 'rect', alt: 'Hero image placeholder for ' + a.title, label: '[Hero photograph · 16:9]', caption: '[Caption describing the image.]', credit: 'Photograph: [Name] for SIB°', className: 'article__hero' }),
       h('div', { className: 'article__grid' },
         toc.length ? h('nav', { className: 'toc', 'aria-label': 'On this page' }, h('p', { className: 'sib-meta' }, isEpisode ? 'Chapters' : 'On this page'), h('ol', null, toc.map(function (t) { return h('li', { key: t[0] }, h('a', { href: '#' + t[0] }, t[1])); }))) : h('div', { className: 'toc toc--empty', 'aria-hidden': 'true' }),

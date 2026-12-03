@@ -1,5 +1,31 @@
 {
-  "portrait-mei-1x1": { "alt": "Portrait of Mei Tong K., founder and editor-in-chief of SIB°" },
-  "portrait-harman-1x1": { "alt": "Portrait of Harman, SIB° contributor" },
-  "portrait-ryna-1x1": { "alt": "Portrait of Ryna, SIB° contributor" }
+  "portrait-mei-1x1": {
+    "alt": "Portrait of Mei Tong K., founder and editor-in-chief of SIB°"
+  },
+  "portrait-harman-1x1": {
+    "alt": "Portrait of Harman, SIB° contributor"
+  },
+  "portrait-ryna-1x1": {
+    "alt": "Portrait of Ryna, SIB° contributor"
+  },
+  "spirituality-16x9": {
+    "alt": "Illustration: a young woman prays with eyes closed beside incense and red lanterns, while others read scripture, look skyward and write in a journal.",
+    "position": "33% 40%"
+  },
+  "things-we-dont-pause-on-16x9": {
+    "alt": "Illustration: a crowded commuter train where passengers of different ages stand absorbed in their phones, a city skyline passing outside.",
+    "position": "48% 45%"
+  },
+  "women-for-women-16x9": {
+    "alt": "Illustration: women of different generations, one in a hijab, talk and share notes around a table with a laptop and books.",
+    "position": "50% 40%"
+  },
+  "solving-procrastination-16x9": {
+    "alt": "Illustration: a student rests her head on her arms at a cluttered desk of books, notes, a phone and a laptop, looking away from her work.",
+    "position": "50% 45%"
+  },
+  "grammar-of-power-16x9": {
+    "alt": "Illustration: a woman speaks at a podium of microphones while journalists photograph and take notes and a young audience listens.",
+    "position": "80% 30%"
+  }
 }

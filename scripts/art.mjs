@@ -5,6 +5,7 @@
 //           portrait-<first name> (portrait-harman), or a page key (review-00, podcast, about…)
 //   shape = 16x9 (featured), 4x3 (cards), 3x4 (magazine covers), 1x1 (portraits, podcast)
 // Optional details per image live in public/art/credits.json: { "<key>-<shape>": { alt, credit, finish, palette } }
+//   position: CSS object-position for crops on the site, e.g. "78% 35%" (subject on the right)
 //   finish: "print"   adds the SIB° paper grain and halftone texture
 //           "duotone" maps a photograph onto two SIB° colours (palette, e.g. ["ink", "blue"])
 //
@@ -61,6 +62,7 @@ for (const f of files.sort()) {
   const src = sharp(path.join(SRC, f)).rotate();
   const meta = await src.metadata();
   const entry = { srcSet: [], alt: opts.alt || '', credit: opts.credit || '' };
+  if (opts.position) entry.position = opts.position; // where tall or square crops of this image centre, e.g. "78% 35%"
   // Widths to make: the standard ones that fit the original, plus the original's own width if it falls between.
   const fit = widths.filter((w, i) => i === 0 || w <= meta.width * 1.1);
   if (meta.width > fit[fit.length - 1] && fit.length < widths.length) fit.push(meta.width);

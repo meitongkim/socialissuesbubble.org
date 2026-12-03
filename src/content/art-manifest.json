@@ -1,4 +1,26 @@
 {
+  "grammar-of-power": {
+    "16x9": {
+      "srcSet": [
+        [
+          "/art/_gen/grammar-of-power-16x9-800.webp",
+          800
+        ],
+        [
+          "/art/_gen/grammar-of-power-16x9-1600.webp",
+          1600
+        ],
+        [
+          "/art/_gen/grammar-of-power-16x9-1672.webp",
+          1672
+        ]
+      ],
+      "alt": "Illustration: a woman speaks at a podium of microphones while journalists photograph and take notes and a young audience listens.",
+      "credit": "",
+      "position": "80% 30%",
+      "og": "/art/_gen/grammar-of-power-og.jpg"
+    }
+  },
   "portrait-harman": {
     "1x1": {
       "srcSet": [
@@ -53,6 +75,94 @@
       ],
       "alt": "Portrait of Ryna, SIB° contributor",
       "credit": ""
+    }
+  },
+  "solving-procrastination": {
+    "16x9": {
+      "srcSet": [
+        [
+          "/art/_gen/solving-procrastination-16x9-800.webp",
+          800
+        ],
+        [
+          "/art/_gen/solving-procrastination-16x9-1600.webp",
+          1600
+        ],
+        [
+          "/art/_gen/solving-procrastination-16x9-1672.webp",
+          1672
+        ]
+      ],
+      "alt": "Illustration: a student rests her head on her arms at a cluttered desk of books, notes, a phone and a laptop, looking away from her work.",
+      "credit": "",
+      "position": "50% 45%",
+      "og": "/art/_gen/solving-procrastination-og.jpg"
+    }
+  },
+  "spirituality": {
+    "16x9": {
+      "srcSet": [
+        [
+          "/art/_gen/spirituality-16x9-800.webp",
+          800
+        ],
+        [
+          "/art/_gen/spirituality-16x9-1600.webp",
+          1600
+        ],
+        [
+          "/art/_gen/spirituality-16x9-1672.webp",
+          1672
+        ]
+      ],
+      "alt": "Illustration: a young woman prays with eyes closed beside incense and red lanterns, while others read scripture, look skyward and write in a journal.",
+      "credit": "",
+      "position": "33% 40%",
+      "og": "/art/_gen/spirituality-og.jpg"
+    }
+  },
+  "things-we-dont-pause-on": {
+    "16x9": {
+      "srcSet": [
+        [
+          "/art/_gen/things-we-dont-pause-on-16x9-800.webp",
+          800
+        ],
+        [
+          "/art/_gen/things-we-dont-pause-on-16x9-1600.webp",
+          1600
+        ],
+        [
+          "/art/_gen/things-we-dont-pause-on-16x9-1672.webp",
+          1672
+        ]
+      ],
+      "alt": "Illustration: a crowded commuter train where passengers of different ages stand absorbed in their phones, a city skyline passing outside.",
+      "credit": "",
+      "position": "48% 45%",
+      "og": "/art/_gen/things-we-dont-pause-on-og.jpg"
+    }
+  },
+  "women-for-women": {
+    "16x9": {
+      "srcSet": [
+        [
+          "/art/_gen/women-for-women-16x9-800.webp",
+          800
+        ],
+        [
+          "/art/_gen/women-for-women-16x9-1600.webp",
+          1600
+        ],
+        [
+          "/art/_gen/women-for-women-16x9-1672.webp",
+          1672
+        ]
+      ],
+      "alt": "Illustration: women of different generations, one in a hijab, talk and share notes around a table with a laptop and books.",
+      "credit": "",
+      "position": "50% 40%",
+      "og": "/art/_gen/women-for-women-og.jpg"
     }
   }
 }
