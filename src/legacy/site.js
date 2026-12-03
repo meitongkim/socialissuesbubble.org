@@ -165,6 +165,8 @@ function InPageButton(p) {
 }
 function Art(p) {
   var a = COMP.art[p.k], ed = useCompEd();
+  var sup = p.k === 'hero' && artFor('essay-competition', '16 / 9', '(min-width: 1024px) 50vw, 90vw');
+  if (sup) return h('img', { className: cx('compart compart--supplied', p.className), src: sup.src, srcSet: sup.srcSet, sizes: sup.sizes, alt: p.decorative ? '' : sup.alt, loading: p.eager ? 'eager' : 'lazy', fetchpriority: p.eager ? 'high' : undefined, decoding: 'async', style: sup.focus ? { objectPosition: sup.focus } : undefined });
   var alt = p.decorative ? '' : a.alt;
   if (a.src) return h('img', { className: cx('compart', p.className), src: a.src, alt: alt, loading: p.eager ? 'eager' : 'lazy', fetchpriority: p.eager ? 'high' : undefined, decoding: 'async' });
   return h('div', { className: cx('compart compart--slot', p.className), role: alt ? 'img' : undefined, 'aria-label': alt || undefined, 'aria-hidden': alt ? undefined : 'true' },
@@ -773,7 +775,7 @@ function Chapters() {
             h('p', null, 'We are inviting applications from people ready to build a small, dependable organising team. The founding pilot will support up to ' + CHP.pilotTeams + ' organising teams before wider expansion.')),
           h('div', { className: 'comphero__ctas' }, h(ChpApply), h(InPageButton, { to: 'chp-pathway', variant: 'secondary', size: 'l' }, 'Understand the process')),
           h('dl', { className: 'compfacts amb__facts' }, [['Type', 'Country, campus and city chapters'], ['Team', 'Three-person founding team'], ['Trial', CHP.trialDays + '-day organising trial'], ['Review', CHP.provisionalDays + '-day provisional review period']].map(function (f) { return h('div', { key: f[0], className: 'compfacts__item' }, h('dt', null, f[0]), h('dd', null, f[1])); }))),
-        h('div', { className: 'comphero__art' }, h('img', { className: 'compart amb__art chp__art', src: '/img/event-roundtable-800.webp', alt: '', width: 800, height: 533, fetchpriority: 'high' }))))),
+        h('div', { className: 'comphero__art' }, (function () { var a = artFor('global-chapters', '16 / 9', '(min-width: 1024px) 45vw, 90vw'); return a ? h('img', { className: 'compart amb__art chp__art', src: a.src, srcSet: a.srcSet, sizes: a.sizes, alt: a.alt, width: 1672, height: 941, fetchpriority: 'high' }) : h('img', { className: 'compart amb__art chp__art', src: '/img/event-roundtable-800.webp', alt: '', width: 800, height: 533, fetchpriority: 'high' }); })())))),
 
       // 2 — Purpose
       h(CompSection, { id: 'chp-purpose', n: '01', title: 'A local home for', emphasis: 'thoughtful discussion.' },
@@ -1067,6 +1069,11 @@ function TeamStructure() {
     h('ul', { className: 'team__lead' }, role(TEAM.lead, 'lead')),
     h('div', { className: 'team__groups' }, TEAM.groups.map(function (g) { return h('div', { key: g[0], className: 'team__group' }, h('p', { className: 'sib-meta team__gname' }, g[0]), DEPT_INTRO[g[0]] && h('p', { className: 'team__gintro' }, DEPT_INTRO[g[0]]), h('ul', null, g[1].map(function (r, i) { return role(r, i); }))); })),
     h('p', { className: 'team__note' }, 'A growing core team across four departments, supported by our contributing writers, Founding Ambassadors and chapter organisers. All roles are volunteer and remote.'));
+}
+// A wide artwork strip under a page masthead (supplied art only; renders nothing until the file exists).
+function PageArt(p) {
+  var a = artFor(p.k, '21 / 9', '(min-width: 1280px) 1200px, 100vw'); if (!a) return null;
+  return h('div', { className: 'pageart' }, h(Wrap, null, h('figure', { className: 'pageart__fig' }, h('img', { src: a.src, srcSet: a.srcSet, sizes: a.sizes, alt: a.alt, width: 1672, height: 941, decoding: 'async', fetchpriority: 'high', style: a.focus ? { objectPosition: a.focus } : undefined }))));
 }
 function Wrap(p) { return h('div', { className: cx('wrap', p.className), style: p.style }, p.children); }
 function Section(p) { return h('section', { className: cx('sec', p.className), 'aria-labelledby': p.id ? p.id + '-h' : undefined, id: p.anchor }, h(Wrap, null, p.children)); }
@@ -1637,7 +1644,7 @@ function GetInvolved() {
     location.href = 'mailto:' + CONTACT.careers + '?subject=' + encodeURIComponent('Volunteering with SIB°: ' + f.gi_name.value.trim()) + '&body=' + encodeURIComponent(body);
     setSent(true);
   }
-  return h(F, null, h(PageHead, { kicker: 'Get involved', title: 'The bubble is bigger ', emphasis: 'with you in it.', intro: 'Roles at SIB° are flexible and remote, from a few hours a month to longer-term leadership. We respect rest, mental health and time zones.', aside: h('img', { className: 'pheadart pheadart--tall', src: '/img/get-involved.webp', alt: 'Hands of many people each add a coloured bubble to a growing pile.', width: 900, height: 1280 }) }),
+  return h(F, null, h(PageHead, { kicker: 'Get involved', title: 'The bubble is bigger ', emphasis: 'with you in it.', intro: 'Roles at SIB° are flexible and remote, from a few hours a month to longer-term leadership. We respect rest, mental health and time zones.', aside: ART['write-for-us'] ? undefined : h('img', { className: 'pheadart pheadart--tall', src: '/img/get-involved.webp', alt: 'Hands of many people each add a coloured bubble to a growing pile.', width: 900, height: 1280 }) }), h(PageArt, { k: 'write-for-us' }),
     h(Section, null, h('a', { className: 'compteaser', href: '#ambassadors' }, h('span', { className: 'compteaser__tag' }, 'Applications open'), h('span', { className: 'compteaser__title' }, 'Founding Ambassador Programme'), h('span', { className: 'compteaser__sub' }, 'A volunteer role connecting your community with SIB°'), h('span', { className: 'compteaser__go' }, 'Open the programme page →')),
       !HELD['chapters-start'] && h('a', { className: 'compteaser', href: '#chapters-start' }, h('span', { className: 'compteaser__tag' }, 'Applications open'), h('span', { className: 'compteaser__title' }, 'Start a chapter'), h('span', { className: 'compteaser__sub' }, 'Bring SIB to your campus or city with a three-person founding team'), h('span', { className: 'compteaser__go' }, 'Open the chapter page →')),
       h('div', { className: 'gi' },
@@ -1666,7 +1673,7 @@ function Standards() {
     ['dialogue', 'Dialogue, not dictation', 'We aim to spark dialogue rather than dictate conclusions, and to ground current issues in historical and cultural context.'],
     ['corrections', 'Corrections', h(F, null, 'Spotted an error? Email ', h('a', { className: 'sib-link', href: 'mailto:' + CONTACT.editorial + '?subject=' + encodeURIComponent('Correction') }, CONTACT.editorial), ' with the page and what’s wrong, and we’ll review it.')],
     ['privacy', 'Privacy and programmes', h(F, null, 'How we handle applicant information is set out in our ', h('a', { className: 'sib-link', href: '#privacy' }, 'privacy notice'), '. Programme rules: ', h('a', { className: 'sib-link', href: '#ambassador-terms' }, 'Ambassador Programme Terms'), ', the ', h('a', { className: 'sib-link', href: '#ambassador-tracking-policy' }, 'tracking and verification policy'), ' and the ', h('a', { className: 'sib-link', href: '#chapter-terms' }, 'Chapter Terms and Charter'), '.')]];
-  return h(F, null, h(PageHead, { kicker: 'Editorial standards', serif: true, title: 'How we decide what to publish', intro: 'A plain-language summary of how SIB° works. Fuller policies will be published here as they are adopted.' }),
+  return h(F, null, h(PageHead, { kicker: 'Editorial standards', serif: true, title: 'How we decide what to publish', intro: 'A plain-language summary of how SIB° works. Fuller policies will be published here as they are adopted.' }), h(PageArt, { k: 'editorial-standards' }),
     h(Section, null, h('div', { className: 'narrow' }, h(S.Accordion, { defaultOpen: ['integrity'], items: items.map(function (x) { return { id: x[0], title: x[1], content: h('p', null, x[2]) }; }) }))));
 }
 function Impact() {
@@ -1685,7 +1692,7 @@ function Contact() {
   var dir = [['general', 'General', 'Questions and anything else'], ['editorial', 'Editorial', 'Corrections and editorial questions'], ['submissions', 'Submissions', 'Pitches and finished pieces'], ['partnerships', 'Partnerships', 'Collaborations and chapters'], ['newsletter', 'Newsletter', 'Subscriptions and newsletter questions'], ['competitions', 'Competitions', 'Essay competitions and entries'], ['careers', 'Recruitment', 'Volunteering, ambassadors and team roles'], ['privacy', 'Privacy', 'Data protection and privacy requests']];
   var topics = [{ value: 'submissions', label: 'A pitch' }, { value: 'editorial', label: 'A correction' }, { value: 'partnerships', label: 'A partnership' }, { value: 'careers', label: 'Volunteering' }, { value: 'competitions', label: 'A competition' }, { value: 'privacy', label: 'Privacy' }, { value: 'general', label: 'Something else' }];
   function copy() { try { navigator.clipboard.writeText(email).then(function () { setMsg('Copied'); }, function () { setMsg('Select the address to copy it'); }); } catch (e) { setMsg('Select the address to copy it'); } }
-  return h(F, null, h(PageHead, { kicker: 'Contact', title: 'Say hello', intro: 'Pitches, corrections, partnerships or questions. We read everything.' }),
+  return h(F, null, h(PageHead, { kicker: 'Contact', title: 'Say hello', intro: 'Pitches, corrections, partnerships or questions. We read everything.' }), h(PageArt, { k: 'partnerships' }),
     h(Section, null, h('div', { className: 'gi' },
       h('div', { className: 'stack' },
         h('div', { className: 'contactline' }, h('p', { className: 'sib-meta' }, 'Email'), h('p', { className: 'contactline__v' }, h('span', { className: 'selectable' }, email)), h(S.Button, { variant: 'secondary', size: 's', icon: 'link', onClick: copy }, 'Copy address'), h('span', { className: 'sib-meta', role: 'status' }, msg)),

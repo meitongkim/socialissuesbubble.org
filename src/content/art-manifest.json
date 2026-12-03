@@ -64,6 +64,50 @@
       "position": "50% 50%"
     }
   },
+  "editorial-standards": {
+    "16x9": {
+      "srcSet": [
+        [
+          "/art/_gen/editorial-standards-16x9-800.webp",
+          800
+        ],
+        [
+          "/art/_gen/editorial-standards-16x9-1600.webp",
+          1600
+        ],
+        [
+          "/art/_gen/editorial-standards-16x9-1672.webp",
+          1672
+        ]
+      ],
+      "alt": "Illustration: a writer checks a document through a magnifying glass, beside scales of justice, a globe and a checklist.",
+      "credit": "",
+      "position": "45% 45%",
+      "og": "/art/_gen/editorial-standards-og.jpg"
+    }
+  },
+  "essay-competition": {
+    "16x9": {
+      "srcSet": [
+        [
+          "/art/_gen/essay-competition-16x9-800.webp",
+          800
+        ],
+        [
+          "/art/_gen/essay-competition-16x9-1600.webp",
+          1600
+        ],
+        [
+          "/art/_gen/essay-competition-16x9-1672.webp",
+          1672
+        ]
+      ],
+      "alt": "Illustration: young writers from different backgrounds write and think over a world map, linked by lines between continents.",
+      "credit": "",
+      "position": "50% 45%",
+      "og": "/art/_gen/essay-competition-og.jpg"
+    }
+  },
   "explainers": {
     "4x3": {
       "srcSet": [
@@ -83,6 +127,28 @@
       "alt": "Illustration: a student in glasses reads among stacks of books at a library desk under a lamp.",
       "credit": "",
       "position": "55% 40%"
+    }
+  },
+  "global-chapters": {
+    "16x9": {
+      "srcSet": [
+        [
+          "/art/_gen/global-chapters-16x9-800.webp",
+          800
+        ],
+        [
+          "/art/_gen/global-chapters-16x9-1600.webp",
+          1600
+        ],
+        [
+          "/art/_gen/global-chapters-16x9-1672.webp",
+          1672
+        ]
+      ],
+      "alt": "Illustration: young people in cities around the world, from Singapore to Paris, talk and laugh around a globe linked by routes.",
+      "credit": "",
+      "position": "50% 50%",
+      "og": "/art/_gen/global-chapters-og.jpg"
     }
   },
   "grammar-of-power": {
@@ -105,6 +171,28 @@
       "credit": "",
       "position": "80% 30%",
       "og": "/art/_gen/grammar-of-power-og.jpg"
+    }
+  },
+  "partnerships": {
+    "16x9": {
+      "srcSet": [
+        [
+          "/art/_gen/partnerships-16x9-800.webp",
+          800
+        ],
+        [
+          "/art/_gen/partnerships-16x9-1600.webp",
+          1600
+        ],
+        [
+          "/art/_gen/partnerships-16x9-1672.webp",
+          1672
+        ]
+      ],
+      "alt": "Illustration: young people pass papers across a table beneath a bridge linking a classical institution and a modern building.",
+      "credit": "",
+      "position": "50% 55%",
+      "og": "/art/_gen/partnerships-og.jpg"
     }
   },
   "podcast": {
@@ -327,6 +415,28 @@
       "credit": "",
       "position": "50% 40%",
       "og": "/art/_gen/women-for-women-og.jpg"
+    }
+  },
+  "write-for-us": {
+    "16x9": {
+      "srcSet": [
+        [
+          "/art/_gen/write-for-us-16x9-800.webp",
+          800
+        ],
+        [
+          "/art/_gen/write-for-us-16x9-1600.webp",
+          1600
+        ],
+        [
+          "/art/_gen/write-for-us-16x9-1672.webp",
+          1672
+        ]
+      ],
+      "alt": "Illustration: a young woman at a laptop gazes up from her notebook as pages drift past toward a distant city and globe.",
+      "credit": "",
+      "position": "38% 45%",
+      "og": "/art/_gen/write-for-us-og.jpg"
     }
   }
 }

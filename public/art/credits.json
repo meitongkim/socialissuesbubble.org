@@ -57,5 +57,25 @@
   "bubble-brief-16x9": {
     "alt": "Illustration: a desk with a folded newspaper, coffee, an open notebook and pen, envelopes and a laptop by a window.",
     "position": "50% 50%"
+  },
+  "essay-competition-16x9": {
+    "alt": "Illustration: young writers from different backgrounds write and think over a world map, linked by lines between continents.",
+    "position": "50% 45%"
+  },
+  "write-for-us-16x9": {
+    "alt": "Illustration: a young woman at a laptop gazes up from her notebook as pages drift past toward a distant city and globe.",
+    "position": "38% 45%"
+  },
+  "global-chapters-16x9": {
+    "alt": "Illustration: young people in cities around the world, from Singapore to Paris, talk and laugh around a globe linked by routes.",
+    "position": "50% 50%"
+  },
+  "partnerships-16x9": {
+    "alt": "Illustration: young people pass papers across a table beneath a bridge linking a classical institution and a modern building.",
+    "position": "50% 55%"
+  },
+  "editorial-standards-16x9": {
+    "alt": "Illustration: a writer checks a document through a magnifying glass, beside scales of justice, a globe and a checklist.",
+    "position": "45% 45%"
   }
 }
