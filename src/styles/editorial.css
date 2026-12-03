@@ -456,3 +456,6 @@ body:has(.portal.is-skipping) .main > :not(.portal), body:has(.portal.is-skippin
 @media (min-width: 900px) { .newsbox.has-art { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); } }
 .newsbox__art { margin: 0; aspect-ratio: 16 / 9; border: var(--border-strong, 2px) solid var(--outline); overflow: hidden; }
 .newsbox__art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.team__gintro { margin: 6px 0 14px; max-width: 60ch; font-size: 15px; line-height: 1.5; color: var(--text-muted); }
+p.teamrole__who { margin: 0; }
+.teamrole__d { margin-bottom: 6px; }

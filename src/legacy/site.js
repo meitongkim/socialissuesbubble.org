@@ -1046,10 +1046,16 @@ var DIALOGUE_FORMATS = [['Interviews', 'One-to-one conversations, printed with t
 var EVENT_FORMATS = [['Roundtables', 'Small, facilitated conversations on one issue.', '/img/event-roundtable-800.webp'], ['Workshops', 'Hands-on sessions on writing, research and design.', '/img/event-workshop-800.webp'], ['Listening sessions', 'We go where the issue is and write down what people tell us.', '/img/event-listening-800.webp']];
 // Team roster. r[2] is a PEOPLE id (links to their profile) or a plain name; leave it out to show the role as open.
 // Only people who have accepted their role are named here.
+var DEPT_INTRO = {
+  'Editorial & Zine': 'Commissions, edits and publishes everything SIB° puts out, from essays and perspectives to The SIB Review zine, and checks every claim against its sources.',
+  'Creative & Design': 'Gives SIB° its look and its reach: the visual identity, illustration and covers, and the video and social channels that bring each piece to new readers.',
+  'Interviews & Audio': 'Turns conversations into journalism: interviews, roundtables and The Bubble Podcast, each published with a full transcript.',
+  'Partnerships & Outreach': 'Builds SIB°’s network beyond the page: partner organisations, the Founding Ambassadors and student chapters.'
+};
 var TEAM = { lead: ['Founder and Editor-in-Chief', 'Sets SIB°’s direction, edits the publication, and leads the website, LinkedIn and shared content calendar.', 'contributor-mei-tong'],
-  groups: [['Editorial & Zine', [['Director of Editorial & Zine', 'Runs the publishing calendar, edits every piece and leads the SIB° Review zine.'], ['Research & Discussions', 'Research briefs, source checks and discussion prompts.']]],
+  groups: [['Editorial & Zine', [['Director of Editorial & Zine', 'Runs the publishing calendar, edits every piece and leads the SIB° Review zine.', 'contributor-ryna'], ['Research & Discussions Member', 'Research briefs, source checks and discussion prompts.', 'Varshitha']]],
     ['Creative & Design', [['Director of Creative & Design', 'Visual identity, infographics, covers and art direction.', 'Tasya'], ['TikTok Lead', 'SIB° on TikTok: short-form video and series.', 'Naya'], ['Social Media & Marketing', 'Instagram, campaigns and audience growth.', 'Sofia']]],
-    ['Interviews & Audio', [['Director of Interviews & Audio', 'Interviews, roundtables and The Bubble Podcast.']]],
+    ['Interviews & Audio', [['Director of Interviews & Audio', 'Interviews, roundtables and The Bubble Podcast.', 'contributor-harman']]],
     ['Partnerships & Outreach', [['Director of Partnerships & Outreach', 'Collaborations, outreach and partner organisations.', 'Edith'], ['Programmes Coordinator', 'Founding Ambassadors and chapters.', 'contributor-mei-tong', 'acting']]]] };
 function TeamStructure() {
   var role = function (r, key) { var who = r[2] && P[r[2]], label = who ? who.name : r[2], suffix = r[3] ? ' (' + r[3] + ')' : '';
@@ -1059,8 +1065,8 @@ function TeamStructure() {
         : h('a', { className: 'teamrole__open', href: '#get-involved' }, 'Open role · apply →')); };
   return h('div', { className: 'team' },
     h('ul', { className: 'team__lead' }, role(TEAM.lead, 'lead')),
-    h('div', { className: 'team__groups' }, TEAM.groups.map(function (g) { return h('div', { key: g[0], className: 'team__group' }, h('p', { className: 'sib-meta team__gname' }, g[0]), h('ul', null, g[1].map(function (r, i) { return role(r, i); }))); })),
-    h('p', { className: 'team__note' }, 'A growing core team across four departments, supported by contributing writers such as ', h('a', { href: '#contributor-harman' }, 'Harman'), ' and ', h('a', { href: '#contributor-ryna' }, 'Ryna'), ', our Founding Ambassadors and chapter organisers. All roles are volunteer and remote.'));
+    h('div', { className: 'team__groups' }, TEAM.groups.map(function (g) { return h('div', { key: g[0], className: 'team__group' }, h('p', { className: 'sib-meta team__gname' }, g[0]), DEPT_INTRO[g[0]] && h('p', { className: 'team__gintro' }, DEPT_INTRO[g[0]]), h('ul', null, g[1].map(function (r, i) { return role(r, i); }))); })),
+    h('p', { className: 'team__note' }, 'A growing core team across four departments, supported by our contributing writers, Founding Ambassadors and chapter organisers. All roles are volunteer and remote.'));
 }
 function Wrap(p) { return h('div', { className: cx('wrap', p.className), style: p.style }, p.children); }
 function Section(p) { return h('section', { className: cx('sec', p.className), 'aria-labelledby': p.id ? p.id + '-h' : undefined, id: p.anchor }, h(Wrap, null, p.children)); }

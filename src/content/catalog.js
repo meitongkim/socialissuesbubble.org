@@ -23,8 +23,8 @@ function realPub(id, o) {
 }
 var PEOPLE = [
   // Real contributors (from SIB°'s Substack).
-  { id: 'contributor-harman', name: 'Harman', role: 'Contributor · Perspectives', bio: ESSAY.bio_harman, topics: ['human-rights', 'media', 'technology'], real: true },
-  { id: 'contributor-ryna', name: 'Ryna', role: 'Contributor · Perspectives', bio: 'Ryna writes and reads about subjects that inspire curiosity and reflection — from psychology and social justice to media influence and art. Her work explores personal experiences, societal patterns, and the human psyche. Through her writing and projects, Ryna aims to create spaces where young people feel seen, heard, and supported, using creativity and research to foster understanding and positive change.', topics: ['human-rights', 'media', 'culture'], real: true,
+  { id: 'contributor-harman', name: 'Harman', role: 'Director of Interviews & Audio', bio: ESSAY.bio_harman, topics: ['human-rights', 'media', 'technology'], real: true },
+  { id: 'contributor-ryna', name: 'Ryna', role: 'Director of Editorial & Zine', bio: 'Ryna writes and reads about subjects that inspire curiosity and reflection — from psychology and social justice to media influence and art. Her work explores personal experiences, societal patterns, and the human psyche. Through her writing and projects, Ryna aims to create spaces where young people feel seen, heard, and supported, using creativity and research to foster understanding and positive change.', topics: ['human-rights', 'media', 'culture'], real: true,
     links: [{ label: 'Substack', href: 'https://substack.com/@starrynight99' }, { label: 'LinkedIn', href: 'https://www.linkedin.com/in/kateryna-khokhlova-a4a7132b1/' }] },
   { id: 'contributor-mei-tong', name: 'Mei Tong', role: 'Founder and Editor-in-Chief', bio: 'Mei Tong founded Social Issues Bubble and leads it as Editor-in-Chief.', quote: 'No matter what anybody tells you, words and ideas can change the world.', quoteBy: 'John Keating, Dead Poets Society (1989)', topics: ['human-rights', 'media', 'technology'], real: true }
 ];
