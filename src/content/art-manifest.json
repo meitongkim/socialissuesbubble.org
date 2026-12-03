@@ -1,1 +1,58 @@
-{}
+{
+  "portrait-harman": {
+    "1x1": {
+      "srcSet": [
+        [
+          "/art/_gen/portrait-harman-1x1-320.webp",
+          320
+        ],
+        [
+          "/art/_gen/portrait-harman-1x1-800.webp",
+          800
+        ],
+        [
+          "/art/_gen/portrait-harman-1x1-1254.webp",
+          1254
+        ]
+      ],
+      "alt": "Portrait of Harman, SIB° contributor",
+      "credit": ""
+    }
+  },
+  "portrait-mei": {
+    "1x1": {
+      "srcSet": [
+        [
+          "/art/_gen/portrait-mei-1x1-320.webp",
+          320
+        ],
+        [
+          "/art/_gen/portrait-mei-1x1-696.webp",
+          696
+        ]
+      ],
+      "alt": "Portrait of Mei Tong K., founder and editor-in-chief of SIB°",
+      "credit": ""
+    }
+  },
+  "portrait-ryna": {
+    "1x1": {
+      "srcSet": [
+        [
+          "/art/_gen/portrait-ryna-1x1-320.webp",
+          320
+        ],
+        [
+          "/art/_gen/portrait-ryna-1x1-800.webp",
+          800
+        ],
+        [
+          "/art/_gen/portrait-ryna-1x1-1254.webp",
+          1254
+        ]
+      ],
+      "alt": "Portrait of Ryna, SIB° contributor",
+      "credit": ""
+    }
+  }
+}

@@ -61,8 +61,10 @@ for (const f of files.sort()) {
   const src = sharp(path.join(SRC, f)).rotate();
   const meta = await src.metadata();
   const entry = { srcSet: [], alt: opts.alt || '', credit: opts.credit || '' };
-  for (const w of widths) {
-    if (w > meta.width * 1.1 && w !== widths[0]) continue; // never upscale beyond the original
+  // Widths to make: the standard ones that fit the original, plus the original's own width if it falls between.
+  const fit = widths.filter((w, i) => i === 0 || w <= meta.width * 1.1);
+  if (meta.width > fit[fit.length - 1] && fit.length < widths.length) fit.push(meta.width);
+  for (const w of fit) {
     const h = Math.round((w * rh) / rw);
     const out = `${name}-${w}.webp`;
     const target = path.join(OUT, out);

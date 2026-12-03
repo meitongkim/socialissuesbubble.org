@@ -425,3 +425,5 @@ body:has(.portal.is-skipping) .main > :not(.portal), body:has(.portal.is-skippin
 .teamrole.is-filled { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 14px; align-items: start; }
 .teamrole.is-filled > :not(.teamrole__pic) { grid-column: 2; }
 .teamrole.is-filled > .teamrole__pic { grid-row: 1 / span 3; }
+.teamrole.is-filled { row-gap: 4px; align-content: start; grid-auto-rows: min-content; }
+.byline__av.has-photo { background: var(--bg-raised); }

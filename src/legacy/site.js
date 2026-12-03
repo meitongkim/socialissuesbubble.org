@@ -1408,7 +1408,7 @@ function Article(p) {
         h('h1', { className: 'article__title' }, a.title),
         a.standfirst && h('p', { className: 'article__standfirst' }, a.standfirst),
         h('div', { className: 'byline' },
-          real ? h('p', { className: 'byline__who byline__who--many' }, h('span', { className: 'byline__avs', 'aria-hidden': 'true' }, aus.map(function (x) { return h('span', { key: x.id, className: 'byline__av' }, initialsOf(x.name)); })),
+          real ? h('p', { className: 'byline__who byline__who--many' }, h('span', { className: 'byline__avs', 'aria-hidden': 'true' }, aus.map(function (x) { return h(Avatar, { key: x.id, name: x.name, size: 44, className: 'byline__av' }); })),
               h('span', null, h('span', { className: 'byline__name' }, aus.map(function (x, i) { return h(F, { key: x.id }, i ? (i === aus.length - 1 ? ' and ' : ', ') : '', h('a', { href: personHref(x.id) }, x.name)); })), h('span', { className: 'sib-meta' }, 'Perspectives' + (a.format ? ' · ' + a.format : ''))))
             : h('a', { className: 'byline__who', href: personHref(au.id) }, h(Avatar, { name: au.name, text: au.name.split(' ').pop(), size: 44, className: 'byline__av' }), h('span', null, h('span', { className: 'byline__name' }, au.name), h('span', { className: 'sib-meta' }, au.role))),
           h('p', { className: 'sib-meta byline__dates' }, h('span', null, 'Published ', h('time', { dateTime: real ? a.iso : undefined }, a.date)), !real && h('span', null, 'Updated ', h('time', null, '[Date]')), h('span', null, (isEpisode ? a.mins + ' min listen' : a.mins + ' min read'))),
