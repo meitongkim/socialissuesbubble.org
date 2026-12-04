@@ -173,6 +173,28 @@
       "og": "/art/_gen/grammar-of-power-og.jpg"
     }
   },
+  "join-the-team": {
+    "16x9": {
+      "srcSet": [
+        [
+          "/art/_gen/join-the-team-16x9-800.webp",
+          800
+        ],
+        [
+          "/art/_gen/join-the-team-16x9-1600.webp",
+          1600
+        ],
+        [
+          "/art/_gen/join-the-team-16x9-1672.webp",
+          1672
+        ]
+      ],
+      "alt": "Illustration: five young people talk and plan around a table of books, notes and a laptop, one gesturing as the others listen.",
+      "credit": "",
+      "position": "50% 40%",
+      "og": "/art/_gen/join-the-team-og.jpg"
+    }
+  },
   "partnerships": {
     "16x9": {
       "srcSet": [

@@ -466,3 +466,5 @@ p.teamrole__who { margin: 0; }
 .pageart__fig img { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 720px) { .pageart__fig { aspect-ratio: 16 / 10; } }
 img.compart--supplied { aspect-ratio: 16 / 9; object-fit: cover; border: var(--border-poster) solid var(--outline); box-shadow: var(--shadow-hard); }
+.giart { margin: var(--space-5) 0 0; aspect-ratio: 4 / 3; border: var(--border-poster) solid var(--outline); box-shadow: var(--shadow-hard); overflow: hidden; }
+.giart img { display: block; width: 100%; height: 100%; object-fit: cover; }
