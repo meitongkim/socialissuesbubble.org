@@ -1071,6 +1071,7 @@ function TeamStructure() {
     h('p', { className: 'team__note' }, 'A growing core team across four departments, supported by our contributing writers, Founding Ambassadors and chapter organisers. All roles are volunteer and remote.'));
 }
 // A wide artwork strip under a page masthead (supplied art only; renders nothing until the file exists).
+function slugify(t) { return String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
 function PageArt(p) {
   var a = artFor(p.k, '21 / 9', '(min-width: 1280px) 1200px, 100vw'); if (!a) return null;
   return h('div', { className: 'pageart' }, h(Wrap, null, h('figure', { className: 'pageart__fig' }, h('img', { src: a.src, srcSet: a.srcSet, sizes: a.sizes, alt: a.alt, width: 1672, height: 941, decoding: 'async', fetchpriority: 'high', style: a.focus ? { objectPosition: a.focus } : undefined }))));
@@ -1349,7 +1350,7 @@ function PerspectivesPage() {
 }
 function DialoguesPage() {
   return h(F, null, h(PageHead, { kicker: 'SIB Dialogues', serif: true, title: 'Conversations across the bubble', intro: 'Interviews, roundtables and transcripts. We print the question as well as the answer.', tone: 'dialogues' }),
-    h(Section, null, h('div', { className: 'soongrid' }, DIALOGUE_FORMATS.map(function (f) { return h(Soon, { key: f[0], img: f[2], title: f[0], body: f[1], level: 'h2' }); })),
+    h(Section, null, h('div', { className: 'soongrid' }, DIALOGUE_FORMATS.map(function (f) { var a = artFor(slugify(f[0]), '4 / 3', '(min-width: 900px) 30vw, 90vw'); return h(Soon, { key: f[0], img: a ? a.src : f[2], imgSet: a && a.srcSet, imgSizes: a && a.sizes, imgFocus: a && a.focus, title: f[0], body: f[1], level: 'h2' }); })),
       h('p', { className: 'soon__more' }, 'Know someone we should talk to? ', h('a', { className: 'sib-link', href: 'mailto:' + CONTACT.editorial + '?subject=' + encodeURIComponent('Dialogue idea') }, 'Suggest a conversation'), '.')));
 }
 function ReviewPage() {
@@ -1582,7 +1583,7 @@ function Events() {
   return h(F, null, h(PageHead, { kicker: 'Events', title: 'Come and argue well', intro: 'Workshops, talks and co-hosted virtual events. Listings appear here once they are confirmed.' }),
     h(Section, null,
       !HELD['essay-competition-2026'] && h('a', { className: 'compteaser', href: '#essay-competition-2026' }, h('span', { className: 'compteaser__tag' }, 'Draft preview'), h('span', { className: 'compteaser__title' }, 'Across Borders, Unequal Futures'), h('span', { className: 'compteaser__sub' }, 'SIB × YSP International Youth Essay Competition 2026'), h('span', { className: 'compteaser__go' }, 'Open the competition page →')),
-      h('h2', { className: 'subhead' }, 'What’s coming'), h('div', { className: 'soongrid' }, EVENT_FORMATS.map(function (f) { return h(Soon, { key: f[0], img: f[2], title: f[0], body: f[1] }); })),
+      h('h2', { className: 'subhead' }, 'What’s coming'), h('div', { className: 'soongrid' }, EVENT_FORMATS.map(function (f) { var a = artFor(slugify(f[0]), '4 / 3', '(min-width: 900px) 30vw, 90vw'); return h(Soon, { key: f[0], img: a ? a.src : f[2], imgSet: a && a.srcSet, imgSizes: a && a.sizes, imgFocus: a && a.focus, title: f[0], body: f[1] }); })),
       h('p', { className: 'soon__more' }, 'No dates yet. Follow ', h('a', { className: 'sib-link', href: 'https://www.instagram.com/socialissuesbubble/', target: '_blank', rel: 'noopener' }, '@socialissuesbubble'), ' to hear about events first.')));
 }
 function About() {

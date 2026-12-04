@@ -173,6 +173,40 @@
       "og": "/art/_gen/grammar-of-power-og.jpg"
     }
   },
+  "guest-columns": {
+    "3x2": {
+      "srcSet": [
+        [
+          "/art/_gen/guest-columns-3x2-800.webp",
+          800
+        ],
+        [
+          "/art/_gen/guest-columns-3x2-1536.webp",
+          1536
+        ]
+      ],
+      "alt": "Illustration: a young woman writes by hand at a desk of books, notes and a laptop under a lamp and trailing ivy.",
+      "credit": "",
+      "position": "45% 45%"
+    }
+  },
+  "interviews": {
+    "3x2": {
+      "srcSet": [
+        [
+          "/art/_gen/interviews-3x2-800.webp",
+          800
+        ],
+        [
+          "/art/_gen/interviews-3x2-1536.webp",
+          1536
+        ]
+      ],
+      "alt": "Illustration: an interviewer holds a voice recorder and takes notes while a young woman answers, gesturing as she speaks.",
+      "credit": "",
+      "position": "50% 45%"
+    }
+  },
   "join-the-team": {
     "16x9": {
       "srcSet": [
@@ -328,6 +362,23 @@
       ],
       "alt": "A collage of the issue's scenes: prayer at a temple, commuters on their phones, women talking around a table, a student studying, a speaker at a podium, a civic building and a podcast desk.",
       "credit": ""
+    }
+  },
+  "roundtables": {
+    "3x2": {
+      "srcSet": [
+        [
+          "/art/_gen/roundtables-3x2-800.webp",
+          800
+        ],
+        [
+          "/art/_gen/roundtables-3x2-1536.webp",
+          1536
+        ]
+      ],
+      "alt": "Illustration: five young people talk around a round table with papers, a laptop and coffee, one speaking while the others listen.",
+      "credit": "",
+      "position": "50% 45%"
     }
   },
   "section-noticing": {

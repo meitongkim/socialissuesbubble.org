@@ -81,5 +81,17 @@
   "join-the-team-16x9": {
     "alt": "Illustration: five young people talk and plan around a table of books, notes and a laptop, one gesturing as the others listen.",
     "position": "50% 40%"
+  },
+  "guest-columns-3x2": {
+    "alt": "Illustration: a young woman writes by hand at a desk of books, notes and a laptop under a lamp and trailing ivy.",
+    "position": "45% 45%"
+  },
+  "interviews-3x2": {
+    "alt": "Illustration: an interviewer holds a voice recorder and takes notes while a young woman answers, gesturing as she speaks.",
+    "position": "50% 45%"
+  },
+  "roundtables-3x2": {
+    "alt": "Illustration: five young people talk around a round table with papers, a laptop and coffee, one speaking while the others listen.",
+    "position": "50% 45%"
   }
 }
