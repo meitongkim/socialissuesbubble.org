@@ -775,7 +775,7 @@ function Chapters() {
             h('p', null, 'We are inviting applications from people ready to build a small, dependable organising team. The founding pilot will support up to ' + CHP.pilotTeams + ' organising teams before wider expansion.')),
           h('div', { className: 'comphero__ctas' }, h(ChpApply), h(InPageButton, { to: 'chp-pathway', variant: 'secondary', size: 'l' }, 'Understand the process')),
           h('dl', { className: 'compfacts amb__facts' }, [['Type', 'Country, campus and city chapters'], ['Team', 'Three-person founding team'], ['Trial', CHP.trialDays + '-day organising trial'], ['Review', CHP.provisionalDays + '-day provisional review period']].map(function (f) { return h('div', { key: f[0], className: 'compfacts__item' }, h('dt', null, f[0]), h('dd', null, f[1])); }))),
-        h('div', { className: 'comphero__art' }, (function () { var a = artFor('global-chapters', '16 / 9', '(min-width: 1024px) 45vw, 90vw'); return a ? h('img', { className: 'compart amb__art chp__art', src: a.src, srcSet: a.srcSet, sizes: a.sizes, alt: a.alt, width: 1672, height: 941, fetchpriority: 'high' }) : h('img', { className: 'compart amb__art chp__art', src: '/img/event-roundtable-800.webp', alt: '', width: 800, height: 533, fetchpriority: 'high' }); })())))),
+        h('div', { className: 'comphero__art chp__heroart' }, (function () { var a = artFor('chapters-hero', '4 / 3', '(min-width: 1024px) 50vw, 92vw'); return a ? h('img', { className: 'compart chp__cutout', src: a.src, srcSet: a.srcSet, sizes: a.sizes, alt: a.alt, width: 1292, height: 969, fetchpriority: 'high' }) : h('img', { className: 'compart amb__art chp__art', src: '/img/event-roundtable-800.webp', alt: '', width: 800, height: 533, fetchpriority: 'high' }); })())))),
 
       // 2 — Purpose
       h(CompSection, { id: 'chp-purpose', n: '01', title: 'A local home for', emphasis: 'thoughtful discussion.' },
@@ -851,7 +851,7 @@ function Chapters() {
             h('li', null, h(AmbLink, { href: CHP.urls.terms, missing: '[REQUIRED]' }, 'Chapter terms and charter summary')),
             h('li', null, h(AmbLink, { href: CHP.urls.privacy, missing: '[REQUIRED]' }, 'Privacy notice')),
             h('li', null, CHP.contact ? h('a', { className: 'sib-link', href: 'mailto:' + CHP.contact }, 'Contact') : h(AmbLink, { missing: '[VERIFIED CONTACT REQUIRED]' }, 'Contact')))),
-        h('div', { className: 'compfinal__art' }, h('img', { className: 'compart', src: '/img/our-work.webp', alt: '', width: 1200, height: 800, loading: 'lazy' })))))));
+        h('div', { className: 'compfinal__art chp__finalart' }, (function () { var a = artFor('chapters-closing', 1, '(min-width: 1024px) 40vw, 80vw'); return a ? h('img', { className: 'compart chp__cutout', src: a.src, srcSet: a.srcSet, sizes: a.sizes, alt: a.alt, width: 916, height: 916, loading: 'lazy' }) : h('img', { className: 'compart', src: '/img/our-work.webp', alt: '', width: 1200, height: 800, loading: 'lazy' }); })()))))));
 }
 
 

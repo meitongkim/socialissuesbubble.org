@@ -43,6 +43,46 @@
       "og": "/art/_gen/bubble-brief-og.jpg"
     }
   },
+  "chapters-closing": {
+    "1x1": {
+      "srcSet": [
+        [
+          "/art/_gen/chapters-closing-1x1-320.webp",
+          320
+        ],
+        [
+          "/art/_gen/chapters-closing-1x1-800.webp",
+          800
+        ],
+        [
+          "/art/_gen/chapters-closing-1x1-916.webp",
+          916
+        ]
+      ],
+      "alt": "Illustration: four overlapping circles holding speech bubbles, a microphone, a magnifying glass over a chart, and three connected people.",
+      "credit": ""
+    }
+  },
+  "chapters-hero": {
+    "4x3": {
+      "srcSet": [
+        [
+          "/art/_gen/chapters-hero-4x3-600.webp",
+          600
+        ],
+        [
+          "/art/_gen/chapters-hero-4x3-1200.webp",
+          1200
+        ],
+        [
+          "/art/_gen/chapters-hero-4x3-1292.webp",
+          1292
+        ]
+      ],
+      "alt": "Collage illustration: a megaphone, a microphone, a magnifying glass over a bar chart and a group of people, cut from blue, lilac, acid and red paper.",
+      "credit": ""
+    }
+  },
   "data-notes": {
     "4x3": {
       "srcSet": [
