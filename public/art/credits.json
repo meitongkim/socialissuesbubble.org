@@ -102,5 +102,15 @@
   },
   "ambassadors-3x4": {
     "alt": "Illustration: four hands from different sleeves hold overlapping speech bubbles in lilac, acid, cream and blue over a red background."
+  },
+  "amb-purpose-4x3": {
+    "alt": "Illustration: hands around a round lilac table with an open book, a notebook, sticky notes and a stack of books."
+  },
+  "amb-closing-4x3": {
+    "alt": "Illustration: a hand writes in an open notebook beside a stack of books, a mug and an acid-green sticky note."
+  },
+  "amb-who-16x9": {
+    "alt": "Illustration: four friends sit on a blue hill with their backs to us, looking towards a large pale sun.",
+    "position": "50% 60%"
   }
 }

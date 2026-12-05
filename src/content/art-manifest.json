@@ -1,4 +1,66 @@
 {
+  "amb-closing": {
+    "4x3": {
+      "srcSet": [
+        [
+          "/art/_gen/amb-closing-4x3-600.webp",
+          600
+        ],
+        [
+          "/art/_gen/amb-closing-4x3-1200.webp",
+          1200
+        ],
+        [
+          "/art/_gen/amb-closing-4x3-1268.webp",
+          1268
+        ]
+      ],
+      "alt": "Illustration: a hand writes in an open notebook beside a stack of books, a mug and an acid-green sticky note.",
+      "credit": ""
+    }
+  },
+  "amb-purpose": {
+    "4x3": {
+      "srcSet": [
+        [
+          "/art/_gen/amb-purpose-4x3-600.webp",
+          600
+        ],
+        [
+          "/art/_gen/amb-purpose-4x3-1200.webp",
+          1200
+        ],
+        [
+          "/art/_gen/amb-purpose-4x3-1266.webp",
+          1266
+        ]
+      ],
+      "alt": "Illustration: hands around a round lilac table with an open book, a notebook, sticky notes and a stack of books.",
+      "credit": ""
+    }
+  },
+  "amb-who": {
+    "16x9": {
+      "srcSet": [
+        [
+          "/art/_gen/amb-who-16x9-800.webp",
+          800
+        ],
+        [
+          "/art/_gen/amb-who-16x9-1600.webp",
+          1600
+        ],
+        [
+          "/art/_gen/amb-who-16x9-1724.webp",
+          1724
+        ]
+      ],
+      "alt": "Illustration: four friends sit on a blue hill with their backs to us, looking towards a large pale sun.",
+      "credit": "",
+      "position": "50% 60%",
+      "og": "/art/_gen/amb-who-og.jpg"
+    }
+  },
   "ambassadors": {
     "3x4": {
       "srcSet": [

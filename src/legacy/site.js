@@ -558,13 +558,16 @@ function Ambassadors() {
             h('p', null, 'Join Social Issues Bubble’s ambassadors and help connect local experiences with our journalism, discussions and growing community.')),
           h('div', { className: 'comphero__ctas' }, h(AmbApply), h(InPageButton, { to: 'amb-role', variant: 'secondary', size: 'l' }, 'Explore the role')),
           h('dl', { className: 'compfacts amb__facts' }, [['Applications', 'Open, rolling basis'], ['Role', 'Volunteer, 12 weeks'], ['Time', 'Approximately 2–3 hours a month']].map(function (f) { return h('div', { key: f[0], className: 'compfacts__item' }, h('dt', null, f[0]), h('dd', null, f[1])); }))),
-        h('div', { className: 'comphero__art' }, (function () { var a = artFor('ambassadors', '3 / 4', '(min-width: 1024px) 40vw, 90vw'); return a ? h('img', { className: 'compart amb__art amb__art--supplied', src: a.src, srcSet: a.srcSet, sizes: a.sizes, alt: a.alt, width: 1296, height: 1728, fetchpriority: 'high' }) : h('img', { className: 'compart amb__art', src: '/img/get-involved.webp', alt: '', width: 900, height: 1280, fetchpriority: 'high' }); })())))),
+        h('div', { className: 'comphero__art' }, (function () { var a = artFor('ambassadors', '3 / 4', '(min-width: 1024px) 40vw, 90vw'); return a ? h('img', { className: 'compart amb__art amb__art--supplied', src: a.src, srcSet: a.srcSet, sizes: a.sizes, alt: a.alt, width: 1296, height: 1728, fetchpriority: 'high' }) : h('img', { className: 'compart amb__art', src: '/img/get-involved.webp', alt: '', width: 900, height: 1280, fetchpriority: 'high' }); })()))),
+        h('div', { className: 'ambband ambband--hills', 'aria-hidden': 'true' }, h('img', { src: '/img/amb-band-hills.webp', alt: '', width: 2172, height: 184 }))),
 
       // 2 — Purpose
       h(CompSection, { id: 'amb-purpose', n: '01', title: 'Local perspectives.', emphasis: 'Wider understanding.' },
-        h('div', { className: 'compprose' },
-          h('p', { className: 'lede' }, 'As a SIB Ambassador, you will help us discover overlooked stories and introduce relevant communities to our work.'),
-          h('p', null, 'You might suggest an issue affecting your neighbourhood, share an article with a reading group or gather questions for a future discussion. Your contribution should help people understand an issue or participate meaningfully.'))),
+        h('div', { className: 'ambsplit' },
+          h('div', { className: 'compprose' },
+            h('p', { className: 'lede' }, 'As a SIB Ambassador, you will help us discover overlooked stories and introduce relevant communities to our work.'),
+            h('p', null, 'You might suggest an issue affecting your neighbourhood, share an article with a reading group or gather questions for a future discussion. Your contribution should help people understand an issue or participate meaningfully.')),
+          h('figure', { className: 'ambfig' }, (function () { var a = artFor('amb-purpose', '4 / 3', '(min-width: 900px) 40vw, 92vw'); return a && h('img', { className: 'compart', src: a.src, srcSet: a.srcSet, sizes: a.sizes, alt: a.alt, width: 1266, height: 942, loading: 'lazy', style: a.focus ? { objectPosition: a.focus } : undefined }); })()))),
 
       // 3 — Monthly responsibilities
       h(CompSection, { id: 'amb-role', n: '02', title: 'Three contributions', emphasis: 'each month.' },
@@ -597,6 +600,7 @@ function Ambassadors() {
 
       // 7 — Who should apply
       h(CompSection, { id: 'amb-who', n: '06', title: 'Who should', emphasis: 'apply?' },
+        h('figure', { className: 'ambwide' }, (function () { var a = artFor('amb-who', '16 / 9', '(min-width: 1280px) 1200px, 100vw'); return a && h('img', { className: 'compart', src: a.src, srcSet: a.srcSet, sizes: a.sizes, alt: a.alt, width: 1724, height: 962, loading: 'lazy', style: a.focus ? { objectPosition: a.focus } : undefined }); })()),
         h('div', { className: 'compsplit' },
           h('div', { className: 'compprose amb__flush' },
             h('p', { className: 'lede' }, 'We welcome people who are curious about social issues, attentive to their communities and willing to communicate thoughtfully.'),
@@ -627,7 +631,8 @@ function Ambassadors() {
             h('li', null, h(AmbLink, { href: AMB.urls.terms, missing: '[REQUIRED]' }, 'Programme terms')),
             h('li', null, h(AmbLink, { href: AMB.urls.privacy, missing: '[REQUIRED]' }, 'Privacy notice')),
             h('li', null, AMB.contact ? h('a', { className: 'sib-link', href: 'mailto:' + AMB.contact }, 'Contact') : h(AmbLink, { missing: '[VERIFIED CONTACT REQUIRED]' }, 'Contact')))),
-        h('div', { className: 'compfinal__art' }, h('img', { className: 'compart', src: '/img/topic-community.webp', alt: '', width: 480, height: 480, loading: 'lazy' })))))));
+        h('div', { className: 'compfinal__art' }, (function () { var a = artFor('amb-closing', '4 / 3', '(min-width: 1024px) 40vw, 90vw'); return a ? h('img', { className: 'compart amb__closeart', src: a.src, srcSet: a.srcSet, sizes: a.sizes, alt: a.alt, width: 1268, height: 946, loading: 'lazy' }) : h('img', { className: 'compart', src: '/img/topic-community.webp', alt: '', width: 480, height: 480, loading: 'lazy' }); })())))),
+      h('div', { className: 'ambband ambband--globe', 'aria-hidden': 'true' }, h('img', { src: '/img/amb-band-globe.webp', alt: '', width: 1774, height: 259, loading: 'lazy' }))));
 }
 
 /* =====================================================================

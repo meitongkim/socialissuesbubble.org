@@ -2094,3 +2094,20 @@ html[data-theme=dark] .universe .mappanel { --outline: var(--brand-canvas); }
 
 /* Section-title highlight: a band behind the letters only, so it never covers the line above or below */
 .sib-sechead__title em, .tx-sweep .sib-sechead__title em { background-color: transparent; background-image: linear-gradient(transparent 16%, var(--selected) 16%, var(--selected) 86%, transparent 86%); background-repeat: no-repeat; padding-block: 0; }
+
+/* Ambassador page artwork (5 Dec 2026) */
+.ambband { display: block; width: 100%; overflow: hidden; line-height: 0; }
+.ambband img { display: block; width: 100%; height: auto; }
+.amb > .comphero { padding-bottom: 0; }
+.ambband--hills { margin-top: var(--space-7); }
+.ambband--globe { border-top: var(--border-poster) solid var(--outline); }
+.amb .compfinal { padding-bottom: var(--space-7); }
+.ambsplit { display: grid; gap: var(--space-6); align-items: center; margin-top: var(--space-6); }
+.ambsplit .compprose { margin-top: 0; }
+@media (min-width: 900px) { .ambsplit { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
+.ambfig, .ambwide { margin: 0; }
+.ambfig img, .ambwide img, .amb img.amb__closeart { border: var(--border-poster) solid var(--outline); box-shadow: var(--shadow-hard); background: var(--bg-raised); }
+.ambwide { margin-top: var(--space-6); }
+.ambwide img { aspect-ratio: 21 / 9; object-fit: cover; width: 100%; height: auto; }
+@media (max-width: 639px) { .ambwide img { aspect-ratio: 16 / 9; } }
+.amb .compfinal__art .compart.amb__closeart { max-width: 560px; }
