@@ -413,11 +413,12 @@ function Competition() {
    ===================================================================== */
 var AMB = {
   seoTitle: 'Founding Ambassador Programme | Social Issues Bubble',
-  metaDescription: 'Join Social Issues Bubble’s founding ambassador cohort: a 12-week volunteer role connecting local perspectives and communities with SIB’s journalism and discussions.',
+  metaDescription: 'Ambassador applications are open on a rolling basis: a 12-week volunteer role connecting local perspectives and communities with SIB’s journalism and discussions.',
   // Applications state. Once both dates are confirmed, the page follows them in Singapore time.
   // Until then, `status` is the administrator's switch: 'unset' (not announced), 'open' or 'closed'.
   status: 'open',           // set by the administrator: the form is live
-  dates: { opens: '', deadline: '2026-11-20T23:59:59+08:00', cohortStart: '2026-12-01T00:00:00+08:00', cohortEnd: '2027-02-23T23:59:59+08:00' },   // deadline as stated in the live form   // ISO with +08:00 once confirmed
+  rolling: true,            // 5 December 2026: applications reviewed on a rolling basis, no deadline or fixed cohort dates
+  dates: { opens: '', deadline: '', cohortStart: '', cohortEnd: '' },   // founding cohort ran from 1 December 2026; rolling intake since
   urls: { form: 'https://forms.gle/E1z7cxTGtqsuhh4M8', terms: '#ambassador-terms', privacy: '#privacy' },
   contact: CONTACT.careers,   // recruitment address (was the Gmail address verified on 3 November 2026)
   formTested: true,          // live form supplied by the administrator on 2 November 2026
@@ -453,8 +454,8 @@ function ambUnresolved() {
   if (!AMB.eligibility.age) out.push(['Age eligibility', 'confirm']);
   if (!AMB.eligibility.geography) out.push(['Geographic eligibility', 'confirm']);
   if (!AMB.eligibility.language) out.push(['Working language and available language support', 'confirm']);
-  if (!AMB.dates.deadline) out.push(['Application deadline', 'confirm']);
-  if (!AMB.dates.cohortStart || !AMB.dates.cohortEnd) out.push(['Cohort start and end dates', 'confirm']);
+  if (!AMB.rolling && !AMB.dates.deadline) out.push(['Application deadline', 'confirm']);
+  if (!AMB.rolling && (!AMB.dates.cohortStart || !AMB.dates.cohortEnd)) out.push(['Cohort start and end dates', 'confirm']);
   Object.keys(AMB.confirm).forEach(function (k) { if (!AMB.confirm[k].ok) out.push([AMB.confirm[k].label, 'confirm']); });
   return out;
 }
@@ -493,7 +494,7 @@ function AmbApply(p) {
 }
 function AmbStatus() {
   var st = useCompEd().state;
-  var dl = AMB.dates.deadline && st === 'open' ? ' · deadline ' + ambFmt(AMB.dates.deadline) : '';
+  var dl = st !== 'open' ? '' : AMB.rolling ? ' · rolling basis' : AMB.dates.deadline ? ' · deadline ' + ambFmt(AMB.dates.deadline) : '';
   return h('p', { className: cx('compstatus', st === 'open' ? 'is-open' : 'is-closed') }, h('span', { className: 'compstatus__dot', 'aria-hidden': 'true' }), AMB_STATES[st] + dl);
 }
 function AmbLink(p) {
@@ -514,7 +515,7 @@ var AMB_EXAMPLES = [
   'Help identify a potential contributor or expert for editorial consideration.',
   'Suggest language or context improvements that make an article more useful locally.'
 ];
-var AMB_STAGES = [['Application', 'Tell us about your community and what you could contribute.'], ['Review', 'We read every application against the criteria below.'], ['Short task or conversation', 'Only where needed, including as an alternative to a portfolio.'], ['Offer', 'Successful applicants receive an offer for the founding cohort.'], ['Onboarding', 'An introductory orientation and the ambassador handbook.']];
+var AMB_STAGES = [['Application', 'Tell us about your community and what you could contribute.'], ['Review', 'We read every application against the criteria below.'], ['Short task or conversation', 'Only where needed, including as an alternative to a portfolio.'], ['Offer', 'Successful applicants receive an offer and a start date.'], ['Onboarding', 'An introductory orientation and the ambassador handbook.']];
 var AMB_CRITERIA = ['Editorial judgement.', 'Reliability and realistic availability.', 'Community understanding.', 'Clear, respectful communication.'];
 function ambFaq() {
   var P = function (t) { return h('p', null, t); };
@@ -538,8 +539,9 @@ function Ambassadors() {
   // Eligibility rows: public only when confirmed; editors see the placeholders.
   var details = [
     ['Age', el.age, '[AGE ELIGIBILITY]'], ['Where', el.geography, '[GEOGRAPHIC ELIGIBILITY]'], ['Language', el.language, '[WORKING LANGUAGE AND AVAILABLE LANGUAGE SUPPORT]'],
-    ['Apply by', ambFmt(d.deadline), '[APPLICATION DEADLINE]'], ['Cohort', d.cohortStart && d.cohortEnd ? ambFmt(d.cohortStart) + ' to ' + ambFmt(d.cohortEnd) : '', '[COHORT START AND END DATES]']
-  ].filter(function (r) { return r[1] || on; });
+    AMB.rolling ? ['Applications', 'Open on a rolling basis. We review applications as they arrive.', ''] : ['Apply by', ambFmt(d.deadline), '[APPLICATION DEADLINE]'],
+    !AMB.rolling && ['Cohort', d.cohortStart && d.cohortEnd ? ambFmt(d.cohortStart) + ' to ' + ambFmt(d.cohortEnd) : '', '[COHORT START AND END DATES]']
+  ].filter(function (r) { return r && (r[1] || on); });
   return h(CompEd.Provider, { value: { on: on, state: state } },
     h('div', { className: cx('comp amb', on && 'is-editing') },
       !LIVE && h(AmbEditorBar, { on: on, setOn: setOn, sim: sim, setSim: setSim, live: live }),
@@ -553,10 +555,10 @@ function Ambassadors() {
           h('h1', { className: 'comphero__title amb__title' }, 'Bring your community into the conversation.'),
           h('div', { className: 'comphero__body' },
             h('p', null, 'Which stories deserve a wider audience? Which conversations could benefit from a different perspective?'),
-            h('p', null, 'Join Social Issues Bubble’s founding ambassador cohort and help connect local experiences with our journalism, discussions and growing community.')),
+            h('p', null, 'Join Social Issues Bubble’s ambassadors and help connect local experiences with our journalism, discussions and growing community.')),
           h('div', { className: 'comphero__ctas' }, h(AmbApply), h(InPageButton, { to: 'amb-role', variant: 'secondary', size: 'l' }, 'Explore the role')),
-          h('dl', { className: 'compfacts amb__facts' }, [['Length', '12 weeks'], ['Time', 'Approximately 2–3 hours a month'], ['Places', 'Around 20–30 founding places'], ['Role', 'Volunteer role']].map(function (f) { return h('div', { key: f[0], className: 'compfacts__item' }, h('dt', null, f[0]), h('dd', null, f[1])); }))),
-        h('div', { className: 'comphero__art' }, h('img', { className: 'compart amb__art', src: '/img/get-involved.webp', alt: '', width: 900, height: 1280, fetchpriority: 'high' }))))),
+          h('dl', { className: 'compfacts amb__facts' }, [['Applications', 'Open, rolling basis'], ['Role', 'Volunteer, 12 weeks'], ['Time', 'Approximately 2–3 hours a month']].map(function (f) { return h('div', { key: f[0], className: 'compfacts__item' }, h('dt', null, f[0]), h('dd', null, f[1])); }))),
+        h('div', { className: 'comphero__art' }, (function () { var a = artFor('ambassadors', '3 / 4', '(min-width: 1024px) 40vw, 90vw'); return a ? h('img', { className: 'compart amb__art amb__art--supplied', src: a.src, srcSet: a.srcSet, sizes: a.sizes, alt: a.alt, width: 1296, height: 1728, fetchpriority: 'high' }) : h('img', { className: 'compart amb__art', src: '/img/get-involved.webp', alt: '', width: 900, height: 1280, fetchpriority: 'high' }); })())))),
 
       // 2 — Purpose
       h(CompSection, { id: 'amb-purpose', n: '01', title: 'Local perspectives.', emphasis: 'Wider understanding.' },
@@ -620,7 +622,7 @@ function Ambassadors() {
         h('div', { className: 'compfinal__copy' },
           h('h2', { id: 'amb-final-h', className: 'compfinal__title' }, 'Start with a perspective worth sharing.'),
           h('p', { className: 'compfinal__body' }, 'Tell us about your community, the issues you notice and what you could contribute over 12 weeks.'),
-          h(AmbApply, { label: 'Apply to the founding cohort' }),
+          h(AmbApply, { label: 'Apply now' }),
           h('ul', { className: 'ambfoot' },
             h('li', null, h(AmbLink, { href: AMB.urls.terms, missing: '[REQUIRED]' }, 'Programme terms')),
             h('li', null, h(AmbLink, { href: AMB.urls.privacy, missing: '[REQUIRED]' }, 'Privacy notice')),
@@ -1140,7 +1142,7 @@ function Home() {
     h(HomeHero, { showCompetition: !HELD['essay-competition-2026'],
       eyebrow: h(F, null, h('span', { className: 'ringnum' }, h(Scramble, { text: '01', hidden: true, delay: 700 })), h(Scramble, { text: 'The Issue Universe', delay: 700 })),
       headline: h(DropText, { lines: ['Social issues don’t', 'exist in isolation'], after: h('span', { className: 'hh__dot' }, '.') }) }),
-    h(S.Ticker, { tone: 'acid', items: [{ label: 'New: Spirituality: We all believe in something', isNew: true, href: '#article-spirituality' }, { label: 'Founding Ambassador Programme: apply by 20 November 2026', href: '#ambassadors' }, !HELD['essay-competition-2026'] && { label: 'Essay competition 2026: Across Borders, Unequal Futures (draft)', href: '#essay-competition-2026' }, { label: 'Start a SIB° chapter: apply by 31 December 2026', href: '#chapters-start' }, { label: 'The Things We Don’t Pause On', href: '#article-things-we-dont-pause-on' }, { label: 'Coming soon: SIB Research, The Bubble Podcast, The SIB Review', href: '#our-work' }, { label: 'Subscribe on Substack', href: SUBSTACK }].filter(Boolean) }),
+    h(S.Ticker, { tone: 'acid', items: [{ label: 'New: Spirituality: We all believe in something', isNew: true, href: '#article-spirituality' }, { label: 'Founding Ambassador Programme: applications open on a rolling basis', href: '#ambassadors' }, !HELD['essay-competition-2026'] && { label: 'Essay competition 2026: Across Borders, Unequal Futures (draft)', href: '#essay-competition-2026' }, { label: 'Start a SIB° chapter: apply by 31 December 2026', href: '#chapters-start' }, { label: 'The Things We Don’t Pause On', href: '#article-things-we-dont-pause-on' }, { label: 'Coming soon: SIB Research, The Bubble Podcast, The SIB Review', href: '#our-work' }, { label: 'Subscribe on Substack', href: SUBSTACK }].filter(Boolean) }),
 
     // B — What we're noticing (from published pieces)
     h(Section, { id: 'notice' }, h(Reveal, { kind: 'sweep' }, h(S.SectionHeader, { number: h(Scramble, { text: '02', hidden: true }), id: 'notice-h', title: 'What we’re', emphasis: 'noticing', action: { label: 'All publications', href: '#publications' } })),
@@ -1194,7 +1196,7 @@ function Home() {
       h('div', { className: 'community' },
         h('div', { className: 'community__people' }, PEOPLE.slice(0, 3).map(function (p) { return h(AuthorCardP, { key: p.id, name: pname(p), role: p.role, bio: p.bio, href: personHref(p.id), topics: p.topics.map(function (t) { return T[t].label; }) }); })),
         h('div', { className: 'community__events' }, h('p', { className: 'sib-meta' }, 'Join us'),
-          h('a', { className: 'compteaser', href: '#ambassadors' }, h('span', { className: 'compteaser__tag' }, 'Applications open'), h('span', { className: 'compteaser__title' }, 'Founding Ambassador Programme'), h('span', { className: 'compteaser__sub' }, 'Apply by 20 November 2026'), h('span', { className: 'compteaser__go' }, 'Read more →')),
+          h('a', { className: 'compteaser', href: '#ambassadors' }, h('span', { className: 'compteaser__tag' }, 'Applications open'), h('span', { className: 'compteaser__title' }, 'Founding Ambassador Programme'), h('span', { className: 'compteaser__sub' }, 'Applications open on a rolling basis'), h('span', { className: 'compteaser__go' }, 'Read more →')),
           h('a', { className: 'compteaser', href: '#get-involved' }, h('span', { className: 'compteaser__tag' }, 'Volunteer'), h('span', { className: 'compteaser__title' }, 'Volunteer with SIB°'), h('span', { className: 'compteaser__sub' }, 'Flexible, remote roles, from a few hours a month'), h('span', { className: 'compteaser__go' }, 'See the roles →'))),
         h('div', { className: 'community__call' }, h('p', { className: 'sib-meta' }, 'Write for us'), h('p', { className: 'community__calltitle' }, 'Pitch an essay, article or curation'), h('p', null, 'You don’t need prior knowledge or the “right” vocabulary. Curiosity and care matter more.'), h(S.Button, { href: 'mailto:' + CONTACT.submissions + '?subject=' + encodeURIComponent('Pitch for SIB°'), variant: 'secondary', iconEnd: 'arrow-right' }, 'Email a pitch')))),
 

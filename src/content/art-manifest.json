@@ -1,4 +1,24 @@
 {
+  "ambassadors": {
+    "3x4": {
+      "srcSet": [
+        [
+          "/art/_gen/ambassadors-3x4-600.webp",
+          600
+        ],
+        [
+          "/art/_gen/ambassadors-3x4-1200.webp",
+          1200
+        ],
+        [
+          "/art/_gen/ambassadors-3x4-1296.webp",
+          1296
+        ]
+      ],
+      "alt": "Illustration: four hands from different sleeves hold overlapping speech bubbles in lilac, acid, cream and blue over a red background.",
+      "credit": ""
+    }
+  },
   "big-question": {
     "16x9": {
       "srcSet": [
