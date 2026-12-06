@@ -1629,7 +1629,7 @@ function About() {
       h('div', { className: 'sib-prose' }, h('h2', null, 'Volunteer with us'), P('Roles at Social Issues Bubble are flexible, remote and designed to nurture growth rather than extract labour. Involvement ranges from a few hours a month to longer-term leadership roles. Volunteers may contribute through:'),
         ul(['Research, writing and editing.', 'Visual design and infographics.', 'Translation (English ↔ Chinese and other languages).', 'Social media and media strategy.', 'Outreach, partnerships and community care.', 'Zine curation and archival projects.']),
         P('We respect rest, mental health and time zones. Activism should be sustainable, not exhausting.'),
-        h('p', null, h('a', { href: '#get-involved' }, 'Ways to get involved'), ', including the ', h('a', { href: '#ambassadors' }, 'Founding Ambassador Programme'), '.')),
+        h('p', null, h('a', { href: '#get-involved' }, 'Ways to get involved'), ', including the ', h('a', { href: '#ambassadors' }, 'Founding Ambassador Programme'), ' and ', h(S.TextLink, { href: LEADERSHIP_FORM, external: true }, 'leadership roles'), '.')),
       h('div', { className: 'sib-prose' }, h('h2', null, 'Collaborate with us'), P('We welcome collaboration with youth-led organisations, student clubs, nonprofits, educators, artists and grassroots collectives. Collaborations may include:'),
         ul(['Cross-posting partnerships.', 'Joint social media campaigns.', 'Zine and archive features.', 'Guest interviews and columns.', 'Co-hosted virtual events.', 'Content localisation and translation.', 'Volunteer exchanges and platform shoutouts.']),
         P('We believe collective education and storytelling can create real-world awareness when done with care.')))),
@@ -1638,6 +1638,8 @@ function About() {
       h('dl', { className: 'facts aboutcontact' }, h('dt', null, 'Email'), h('dd', null, h('a', { href: 'mailto:' + CONTACT.general }, CONTACT.general)), h('dt', null, 'Instagram'), h('dd', null, h(S.TextLink, { href: 'https://www.instagram.com/socialissuesbubble/', external: true }, '@socialissuesbubble')), h('dt', null, 'TikTok'), h('dd', null, h(S.TextLink, { href: 'https://www.tiktok.com/@socialissuesbubble', external: true }, '@socialissuesbubble')), h('dt', null, 'LinkedIn'), h('dd', null, 'Social Issues Bubble')))),
     h(GetInvolvedBand, null));
 }
+// Leadership Application (Google Form supplied by the administrator, 6 December 2026).
+var LEADERSHIP_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScvtolfnvHXVd2fCJbmIW5nwN_jpFQ8L4QAsiv2SnSxJKDUWg/viewform';
 function GetInvolved() {
   var _s = useState(false), sent = _s[0], setSent = _s[1];
   var _e = useState({}), err = _e[0], setErr = _e[1];
@@ -1654,7 +1656,8 @@ function GetInvolved() {
   }
   return h(F, null, h(PageHead, { kicker: 'Get involved', title: 'The bubble is bigger ', emphasis: 'with you in it.', intro: 'Roles at SIB° are flexible and remote, from a few hours a month to longer-term leadership. We respect rest, mental health and time zones.', aside: (ART['join-the-team'] || ART['write-for-us']) ? undefined : h('img', { className: 'pheadart pheadart--tall', src: '/img/get-involved.webp', alt: 'Hands of many people each add a coloured bubble to a growing pile.', width: 900, height: 1280 }) }), h(PageArt, { k: ART['join-the-team'] ? 'join-the-team' : 'write-for-us' }),
     h(Section, null, h('a', { className: 'compteaser', href: '#ambassadors' }, h('span', { className: 'compteaser__tag' }, 'Applications open'), h('span', { className: 'compteaser__title' }, 'Founding Ambassador Programme'), h('span', { className: 'compteaser__sub' }, 'A volunteer role connecting your community with SIB°'), h('span', { className: 'compteaser__go' }, 'Open the programme page →')),
-      !HELD['chapters-start'] && h('a', { className: 'compteaser', href: '#chapters-start' }, h('span', { className: 'compteaser__tag' }, 'Applications open'), h('span', { className: 'compteaser__title' }, 'Start a chapter'), h('span', { className: 'compteaser__sub' }, 'Bring SIB to your campus or city with a three-person founding team'), h('span', { className: 'compteaser__go' }, 'Open the chapter page →')),
+      h('a', { className: 'compteaser', href: LEADERSHIP_FORM, target: '_blank', rel: 'noopener noreferrer' }, h('span', { className: 'compteaser__tag' }, 'Applications open'), h('span', { className: 'compteaser__title' }, 'Leadership roles'), h('span', { className: 'compteaser__sub' }, 'Director and Lead roles across our four departments, with a 6-month commitment'), h('span', { className: 'compteaser__go' }, 'Apply on Google Forms ↗')),
+      !HELD['chapters-start'] && h('a', { className: 'compteaser', href: '#chapters-start' }, h('span', { className: 'compteaser__tag' }, 'Applications open'), h('span', { className: 'compteaser__title' }, 'Start a chapter'), h('span', { className: 'compteaser__sub' }, 'Bring SIB to your campus or city: up to three founding chapters, apply by 31 December'), h('span', { className: 'compteaser__go' }, 'Open the chapter page →')),
       h('div', { className: 'gi' },
       h('div', null, h('h2', { className: 'subhead' }, 'Ways to volunteer'), h('ol', { className: 'giroutes' }, roles.map(function (r, i) { return h('li', { key: i }, h('span', { className: 'principle__ring' }, h(S.Icon, { name: r[1], size: 24 })), h('div', null, h('h3', { className: 'giroutes__t' }, r[0]))); })),
         h('p', null, 'Activism should be sustainable, not exhausting.'),
