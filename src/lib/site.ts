@@ -42,6 +42,7 @@ export const SOCIAL = {
   instagram: 'https://www.instagram.com/socialissuesbubble/',
   tiktok: 'https://www.tiktok.com/@socialissuesbubble',
   substack: 'https://socialissuesbubble.substack.com',
+  linkedin: 'https://www.linkedin.com/company/socialissuesbubble/',
 } as const;
 
 /**

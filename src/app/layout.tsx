@@ -65,7 +65,7 @@ const ORG_JSON_LD = {
   url: SITE_URL,
   logo: `${SITE_URL}/icon-512.png`,
   email: 'hello@socialissuesbubble.org',
-  sameAs: [SOCIAL.instagram, SOCIAL.tiktok, SOCIAL.substack],
+  sameAs: [SOCIAL.instagram, SOCIAL.tiktok, SOCIAL.substack, SOCIAL.linkedin],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
