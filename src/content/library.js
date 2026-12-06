@@ -229,72 +229,107 @@ export const REAL_ESSAYS = {
     "id": "intro",
     "h": null,
     "p": [
-     "Once we sought meaning, now we skim videos and call it wisdom.",
-     "There exists an ancient metaphor defining the word ‘Wonder’ as we know it today, an idea, a philosophy, as intrinsic to humanity as breathing.",
-     "Whether or not you, my dear reader, resonate with the teachings of ancient philosophers, Plato’s claim remains undoubtedly relevant to modern society, especially among the young who have failed to maintain the very saying he deemed essential.",
-     "He said that:",
+     "Once we sought meaning. Now we skim videos and call it wisdom.",
+     "There is an old idea, as intrinsic to being human as breathing, that every act of understanding begins with a single feeling: wonder. Not curiosity in the casual sense, the itch to check a notification, but the stopped breath you feel in front of something you cannot yet explain.",
+     "Whether or not you, my dear reader, care for the teachings of ancient philosophers, their claim remains startlingly relevant, above all to a generation that has more answers within reach than any before it, and fewer questions of its own."
+    ]
+   },
+   {
+    "id": "thauma",
+    "h": "What the ancients meant by wonder",
+    "p": [
+     "In Plato’s Theaetetus, Socrates tells a young mathematician who confesses he is dizzy with puzzlement that this feeling is no failure at all:",
      {
-      "q": "Philosophy begins in wonder.",
-      "cite": "Plato, Theaetetus"
+      "q": "This feeling of wonder is the mark of a philosopher; philosophy has no other beginning.",
+      "cite": "Plato, Theaetetus 155d"
      },
-     "A statement similarly echoed by Aristotle, who believed that all knowledge is born from awe.",
-     "In ancient Greece, thauma (θαῦμα) was not a term for mere curiosity of the human mind but a sacred state of being; the root of myth and reason. It was wonder, the thought of it, that compelled the first astronomers to trace. Wonder that fueled ancient astronomers to study and theorize the movement and existence of stars. It was wonder that led Socrates to question, Newton to theorize the falling apple, and poets and song-tellers to reimagine the world. Across centuries and dynasties, wonder has been an invisible root buried deep within the hearts of humans before us; a seed of revolutionary thought.",
-     "Art, science, and technology as we know them today stemmed from a singular thought, a series of actions and decisions, and growth."
+     "Plato even gives the idea a family tree. Iris, the rainbow messenger of the gods, is the daughter of Thaumas, whose name means wonder. Philosophy, in other words, is the child of astonishment: the bright bridge between what we see and what we have not yet understood.",
+     "Aristotle agreed. In the opening of his Metaphysics he writes that it is owing to their wonder that people, both now and at first, began to philosophise. He adds something we often forget: to wonder is to admit that you do not know. Wonder begins in humility.",
+     "For the Greeks, thauma (θαῦμα) was not idle curiosity but a sacred state of being, the shared root of myth and reason. The same impulse appears far beyond Greece. In the third century BCE the Chinese poet Qu Yuan wrote 《天问》 (Tiānwèn), “Heavenly Questions”, a poem made almost entirely of questions about the shape of the sky, the movement of the sun and the justice of history. He offers no answers. The questions are the poem."
+    ]
+   },
+   {
+    "id": "engine",
+    "h": "Wonder as the engine of progress",
+    "p": [
+     "It was wonder that sent the first astronomers out under the night sky to trace the stars, and wonder that led Socrates to question everyone in the Athenian marketplace. It was wonder, at a falling apple or so the story goes, that set Newton on the path to a theory of gravity.",
+     "In science, wonder drove Copernicus to publish On the Revolutions of the Heavenly Spheres in 1543 and overturn more than a thousand years of belief that the Earth sat still at the centre of everything. In philosophy, Descartes, Hume and Kant built whole systems on the premise that questions shape the world.",
+     "In art, wonder sparked the Impressionists. Monet painted the same haystacks and the same cathedral again and again, not because he had run out of subjects, but because he could not stop asking how light changed what he saw. From Shakespeare to Rumi, writers have used the same lens to reach beneath the surface of emotion and existence.",
+     "Art, science and technology as we know them grew from this one movement of the mind: a question, followed by a decision to keep looking.",
+     "We once lived beneath skies so full of stars that they looked like an endless page written in light. The ancients sought the divine and the unknown with a passion that burned like a fire, and each answer they found led to a new question, over and over again."
     ]
    },
    {
     "id": "dimming",
     "h": "The dimming of wonder",
     "p": [
-     "What happens when wonder fades? When this insatiable drive to question is replaced by passive acceptance? An undeniable rise in doom scrolling among our youth has been rising, inevitably so, within the last few years; that dulls and creates a lack of attention to what really matters.",
-     "Trace back with me to how intellectual curiosity and awe have fueled human progress in science, art, and so many more fields today. From the Renaissance to the Enlightenment, intellectual curiosity was the spark for innumerable breakthroughs. In science, it has inspired numberless discoveries like Copernicus’s heliocentric theory, which overturned centuries of belief, and philosophers like Descartes, Kant, and Hume, who built entire schools of thinking upon this premise that: questions shape the world.",
-     "In art, wonder has sparked movements like the Impressionist revolution, where artists like Monet saw the world not as what it was, but as what could be perceived differently — through beams of light, serene colors, and fluid motion. Many great writers and poets that we know today, from Shakespeare to Rumi, used a wonder-like lens to unravel what’s deep beneath the depths of human emotion and existence.",
-     "We once danced and lived beneath waves of stars upon the sky that dots an endless page in shining white. The minds of the ancient sought the divine, the unknown, passion burning like a fire.",
-     "Each answer they sought led to a new question, over and over again."
+     "What happens when wonder fades? When the drive to question is replaced by passive acceptance?",
+     "We now have a word for one symptom: doomscrolling, the habit of swiping through an endless feed of bad news and other people’s highlights long after it stops informing us. It does not feel like a decision. The feed is designed so that there is never a natural place to stop, and the next video arrives before the last one has finished landing.",
+     "The cost is not only time. Wonder needs a pause, a moment of not-knowing in which a question can form. An endless feed removes that pause. It answers before we have asked, entertains before we have had time to be bored, and moves on before anything can astonish us.",
+     "Scrolling through the successes of others does not inspire us to look closer at the world. More often it narrows our view of ourselves."
     ]
    },
    {
-    "id": "distractions",
-    "h": "Distractions and the rise of technological convenience",
+    "id": "convenience",
+    "h": "Convenience and the outsourced question",
     "p": [
-     "As human knowledge expanded, it came with our ability to shape and mold the world. Technology, once seemed like a tool for furthering our natural curiosity for evolution, has become both a boon and a negative impact on youth. The rise of digital technology, which came with instant access to vast pools of information, has paradoxically made us less engaged in deep self-reflection. The constant stream of content: “how to be THE it-girl”, “how to get girls fast”, “how to become a man-magnet” content in the form of fast-paced TikTok and YouTube videos, has pulled our attention away from what truly matters: understanding the world, and ultimately, yourself.",
-     "The pace of what modern life offers us daily, much less for the young or the old, leaves little to no time, or effort for self-reflection. In societies around the world that prioritize productivity over the mental and physical health of their citizens, people are expected to rapidly evolve — more input and output, less time to eat, less time for your family. This forced automation of habits and personal lifestyle outside of work has further distanced humans from the need to ask why, as machines and algorithms increasingly answer questions for us.",
-     "And my question is —",
-     "Would you let someone who relied solely on A.I. in their tests and assignments on the route of a high-demand, high-skill service industry like medicine be your doctor?",
-     "We do not realize that ‘doom-scrolling’ upon the successes of others will not engage us, but instead harms our mindset and delicate view on so many topics and things, physical or not."
+     "As human knowledge grew, so did our power to shape the world. Technology, once a tool for extending our curiosity, has become both a gift and a burden to the young. Instant access to vast pools of information has, paradoxically, made deep reflection rarer.",
+     "Consider what fills the feed: “how to be THE it-girl”, “how to get girls fast”, “how to become a man-magnet”. Fast-paced videos promise transformation in thirty seconds and pull our attention away from what matters: understanding the world, and ultimately, ourselves.",
+     "The pace of modern life leaves little time or energy for reflection, for the young or the old. Societies that prize productivity over the health of their people expect us to produce more and pause less, with less time to eat and less time for family. As machines and algorithms answer more of our questions for us, the habit of asking why weakens from lack of use.",
+     "This fear is not new. In Plato’s Phaedrus, Socrates warns that writing will produce forgetfulness, because people will trust marks on a page instead of their own memories. He was partly right and mostly wrong: writing became one of humanity’s greatest tools for thought. The lesson is not that new tools are the enemy. It is that a tool which thinks for us is only a gift if we keep thinking too.",
+     "So my question is this:",
+     "Would you let someone who relied solely on AI through every test and assignment of medical school be your doctor?",
+     "Most of us would hesitate. We understand, instinctively, that knowing something is different from having been handed the answer. Yet we accept that trade every day in our own learning, one shortcut at a time."
     ]
    },
    {
     "id": "echo-chambers",
-    "h": "Intellectual echo chambers and the loss of exploration",
+    "h": "Echo chambers and the loss of exploration",
     "p": [
-     "Algorithms are now predominant in technology, designed for our needs and preferences; we are being led, not empowered, to learn. What’s left is a world of echoes, where wonder is not something we seek, but something that is dictated to us: curated spaces that the algorithm decides we prefer.",
-     "We are no longer explorers, but consumers of content that is constantly recycled, reused, and repackaged. This over-reliance on external validation and reliance quashes the very essence of critical thinking. No longer do we as a whole venture out of our mental comfort zones; pick up a new book, learn a new language — we remain in familiar, curated spaces by inhuman algorithms that, ironically, only exist from constant machine learning, testing, and bloom into A.I., by the thought and wonder of a person."
+     "Recommendation algorithms now shape most of what we read, watch and hear. They are built to give us more of what we have already liked. In 2011 the writer Eli Pariser called the result a “filter bubble”: a personal world in which we are led, not empowered, to learn.",
+     "What remains is a world of echoes, where wonder is not something we seek but something dictated to us: curated spaces that an algorithm has decided we prefer. We are no longer explorers but consumers of content that is constantly recycled, repackaged and resold.",
+     "This reliance quietly erodes critical thinking. Fewer of us leave our mental comfort zones to pick up an unfamiliar book or learn a new language. Instead we remain in familiar spaces arranged for us by systems that, ironically, exist only because someone once wondered whether a machine could learn."
+    ]
+   },
+   {
+    "id": "culture",
+    "h": "A culture that punishes “why?”",
+    "p": [
+     "Social media is not all loss. News can travel faster than through traditional channels, and many small businesses and causes have been carried by online communities. But speed is not understanding. So tell me: can you explain one thing you learned from scrolling today?",
+     "There is a cultural shift at play too. We are increasingly encouraged to accept things as they are rather than question them. In societies obsessed with results, productivity and outcomes, pondering looks like wasted time. Deep questioning can feel like a threat, because it challenges established norms and the invisible but very real status quo. People who ask “why?” too often are labelled rebels or troublemakers.",
+     "Schools and workplaces, in their pursuit of efficiency, tend to reward quick answers over profound questions. Wonder is treated as a luxury, a frivolous indulgence, rather than a vital way of engaging with the world. The heart of philosophical inquiry, questioning the unknown, is no longer celebrated. It is quietly ignored.",
+     "Where once we sought meaning, now we skim headlines and call it wisdom.",
+     "When the why is no longer asked, we drift into intellectual atrophy. Societies that stop nurturing wonder become stagnant, for the simple reason that they have stopped asking the questions that lead somewhere new. In the absence of curiosity, creativity withers."
     ]
    },
    {
     "id": "reignite",
-    "h": "A call to reignite wonder",
+    "h": "How to reignite wonder",
     "p": [
-     "This urgency has created a paradox: yes, social media may push out headlining news faster than traditional channels, and yes, many small businesses may have been saved by the community. But we are never so short on the capability of truly understanding. Tell me — are you able to think, and explain to me what you’ve learned from scrolling on TikTok today?",
-     "There is also a cultural shift at play. We are increasingly encouraged to accept things as they are rather than question them. In a collective society obsessed with results, productivity, and outcomes, the value of questioning, of pondering, has diminished. Deep questioning can be seen as a threat, as it challenges established norms and the invisible, but very much present status quo. Those who ask “why?” too often are often labeled as rebels or even troublemakers, a culture that stifles curiosity rather than nurtures it.",
-     "Moreover, the academic and professional worlds, in their emphasis on efficiency, tend to value quick answers over profound inquiries. Wonder is perceived as a luxury, a frivolous indulgence rather than a vital means of engaging with the world. The essence of philosophical inquiry — questioning the unknown — is no longer celebrated but ignored.",
-     "Where once we sought meaning, now we skim headlines and call it wisdom.",
-     "When the why is no longer asked, we enter a state of intellectual atrophy. Around the globe, societies that fail to nurture wonder become stagnant, due to the simple fact that they stopped asking the questions leading to new directions.",
-     "In the absence of curiosity, creativity diminishes.",
-     "To restore intellectual vigor, we must commit to deep thinking on a personal level.",
-     "Turn off the mindless scrolling and intentionally seek out heart-to-heart conversations and experiences that challenge what you personally thought was real — what you felt was true, and what resonates with you on the deepest level.",
-     "Read — I’m not going to dictate what you can or can not read; it is a personal choice close to the heart.",
-     "Explore genres. Do you enjoy fantasy? Sci-fi? Romance? Horror? Or something more niche?",
-     "Let books, lectures, and art fill you with new perspectives, even if they make you uncomfortable. Give yourself space for reflection.",
-     "We must, must prioritize education systems that encourage not just strict memorization, but critical engagement. Encourage the young to ask questions, to explore, to fail, and never give up. Celebrate exploration as much as we celebrate success. The vital key to succeeding was never the win, but that first step.",
-     "A society that fosters wonder thrives on diversity in thought, intellectual freedom, and an unyielding pursuit of understanding.",
-     "Wonder should not be a luxury; it should be the very fabric that embraces humanity as we progress through time. Without it, we lose our capacity to feel, think, and understand. As the ancients knew well, wonder is the gateway to knowledge, and it is through this portal that civilization has advanced, generation after generation.",
-     "So let us come together and revive the wonder that once burned in our hearts. A new era: a renaissance of curiosity, creativity, and depth. Let me ask you once more, “Why?” Let us let our minds wander freely and boldly into our own ‘unknown’. We are whole together, but we remain unapologetically ourselves."
+     "Reviving wonder does not require leaving the modern world. It asks for small, deliberate acts of attention. The philosopher Simone Weil called attention “the rarest and purest form of generosity”, and it is also the first condition of wonder.",
+     {
+      "ul": [
+       "Make room for boredom. Leave the phone in another room for one hour a day and notice what your mind does with the silence.",
+       "Ask one real question a day: not “what happened?” but “why does it work this way?”, and follow it past the first search result.",
+       "Read slowly. I will not dictate what you should read; it is a personal choice, close to the heart. Explore genres: fantasy, science fiction, romance, horror, or something more niche. Let books, lectures and art give you perspectives that make you uncomfortable.",
+       "Look up. Watch the sky, a street, a stranger’s craft. The writer Rachel Carson believed children deserve a sense of wonder “so indestructible that it would last throughout life”. Adults do too.",
+       "Talk face to face. Seek out conversations that challenge what you thought was real, what you felt was true and what moves you most deeply."
+      ]
+     },
+     "Individuals cannot do this alone. Education systems must reward critical engagement, not only memorisation. Encourage the young to ask questions, to explore, to fail and to try again. Celebrate exploration as much as success, because the key to succeeding was never the win; it was the first step.",
+     "A society that fosters wonder thrives on diversity of thought, intellectual freedom and an unyielding pursuit of understanding."
+    ]
+   },
+   {
+    "id": "renaissance",
+    "h": "Towards a renaissance of curiosity",
+    "p": [
+     "Wonder should not be a luxury. It should be the very fabric of a humanity moving through time. Without it, we lose our capacity to feel, to think and to understand. As the ancients knew, wonder is the gateway to knowledge, and through it civilisation has advanced, generation after generation.",
+     "So let us revive the wonder that once burned in our hearts and begin a new era: a renaissance of curiosity, creativity and depth. Let me ask you once more: why? Let our minds wander freely and boldly into our own unknown. We are whole together, and still unapologetically ourselves."
     ]
    }
   ],
-  "mins": 6
+  "mins": 7
  },
  "grammar-of-power": {
   "title": "The Grammar of Power: Whose Words Shape the World?",
