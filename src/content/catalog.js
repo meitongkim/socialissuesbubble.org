@@ -39,6 +39,7 @@ var PUBS = [
   realPub('things-we-dont-pause-on', { topics: ['technology', 'media', 'human-rights', 'international-affairs'], authors: ['contributor-harman', 'contributor-mei-tong'], img: { tone: 'blue' }, art: 'Technology' }),
   realPub('women-for-women', { topics: ['healthcare', 'inequality', 'community', 'economics'], authors: ['contributor-ryna', 'contributor-mei-tong'], img: { tone: 'lilac' }, art: 'Healthcare' }),
   realPub('solving-procrastination', { topics: ['education', 'youth', 'healthcare', 'culture'], authors: ['contributor-ryna', 'contributor-mei-tong'], img: { tone: 'lilac' }, art: 'Education' }),
+  realPub('letters-to-humanity-1', { topics: ['identity', 'culture', 'youth'], authors: ['contributor-mei-tong'], img: { tone: 'canvas' }, art: 'Identity', source: 'First published in Palimpsest, Letters to Humanity, 20 February 2026.' }),
   { id: 'grammar-of-power', kind: 'perspectives', pub: 'perspectives', title: ESSAY.title, standfirst: ESSAY.standfirst, topics: ['human-rights', 'media', 'technology', 'youth'], author: 'contributor-harman', authors: ['contributor-harman', 'contributor-mei-tong'], mins: ESSAY.mins, date: '19 February 2026', iso: '2026-02-19', format: 'Essay', caption: 'From the SIB° Issue Universe: Human rights.', img: { tone: 'red' }, real: true, body: ESSAY.sections, refs: ESSAY.references, note: ESSAY.editor_note, source: 'First published in the SIB° newsletter on Substack, 19 February 2026.' },
 ];
 var PB = {}; PUBS.forEach(function (p) { PB[p.id] = p; });

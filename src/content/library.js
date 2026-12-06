@@ -4,6 +4,89 @@
  */
 /* eslint-disable */
 export const REAL_ESSAYS = {
+ "letters-to-humanity-1": {
+  "title": "Letters to Humanity #1: Memento Vivere",
+  "standfirst": "It has become a rarity to live without incessant self-interrogation. A letter on confidence, intuition and remembering the self you began with.",
+  "byline": "Mei Tong",
+  "date": "20 February 2026",
+  "iso": "2026-02-20",
+  "format": "Letter",
+  "sections": [
+   {
+    "id": "dear-humanity",
+    "h": null,
+    "p": [
+     {
+      "sign": "Dear Humanity,"
+     },
+     {
+      "h3": "On remembering yourself across time and continent"
+     },
+     "I have long believed that every person begins their life with an almost divine certainty: an understanding of who they are and what they love. Children move through the world as though they own particular colours, rhythms and edges; an uncorrupted intimacy with the self, unburdened by the syntax of irony and unbothered by the lexicon of shame. A small lineage, dare I say, of tastes and refusals that lives before the self is asked to change.",
+     "In simpler terms: we possessed an unwavering sense of self as children. We are, were, in every sense, untranslatable, content merely to exist within the sovereignty of our instincts. Notice how, in early cinema and street photography alike, children are captured like small countries of being?",
+     "There is a geography to this forgetting by time; it is an invisible map of self-erasure that stretches across cultures, histories and generations. We do not lose ourselves in a single moment. Forgetting arranges itself over years, the way cities are rebuilt: in layers, in facelifts, in the removal of the decorative. The process is subtle, yet there. I see its traces in the faces of strangers on trains.",
+     "Modernity is a strange painter; it tends to sculpt, polishing away the texture of individuality until all that remains is a socially palatable silhouette. We become fluent in hesitation, addicted to external validation and dependent on the approval of others to confirm our worth. What began as a survival mechanism millennia ago has matured into a habit of self-doubt and estrangement from reflection."
+    ]
+   },
+   {
+    "id": "confidence",
+    "h": "Confidence",
+    "p": [
+     "Confidence, I have come to believe, is an endangered language: one we once spoke with natural fluency, but which has since eroded through our bones. It is now spoken in furtive inflections between people who remember, and misunderstood everywhere else as immodesty. Why must we bend or soften? In pursuit of palatability? The contemporary world mistakes gentleness for submission, and expects us to yield, to “live perpetually at the mercy of other people’s perceptions.”",
+     "By then, haven’t we abandoned our own internal compass?",
+     "There is nothing more radical than a person who refuses to apologise for knowing themselves. To live without incessant self-interrogation has become a rarity. Haven’t you?",
+     "Consider the nocturnal, crimson-drenched scenes of In the Mood for Love. An alleyway, a cheongsam, the suggestion of a hand almost touching a shoulder. The film shows how proximity and restraint can declare a person more honestly than a manifesto.",
+     "I reference this film not to parade taste. I only hope to summon particular cadences of feeling: the way some truths speak only through a half-light, a long pause, or the music of someone crossing a room."
+    ]
+   },
+   {
+    "id": "art",
+    "h": "Art is a mirror of the interior",
+    "p": [
+     "Art forms do the same work in different tongues. The guqin’s low, rolled notes hold time. Brassaï’s photographs do not merely capture the streets of Paris; they capture the honesty of the night, the way shadows reveal the structural integrity of a soul once the sun, and the public eye, have retreated. Such works suggest there is a first language of being that exists beneath the noise.",
+     "The practical arrogance of the world is that it measures worth by what is most legible to its ledger: taxes paid, titles acquired, numbers posted. It is an old, comfortable arithmetic that prizes spectacle.",
+     "I watch modernity repaint our lenses in grey, each new shade duller than the one before. What fascinates me is that self-trust is not an abstract virtue but a form of historical memory: an empirical accumulation of past fidelity to one’s own commitments and demonstrated capabilities.",
+     "You do not need another’s permission to be serious about what you do."
+    ]
+   },
+   {
+    "id": "scholasticism",
+    "h": "The internal scholasticism",
+    "p": [
+     "There is also an internal scholasticism we often forget. Intuition is often dismissed as irrational or sentimental, yet it is the body’s most articulate language: the wisdom of lived experience distilled into the stone drop in our gut. It is the mind’s companion. Learning to tell it apart from anxiety is neither instant nor easy; it asks for a literacy of feeling.",
+     "Practise, even when practice is ordinary and austere. Listen, test, act, and notice what follows. Act again. In time the compass grows firmer, and this is how trust in oneself becomes a public good.",
+     "Humanity, in its relentless pursuit of progress, often mistakes noise for it.",
+     "Others may use proximity as authority over you, equate the visibility of an act with its moral weight, and reduce your labour to anecdote. It matters less what they declare than what you decide. We are not here to account for the validity of our contributions to anyone who is not privy to them.",
+     "You are the arbiter of your impact. You hold the ledgers of your life. Choose metrics you can live with: constancy, clarity. More often than not, the loudest gestures are the most vacuous, and sometimes the smallest, most anonymous habit is the truest of all."
+    ]
+   },
+   {
+    "id": "invocation",
+    "h": "A small invocation",
+    "p": [
+     "So, dear humanity, let this be a small invocation of my heart: learn again, and again, and again, to trust your own frequency, your aura, your thoughts. What do we do with the knowledge we gain, if not live by it?",
+     "Speak the language that once came to you naturally, even if your voice trembles or your hands shake. Refuse to let another’s incapacity for ascent become the measure of your own altitude. Confidence, intuition and authenticity are not lost virtues. They are sleeping dialects of the human spirit.",
+     "Remember them again, and in doing so, remember yourself.",
+     {
+      "sign": "In remembrance of the first language: selfhood."
+     }
+    ]
+   },
+   {
+    "id": "authors-note",
+    "h": "Author’s note",
+    "p": [
+     "I wrote this letter not as a commandment but as a conversation starter between you and whatever small, stubborn certainty you still carry. Place it beside photographs, beside postcards, beside the tickets you keep from trains you took when you could not yet name the life you were building. If it asks anything of you, it is only this:",
+     "To whoever you are: be patient with the pace of your trust, be vigilant against projection, and keep committing to the work you feel called to do, even when it is unread, unpaid and unacknowledged by laws that pretend to be universal.",
+     "We are, after all, a species of nostalgic beings. May your work be measured by the constancy of your care, and may you be brave enough to speak the tongues you know best.",
+     {
+      "sign": "Hominem te memento. Remember that you are human."
+     }
+    ]
+   }
+  ],
+  "mins": 5
+ },
  "where-words-breathe": {
   "title": "Where Words Breathe: Language, Emotion and Chinese Literary Styles",
   "standfirst": "语言呼吸之处 · A comparative reading of how English and Chinese encode feeling through syntax, tone and script",
