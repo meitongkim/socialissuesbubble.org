@@ -33,6 +33,7 @@ var P = {}; PEOPLE.forEach(function (p) { P[p.id] = p; });
 
 var PUBS = [
   // Real posts from SIB°'s Substack, newest first. Text as published; Substack sign-up and invitation blocks removed.
+  realPub('end-of-wonder', { topics: ['education', 'technology', 'media', 'youth', 'culture'], authors: ['contributor-mei-tong'], img: { tone: 'blue', label: 'SIB° Perspectives · Essay' }, art: 'Education', source: 'Published on socialissuesbubble.org, 6 December 2026.' }),
   realPub('spirituality', { topics: ['identity', 'culture', 'healthcare'], authors: ['contributor-ryna', 'contributor-mei-tong'], img: { tone: 'blue' }, art: 'Identity' }),
   realPub('things-we-dont-pause-on', { topics: ['technology', 'media', 'human-rights', 'international-affairs'], authors: ['contributor-harman', 'contributor-mei-tong'], img: { tone: 'blue' }, art: 'Technology' }),
   realPub('women-for-women', { topics: ['healthcare', 'inequality', 'community', 'economics'], authors: ['contributor-ryna', 'contributor-mei-tong'], img: { tone: 'lilac' }, art: 'Healthcare' }),
