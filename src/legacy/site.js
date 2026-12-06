@@ -1661,25 +1661,37 @@ function About() {
 function GetInvolved() {
   var depts = [['Editorial & Zine', 'Write, edit, research and fact-check essays, perspectives and The SIB Review zine.', 'perspectives'], ['Creative & Design', 'Illustration, graphic design, infographics, video, Instagram and TikTok.', 'media'], ['Interviews & Audio', 'Interviews, roundtables, The Bubble Podcast and transcripts.', 'share'], ['Partnerships & Outreach', 'Partner organisations, events, Founding Ambassadors and chapters.', 'community']];
   var ext = { target: '_blank', rel: 'noopener noreferrer' };
-  return h(F, null, h(PageHead, { kicker: 'Get involved', title: 'The bubble is bigger ', emphasis: 'with you in it.', intro: 'Roles at SIB° are flexible and remote, from a few hours a month to longer-term leadership. We respect rest, mental health and time zones.', aside: (ART['join-the-team'] || ART['write-for-us']) ? undefined : h('img', { className: 'pheadart pheadart--tall', src: '/img/get-involved.webp', alt: 'Hands of many people each add a coloured bubble to a growing pile.', width: 900, height: 1280 }) }),
-    h(PageArt, { k: ART['join-the-team'] ? 'join-the-team' : 'write-for-us' }),
-    h(Section, null,
-      h('div', { className: 'gijoin' },
-        h('div', null,
-          h('p', { className: 'sib-meta' }, 'Join us · open all year'),
+  return h(F, null, h(PageHead, { kicker: 'Get involved', title: 'The bubble is bigger ', emphasis: 'with you in it.', intro: 'Roles at SIB° are flexible and remote, from a few hours a month to longer-term leadership. We respect rest, mental health and time zones.' }),
+    // 1 — Sign up (the main action), with the open-door illustration
+    h(Section, { className: 'sec--tight-b' },
+      h('div', { className: 'gijoin gijoin--art' },
+        h('div', { className: 'gijoin__copy' },
+          h('p', { className: 'sib-meta' }, 'Join Us · open all year'),
           h('h2', { className: 'gijoin__title' }, 'Be a ', h('mark', null, 'SIB° member'), '.'),
-          h('p', { className: 'gijoin__sub' }, 'Sign up to volunteer in one of our four departments. The form takes about 10 minutes, no experience is needed, and we review sign-ups on a rolling basis.')),
-        h('div', { className: 'gijoin__ctas' },
-          h(S.Button, Object.assign({ href: VOLUNTEER_FORM, size: 'l', iconEnd: 'arrow-up-right' }, ext), 'Sign up to volunteer'),
-          h('p', { className: 'sib-meta' }, 'Opens a Google Form · Questions: ', h('a', { href: 'mailto:' + CONTACT.careers }, CONTACT.careers)))),
-      h('div', { className: 'gi' },
-        h('div', null, h('h2', { className: 'subhead' }, 'Where you could help'), h('ol', { className: 'giroutes' }, depts.map(function (r, i) { return h('li', { key: i }, h('span', { className: 'principle__ring' }, h(S.Icon, { name: r[2], size: 24 })), h('div', null, h('h3', { className: 'giroutes__t' }, r[0]), h('p', { className: 'giroutes__d' }, r[1]))); })),
-          h('p', null, 'Activism should be sustainable, not exhausting.'),
-          ART['join-the-team'] && (function () { var a = artFor('write-for-us', '4 / 3', '(min-width: 900px) 40vw, 90vw'); return a && h('figure', { className: 'giart' }, h('img', { src: a.src, srcSet: a.srcSet, sizes: a.sizes, alt: a.alt, loading: 'lazy', decoding: 'async', style: a.focus ? { objectPosition: a.focus } : undefined })); })()),
-        h('div', { className: 'gimore' }, h('h2', { className: 'subhead' }, 'More ways to join'),
-          h('a', Object.assign({ className: 'compteaser', href: LEADERSHIP_FORM }, ext), h('span', { className: 'compteaser__tag' }, 'Applications open'), h('span', { className: 'compteaser__title' }, 'Leadership roles'), h('span', { className: 'compteaser__sub' }, 'Director and Lead roles across our four departments, with a 6-month commitment'), h('span', { className: 'compteaser__go' }, 'Apply on Google Forms ↗')),
-          h('a', { className: 'compteaser', href: '#ambassadors' }, h('span', { className: 'compteaser__tag' }, 'Applications open'), h('span', { className: 'compteaser__title' }, 'Founding Ambassador Programme'), h('span', { className: 'compteaser__sub' }, 'A volunteer role connecting your community with SIB°'), h('span', { className: 'compteaser__go' }, 'Open the programme page →')),
-          !HELD['chapters-start'] && h('a', { className: 'compteaser', href: '#chapters-start' }, h('span', { className: 'compteaser__tag' }, 'Applications open'), h('span', { className: 'compteaser__title' }, 'Start a chapter'), h('span', { className: 'compteaser__sub' }, 'Bring SIB to your campus or city: up to three founding chapters, apply by 31 December'), h('span', { className: 'compteaser__go' }, 'Open the chapter page →'))))));
+          h('p', { className: 'gijoin__sub' }, 'Sign up to volunteer in one of our four departments. The form takes about 10 minutes, no experience is needed, and we review sign-ups on a rolling basis.'),
+          h('div', { className: 'gijoin__ctas' },
+            h(S.Button, Object.assign({ href: VOLUNTEER_FORM, size: 'l', iconEnd: 'arrow-up-right' }, ext), 'Sign up to volunteer'),
+            h('p', { className: 'sib-meta' }, 'Opens a Google Form · Questions: ', h('a', { href: 'mailto:' + CONTACT.careers }, CONTACT.careers)))),
+        h('img', { className: 'gijoin__art', src: '/img/join/door.webp', alt: 'Illustration: two young people welcome a third through an open door full of speech bubbles.', width: 1400, height: 880, fetchpriority: 'high' }))),
+    // 2 — Where you could help, with the tools illustration
+    h(Section, { className: 'sec--tight-t sec--tight-b' },
+      h('div', { className: 'gihelp' },
+        h('img', { className: 'gihelp__art', src: '/img/join/tools.webp', alt: 'Illustration: a pen and pages, a microphone, a megaphone, a sketchbook, a magnifying glass and a group of people.', width: 1000, height: 888, loading: 'lazy' }),
+        h('div', null,
+          h('h2', { className: 'subhead' }, 'Where you could help'),
+          h('ol', { className: 'giroutes' }, depts.map(function (r, i) { return h('li', { key: i }, h('span', { className: 'principle__ring' }, h(S.Icon, { name: r[2], size: 24 })), h('div', null, h('h3', { className: 'giroutes__t' }, r[0]), h('p', { className: 'giroutes__d' }, r[1]))); })),
+          h('p', { className: 'gihelp__note' }, 'Activism should be sustainable, not exhausting.')))),
+    // 3 — More ways to join, under the team illustration
+    h(Section, { className: 'sec--tight-t' },
+      h('div', { className: 'gimore2' },
+        h('div', { className: 'gimore2__head' },
+          h('h2', { className: 'subhead' }, 'More ways to join'),
+          h('p', null, 'Ready to lead, represent your community or start something where you live?')),
+        h('img', { className: 'gimore2__art', src: '/img/join/team.webp', alt: 'Illustration: five young people writing, sketching, presenting a chart and speaking into a microphone under large speech bubbles.', width: 1400, height: 935, loading: 'lazy' })),
+      h('div', { className: 'gimore2__cards' },
+        h('a', Object.assign({ className: 'compteaser', href: LEADERSHIP_FORM }, ext), h('span', { className: 'compteaser__tag' }, 'Applications open'), h('span', { className: 'compteaser__title' }, 'Leadership roles'), h('span', { className: 'compteaser__sub' }, 'Director and Lead roles across our four departments, with a 6-month commitment'), h('span', { className: 'compteaser__go' }, 'Apply on Google Forms ↗')),
+        h('a', { className: 'compteaser', href: '#ambassadors' }, h('span', { className: 'compteaser__tag' }, 'Applications open'), h('span', { className: 'compteaser__title' }, 'Founding Ambassadors'), h('span', { className: 'compteaser__sub' }, 'A volunteer role connecting your community with SIB°'), h('span', { className: 'compteaser__go' }, 'Open the programme page →')),
+        !HELD['chapters-start'] && h('a', { className: 'compteaser', href: '#chapters-start' }, h('span', { className: 'compteaser__tag' }, 'Applications open'), h('span', { className: 'compteaser__title' }, 'Start a chapter'), h('span', { className: 'compteaser__sub' }, 'Up to three founding chapters, anywhere in the world. Apply by 31 December'), h('span', { className: 'compteaser__go' }, 'Open the chapter page →')))));
 }
 // Policy pages: text comes from site/content/policies.json, written from the policy documents and rendered at build time.
 function PolicyPage(p) {
