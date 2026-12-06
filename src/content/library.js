@@ -4,6 +4,219 @@
  */
 /* eslint-disable */
 export const REAL_ESSAYS = {
+ "where-words-breathe": {
+  "title": "Where Words Breathe: Language, Emotion and Chinese Literary Styles",
+  "standfirst": "语言呼吸之处 · A comparative reading of how English and Chinese encode feeling through syntax, tone and script",
+  "byline": "Mei Tong",
+  "date": "6 December 2026",
+  "iso": "2026-12-06",
+  "format": "Essay",
+  "sections": [
+   {
+    "id": "intro",
+    "h": null,
+    "p": [
+     "Between words lies the silence that carries the truth of feeling.",
+     "It was there, in the unspoken breath between syllables, that I first sensed how English and Mandarin orbit the same emotional gravity through different constellations of form. Both, in their fragile architectures, try to make audible the unsayable: the trembling of human emotion that comes before any language at all.",
+     "This essay reads the two languages side by side, from their origins to their grammar, sound and script, to ask how each gives feeling a shape."
+    ]
+   },
+   {
+    "id": "origins",
+    "h": "Origins: the first utterance",
+    "p": [
+     "To understand emotion within language is to return to its birth.",
+     {
+      "h3": "English: earth and court"
+     },
+     "English grew from Old English, the West Germanic speech that the Angles, Saxons and Jutes carried to Britain from the lowlands of present-day Germany, the Netherlands and Denmark (c. 450–1100 CE). It was later reshaped by Old Norse, the tongue of Scandinavian seafarers and settlers (c. 800–1100 CE). Its earliest lexicon of feeling was built on the bones of survival and kinship: love, fear, grief.",
+     {
+      "ul": [
+       "Old English: lufu (love), frēond (friend), sorg (sorrow), mōd (mind, spirit)",
+       "Old Norse: ást (love), hugr (mind, heart), ótti (fear, dread), sorg (grief)"
+      ]
+     },
+     "Its poetry, from Beowulf to the Eddas of Iceland, dwelt on loyalty, valour and the thin line between survival and sentiment. Language in these northern lands was tactile and communal.",
+     "In 1066 William, Duke of Normandy, crossed the Channel and took the English crown. For the next three centuries England was divided by language: the court spoke Norman French, the church spoke Latin, and the common people spoke English. In the courts and cathedrals of London, York and Canterbury, French and Latin seeped into English like gold thread woven through coarse wool. The Germanic base, sturdy, earthy and bodily, absorbed the rhythm of French elegance and the order of Latin.",
+     "By the Middle English period (c. 1100–1500), writers such as Geoffrey Chaucer, in The Canterbury Tales (c. 1387–1400), were fusing these worlds. A new English was being born, one that could describe both the body’s ache and the soul’s thought.",
+     "Old English gave us love, heart and sorrow; French brought courage, pity and the amorous; Latin, often by way of French, brought passion, virtue and melancholy. Emotion in English evolved between the bluntness of earth and the polish of court: between heartbreak and melancholy, wrath and forgiveness.",
+     {
+      "h3": "Chinese: image before sound"
+     },
+     "Mandarin grew not from an alphabet but from the image. Each character, 汉字 (hànzì), unites meaning, sound and history in one visual gesture. To write Chinese was to feel: to draw the pulse of the world with brush and ink.",
+     "The earliest surviving script, the oracle bone inscriptions 甲骨文 (jiǎgǔwén) of the Shang dynasty, were carved questions to the heavens and the ancestors. Emotion was not declared in these bones; it was embodied in them.",
+     "The character for love shows how form carries feeling. Traditional Chinese writes it 愛 (ài): 爫 and 夂, both marks of action, around 心 (xīn), the heart. The simplified form 爱 drops the heart and puts 友 (yǒu, friend) in its place. Modern efficiency removed the heart from the very word for love, a small irony that reads like a parable."
+    ]
+   },
+   {
+    "id": "styles",
+    "h": "Two lineages of Chinese literary style / 中国文学风格的历史演变",
+    "p": [
+     "Chinese writing has long been defined by two lineages: 文言文 (wényánwén), classical prose, and 白话文 (báihuàwén), vernacular prose. To understand how emotion is written in Chinese, one must understand the philosophy and function of each.",
+     {
+      "h3": "Classical prose: 文言文"
+     },
+     "Wényánwén was the written standard from the Zhou dynasty (c. 1046–256 BCE) until the early twentieth century. It is highly formal, built on concise syntax, parallelism and established rhetorical patterns, and it prizes brevity, allusion and elegance. A single sentence can hold layers of philosophical, historical and emotional meaning.",
+     "Confucius’ Analects (论语, Lúnyǔ) opens with a terse, aphoristic line:",
+     {
+      "q": "子曰：“学而时习之，不亦说乎？” The Master said: is it not a pleasure to learn, and to practise what one has learned at the proper time?",
+      "cite": "Analects 1.1"
+     },
+     "Emotion here is implied through reflection and moral resonance, not confession. Wényánwén asks the reader to decode context, tone and allusion, so feeling becomes something the reader takes part in rather than receives. It is distilled, restrained and formal, shaped by Confucian ideals of decorum and Daoist subtlety.",
+     {
+      "h3": "Vernacular prose: 白话文"
+     },
+     "Báihuàwén rose in the late Qing and Republican periods and was championed by the May Fourth Movement of 1919. Its advocates wanted a written language that ordinary people could read, close to everyday speech. Modern Chinese novels, essays and newspapers are written in it.",
+     "Lu Xun’s “A Madman’s Diary” (狂人日记, Kuángrén rìjì, 1918) uses direct, colloquial language to expose social cruelty. Reading a history of benevolence and virtue, the narrator finds two words written between every line:",
+     {
+      "q": "满本都写着两个字是“吃人”！ The whole book was covered with two words: “eat people”!",
+      "cite": "Lu Xun, A Madman’s Diary"
+     },
+     "Emotion here is explicit, confrontational and immediate, the opposite of classical subtlety.",
+     {
+      "h3": "The two styles at a glance"
+     },
+     {
+      "ul": [
+       "Wényánwén: classical, from the Zhou dynasty to the early 1900s; concise and allusive; emotion implied, restrained, shared with the reader.",
+       "Báihuàwén: vernacular, from the May Fourth Movement onward; close to speech; emotion stated, direct, confrontational."
+      ]
+     },
+     "Studying both reminds me that style itself decides the shape of feeling. Wényánwén teaches patience, the art of suggestion; báihuàwén teaches clarity, the courage of exposure."
+    ]
+   },
+   {
+    "id": "syntax",
+    "h": "The architecture of emotion: syntax and suggestion / 情感的架构",
+    "p": [
+     "English imposes grammatical order on emotion: subject, verb, object. “I miss you” names who feels, and for whom.",
+     "Chinese grammar is more fluid and elliptical, and it mirrors philosophies of relation: Confucian interdependence and the Daoist sense of flow. A sentence often needs no subject at all. 想你 (xiǎng nǐ), “missing you”, dissolves the speaker into the feeling.",
+     "Tone carries meaning further. In Mandarin, mā, má, mǎ and mà are four different words: mother, hemp, horse and to scold. Because pitch decides meaning, spoken Chinese feels physical; the larynx, lungs and tongue choreograph sense before the mind does. Where English reaches for adverbs such as “sadly” or “lovingly” to colour a sentence, Chinese speakers shape feeling through the music of the phrase itself.",
+     "The many varieties of Chinese widen this range. Cantonese, Hokkien, Teochew and Fuzhounese each carry their own emotional topography, shaped by the cultures that speak them.",
+     "Cantonese, with six to nine tones depending on how they are counted, pushes tonal precision towards music. The syllable si alone can mean:",
+     {
+      "ul": [
+       "si1 詩: poem",
+       "si2 史: history, and also 屎: dung",
+       "si3 試: to try",
+       "si4 時: time",
+       "si5 市: market",
+       "si6 事: matter, affair"
+      ]
+     },
+     "The same consonant and vowel carry entirely different climates, from the poetic to the profane.",
+     "This is one reason Cantonese songs, especially Cantopop, can sound emotionally charged even to listeners who do not speak the language. In Eason Chan’s 《陀飛輪》 (Tourbillon) or Leslie Cheung’s 《倩女幽魂》 (A Chinese Ghost Story), feeling rises as much from tone as from lyric: grief curls upward like a question, and tenderness falls like a closing phrase. Abrupt tones suggest intensity and honesty, the heart worn outside the chest; soft, drawn-out tones suggest nostalgia and endurance."
+    ]
+   },
+   {
+    "id": "calligraphy",
+    "h": "Calligraphy and visual aesthetics / 书法与视觉美学",
+    "p": [
+     "In Chinese, writing is embodied emotion.",
+     "Sun Guoting’s Treatise on Calligraphy (书谱, Shūpǔ, 687 CE) treats calligraphy as both text and performance: pressure, speed and the density of ink follow the writer’s inner rhythm. Written in cursive script, a poem such as Li Bai’s “Quiet Night Thoughts” (静夜思, Jìngyè sī) lets the flow of the brush echo the poem’s homesickness.",
+     "English script, by contrast, mostly carries information. Its letters rarely take on the rhythm of the feeling they record."
+    ]
+   },
+   {
+    "id": "restraint",
+    "h": "Restraint and declaration / 节制与表达的哲学",
+    "p": [
+     "English tends towards declaration: confessional and outward. Chinese, shaped by Confucian and Daoist traditions, tends towards implication and restraint. Wang Wei’s “Farewell” (送别) closes a parting in two images:",
+     {
+      "q": "山中相送罢，日暮掩柴扉。 In the mountains our farewells are done; at dusk I close my brushwood gate.",
+      "cite": "Wang Wei, Farewell"
+     },
+     "The sorrow is never named. It lives in the landscape and the gesture of a closing door.",
+     "Both traditions seek sincerity, but by different paths: exposure against endurance, elaboration against suggestion."
+    ]
+   },
+   {
+    "id": "code-switching",
+    "h": "Code-switching and the modern tongue / 双语体验与情感切换",
+    "p": [
+     "To think and feel in two languages is to live in two emotional systems at once. Bilingualism is not only translation; it is transformation. When I move from English to Chinese, I do not just change words. I change selves.",
+     "English makes me articulate and analytical; Chinese makes me contemplative and tender. Each draws on a different well of empathy, and the bilingual speaker becomes a bridge, translating not just words but worlds.",
+     "When I translate 心如刀割 (xīn rú dāo gē) as “a heart cut as if by a knife”, I do not simply describe pain. I offer it in another language’s rhythm and another culture’s heartbeat, and in that offering the line between me and the reader begins to blur.",
+     "This is the ethical beauty of bilingualism: it turns empathy into a practice rather than a feeling. Every translation is a decision to understand and to be understood, care extended across linguistic borders.",
+     "Bilingualism, then, is a kind of romance, not between people but between cultures. It teaches us to stay curious instead of afraid, open instead of divided. The more languages we hold, the more versions of love we learn to speak."
+    ]
+   },
+   {
+    "id": "epilogue",
+    "h": "Epilogue: echoes of the unsaid / 尾声 — 无声的回响",
+    "p": [
+     "Emotion, at its core, goes beyond language; yet language gives it a body, a sound and a ritual. Literature is at once vessel, mirror and bridge. When English and Chinese meet, they do not clash. They resonate, and human feeling is recognised across the divide."
+    ]
+   },
+   {
+    "id": "postlude",
+    "h": "Postlude: ink that feels / 视觉后记 — 笔墨有情",
+    "p": [
+     "Three calligraphers show how far the brush can carry feeling.",
+     {
+      "h3": "Wang Xizhi (王羲之, 303–361 CE): the elegance of balance"
+     },
+     "Eastern Jin dynasty (东晋). His Preface to the Orchid Pavilion Collection (兰亭集序, Lántíngjí xù) was written at a spring gathering of poets in 353 and is often called the most beautiful piece of calligraphy ever made. Its strokes move like the winding stream it describes: deliberate, yet unforced. Near its close, Wang turns from celebration to time:",
+     {
+      "q": "后之视今，亦犹今之视昔。 Those who come after will look on us as we look on those before.",
+      "cite": "Wang Xizhi, Preface to the Orchid Pavilion Collection"
+     },
+     "Emotion: serenity, nostalgia, transience. Every curve feels like a farewell disguised as grace; his brush holds the moment before a memory fades. If quiet joy had a form, it would look like his ink.",
+     {
+      "h3": "Zhang Xu (张旭, 8th century CE): the wildness of ecstasy"
+     },
+     "Tang dynasty (唐), wild cursive (狂草, kuángcǎo). Zhang Xu was said to write only after drinking, his brush racing across silk; later generations called him 草圣, the sage of cursive script. His work is felt more than read. The lines surge, collide and break like waves in a storm.",
+     "Emotion: abandon, intensity, catharsis. He reminds us that some feelings are too large for grammar and must be lived through movement.",
+     {
+      "h3": "Huai Su (怀素, 737–799 CE): the grace of madness"
+     },
+     "Tang dynasty, wild cursive. A Buddhist monk from Changsha, Huai Su was one of calligraphy’s great eccentrics, a figure of devotion and delirium. When paper ran short he practised on banana leaves, proof that emotion will always find its medium. His Autobiographical Essay (自叙帖, Zìxù tiè, 777; ink on paper, 28.3 × 755 cm, National Palace Museum, Taipei) is less a text than a storm, its lines rising and falling like the breath of meditation broken by revelation.",
+     "Contemporaries described him writing in a kind of ecstatic trance. The poet Dou Ji recalled:",
+     {
+      "q": "粉壁长廊数十间，兴来小豁胸中气。忽然绝叫三五声，满壁纵横千万字。 A whitewashed corridor of dozens of rooms; when the mood came he loosed the breath in his chest. Suddenly he cried out three or five times, and the wall filled with thousands upon thousands of characters.",
+      "cite": "Dou Ji, Song of the Monk Huai Su’s Cursive Script"
+     },
+     "Emotion: liberation, revelation, divine chaos. His lines bend every rule of legibility but never sincerity; his writing feels like prayer unravelling into art."
+    ]
+   },
+   {
+    "id": "takeaways",
+    "h": "Key takeaways / 核心要点",
+    "p": [
+     {
+      "ul": [
+       "English and Chinese encode emotion through different means: grammar and vocabulary in one, image, tone and form in the other.",
+       "The varieties of Chinese show tonal and emotional diversity within one written tradition.",
+       "English favours declaration and Chinese favours restraint; both seek sincerity.",
+       "Bilingualism widens empathy by revealing emotion’s many architectures.",
+       "Language is both vessel and mirror: a way of remembering what it means to feel."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "notes",
+    "h": "Notes",
+    "p": [
+     {
+      "ul": [
+       "心如刀割 (xīn rú dāo gē): literally “the heart as if cut by a knife”; an idiom for intense grief or longing.",
+       "山中相送罢，日暮掩柴扉 (shān zhōng xiāng sòng bà, rì mù yǎn chái fēi): from Wang Wei’s Tang dynasty poem “Farewell”; sorrow told through landscape rather than confession.",
+       "甲骨文 (jiǎgǔwén): oracle bone script, the earliest surviving Chinese writing, from the Shang dynasty, used in divination."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "author-note",
+    "h": "Author’s note",
+    "p": [
+     "Exploring English and Chinese side by side, I came to see every word as a mirror that reflects not only thought but temperament. Writing this essay felt like walking through two temples of feeling, one echoing with confession and the other resonant with silence. Perhaps this is what it means to be human: to feel too much for any one language to hold, and still to keep trying, word after word, to say the unsayable."
+    ]
+   }
+  ],
+  "mins": 8
+ },
  "end-of-wonder": {
   "title": "End of Wonder: A new era of intellectual stagnation",
   "standfirst": "From Plato’s thauma to the endless feed: what we lose when we stop asking why",
