@@ -562,3 +562,11 @@ img.compart--supplied { aspect-ratio: 16 / 9; object-fit: cover; border: var(--b
 /* Highlighted headlines: give each line room so the highlight never covers the line above */
 .gijoin__title, .memberband__title { line-height: 1.1; }
 .gijoin__title mark, .memberband__title mark { display: inline-block; line-height: 1; padding: .04em .12em .02em; margin-top: .06em; }
+/* Match the page-header headlines: tight lines, highlight as its own inline block */
+.gijoin__title, .memberband__title { line-height: .86; }
+.gijoin__title mark, .memberband__title mark { display: inline-block; line-height: .92; padding: .02em .06em .04em; margin-top: 0; }
+/* Door illustration: its flat bottom edge sits flush on the panel's bottom border */
+.gijoin--art { --gpad: clamp(24px, 4vw, 48px); padding-bottom: 0; }
+.gijoin--art .gijoin__copy { padding-bottom: var(--gpad); align-self: center; }
+.gijoin--art .gijoin__art { align-self: end; margin: 0 calc(-1 * var(--gpad) / 2) 0 0; }
+@media (max-width: 899px) { .gijoin--art .gijoin__copy { padding-bottom: 0; } .gijoin--art .gijoin__art { margin: 8px 0 0; } }
