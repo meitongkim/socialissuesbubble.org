@@ -23,6 +23,9 @@ var useState = React.useState, useEffect = React.useEffect, useMemo = React.useM
 // LIVE hides editor tools and held pages. Preview deployments set NEXT_PUBLIC_SIB_PREVIEW=true to see them.
 var LIVE = !PREVIEW;
 var SUBSTACK = SOCIAL.substack;
+// Google Forms supplied by the administrator (6 December 2026).
+var VOLUNTEER_FORM = 'https://forms.gle/2HFSyS1n6KBEWJzZ6';
+var LEADERSHIP_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScvtolfnvHXVd2fCJbmIW5nwN_jpFQ8L4QAsiv2SnSxJKDUWg/viewform';
 var EMAIL = CONTACT.general;
 // Pages kept out of the public build until their open items are resolved.
 var HELD = LIVE ? { 'essay-competition-2026': 1 } : {};
@@ -1148,6 +1151,7 @@ function Home() {
       eyebrow: h(F, null, h('span', { className: 'ringnum' }, h(Scramble, { text: '01', hidden: true, delay: 700 })), h(Scramble, { text: 'The Issue Universe', delay: 700 })),
       headline: h(DropText, { lines: ['Social issues don’t', 'exist in isolation'], after: h('span', { className: 'hh__dot' }, '.') }) }),
     h(S.Ticker, { tone: 'acid', items: [{ label: 'New: Spirituality: We all believe in something', isNew: true, href: '#article-spirituality' }, { label: 'Founding Ambassador Programme: applications open on a rolling basis', href: '#ambassadors' }, !HELD['essay-competition-2026'] && { label: 'Essay competition 2026: Across Borders, Unequal Futures (draft)', href: '#essay-competition-2026' }, { label: 'Start a SIB° chapter: apply by 31 December 2026', href: '#chapters-start' }, { label: 'The Things We Don’t Pause On', href: '#article-things-we-dont-pause-on' }, { label: 'Coming soon: SIB Research, The Bubble Podcast, The SIB Review', href: '#our-work' }, { label: 'Subscribe on Substack', href: SUBSTACK }].filter(Boolean) }),
+    h(MemberBand),
 
     // B — What we're noticing (from published pieces)
     h(Section, { id: 'notice' }, h(Reveal, { kind: 'sweep' }, h(S.SectionHeader, { number: h(Scramble, { text: '02', hidden: true }), id: 'notice-h', title: 'What we’re', emphasis: 'noticing', action: { label: 'All publications', href: '#publications' } })),
@@ -1231,14 +1235,27 @@ function ReviewCover(p) {
     h('span', { className: 'cover__title' }, p.title), h('span', { className: 'cover__foot' }, 'Issue ' + p.no + ' · Sample'));
 }
 
+// A prominent call to join, shown on the homepage under the ticker.
+function MemberBand() {
+  return h('section', { className: 'memberband', 'aria-labelledby': 'member-h' }, h(Wrap, null,
+    h('div', { className: 'memberband__grid' },
+      h('div', null,
+        h('p', { className: 'sib-meta memberband__kicker' }, 'Join us · open all year'),
+        h('h2', { id: 'member-h', className: 'memberband__title' }, 'Be a ', h('mark', null, 'SIB° member'), '.'),
+        h('p', { className: 'memberband__sub' }, 'Write, design, research, interview or organise with a youth-led team across four departments. Remote, from a few hours a month. No experience needed.')),
+      h('div', { className: 'memberband__ctas' },
+        h(S.Button, { href: VOLUNTEER_FORM, size: 'l', variant: 'band', iconEnd: 'arrow-up-right', className: 'memberband__go', target: '_blank', rel: 'noopener noreferrer' }, 'Sign up to volunteer'),
+        h('a', { href: '#get-involved', className: 'memberband__alt' }, 'All the ways to join: leadership, ambassadors, chapters →')))));
+}
 function GetInvolvedBand(p) {
   p = p || {};
   return h('section', { className: 'sib-band sib-band--red joinband', 'aria-labelledby': 'join-h' }, h(Wrap, null,
     h('div', { className: 'joinband__grid' },
       h('h2', { id: 'join-h', className: 'joinband__title' }, 'The bubble is bigger with ', p.ring ? h(RingWord, null, 'you') : 'you', ' in it.'),
       h('div', { className: 'joinband__routes' },
-        [['Contribute', 'Write, design, research or translate for SIB°.', '#get-involved'], ['Collaborate', 'Partner with us on campaigns, events or features.', '#contact'], ['Subscribe', 'New pieces from SIB° on Substack.', SUBSTACK], ['Lead', 'Become a Founding Ambassador.', '#ambassadors']].map(function (r, i) {
-          return h('a', { key: r[0], href: r[2], className: 'route' }, h('span', { className: 'route__n', 'aria-hidden': 'true' }, String(i + 1).padStart(2, '0')), h('span', { className: 'route__body' }, h('span', { className: 'route__t' }, r[0]), h('span', { className: 'route__d' }, r[1])), h(S.Icon, { name: 'arrow-right', size: 24 }));
+        [['Join', 'Be a SIB° member: sign up to volunteer.', VOLUNTEER_FORM], ['Collaborate', 'Partner with us on campaigns, events or features.', '#contact'], ['Subscribe', 'New pieces from SIB° on Substack.', SUBSTACK], ['Lead', 'Apply for a Director or Lead role.', LEADERSHIP_FORM]].map(function (r, i) {
+          var ext = /^https?:/.test(r[2]);
+          return h('a', { key: r[0], href: r[2], className: 'route', target: ext ? '_blank' : undefined, rel: ext ? 'noopener noreferrer' : undefined }, h('span', { className: 'route__n', 'aria-hidden': 'true' }, String(i + 1).padStart(2, '0')), h('span', { className: 'route__body' }, h('span', { className: 'route__t' }, r[0]), h('span', { className: 'route__d' }, r[1])), h(S.Icon, { name: 'arrow-right', size: 24 }));
         })))));
 }
 
@@ -1638,39 +1655,28 @@ function About() {
       h('dl', { className: 'facts aboutcontact' }, h('dt', null, 'Email'), h('dd', null, h('a', { href: 'mailto:' + CONTACT.general }, CONTACT.general)), h('dt', null, 'Instagram'), h('dd', null, h(S.TextLink, { href: 'https://www.instagram.com/socialissuesbubble/', external: true }, '@socialissuesbubble')), h('dt', null, 'TikTok'), h('dd', null, h(S.TextLink, { href: 'https://www.tiktok.com/@socialissuesbubble', external: true }, '@socialissuesbubble')), h('dt', null, 'LinkedIn'), h('dd', null, 'Social Issues Bubble')))),
     h(GetInvolvedBand, null));
 }
-// Leadership Application (Google Form supplied by the administrator, 6 December 2026).
-var LEADERSHIP_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScvtolfnvHXVd2fCJbmIW5nwN_jpFQ8L4QAsiv2SnSxJKDUWg/viewform';
 function GetInvolved() {
-  var _s = useState(false), sent = _s[0], setSent = _s[1];
-  var _e = useState({}), err = _e[0], setErr = _e[1];
-  var roles = [['Research, writing and editing', 'perspectives'], ['Visual design and infographics', 'media'], ['Translation (English ↔ Chinese and other languages)', 'culture'], ['Social media and media strategy', 'share'], ['Outreach, partnerships and community care', 'community'], ['Zine curation and archival projects', 'education']];
-  // No backend: the form opens the visitor's email app with the message filled in.
-  function submit(e) {
-    e.preventDefault(); var f = e.target, er = {};
-    if (!f.gi_name.value.trim()) er.name = 'Tell us what to call you';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.gi_email.value)) er.email = 'Enter an email address like name@example.com';
-    setErr(er); if (Object.keys(er).length) return;
-    var body = 'Name: ' + f.gi_name.value.trim() + '\nEmail: ' + f.gi_email.value.trim() + '\nI’d like to help with: ' + f.gi_role.options[f.gi_role.selectedIndex].text + '\n\n' + (f.gi_msg.value || '');
-    location.href = 'mailto:' + CONTACT.careers + '?subject=' + encodeURIComponent('Volunteering with SIB°: ' + f.gi_name.value.trim()) + '&body=' + encodeURIComponent(body);
-    setSent(true);
-  }
-  return h(F, null, h(PageHead, { kicker: 'Get involved', title: 'The bubble is bigger ', emphasis: 'with you in it.', intro: 'Roles at SIB° are flexible and remote, from a few hours a month to longer-term leadership. We respect rest, mental health and time zones.', aside: (ART['join-the-team'] || ART['write-for-us']) ? undefined : h('img', { className: 'pheadart pheadart--tall', src: '/img/get-involved.webp', alt: 'Hands of many people each add a coloured bubble to a growing pile.', width: 900, height: 1280 }) }), h(PageArt, { k: ART['join-the-team'] ? 'join-the-team' : 'write-for-us' }),
-    h(Section, null, h('a', { className: 'compteaser', href: '#ambassadors' }, h('span', { className: 'compteaser__tag' }, 'Applications open'), h('span', { className: 'compteaser__title' }, 'Founding Ambassador Programme'), h('span', { className: 'compteaser__sub' }, 'A volunteer role connecting your community with SIB°'), h('span', { className: 'compteaser__go' }, 'Open the programme page →')),
-      h('a', { className: 'compteaser', href: LEADERSHIP_FORM, target: '_blank', rel: 'noopener noreferrer' }, h('span', { className: 'compteaser__tag' }, 'Applications open'), h('span', { className: 'compteaser__title' }, 'Leadership roles'), h('span', { className: 'compteaser__sub' }, 'Director and Lead roles across our four departments, with a 6-month commitment'), h('span', { className: 'compteaser__go' }, 'Apply on Google Forms ↗')),
-      !HELD['chapters-start'] && h('a', { className: 'compteaser', href: '#chapters-start' }, h('span', { className: 'compteaser__tag' }, 'Applications open'), h('span', { className: 'compteaser__title' }, 'Start a chapter'), h('span', { className: 'compteaser__sub' }, 'Bring SIB to your campus or city: up to three founding chapters, apply by 31 December'), h('span', { className: 'compteaser__go' }, 'Open the chapter page →')),
+  var depts = [['Editorial & Zine', 'Write, edit, research and fact-check essays, perspectives and The SIB Review zine.', 'perspectives'], ['Creative & Design', 'Illustration, graphic design, infographics, video, Instagram and TikTok.', 'media'], ['Interviews & Audio', 'Interviews, roundtables, The Bubble Podcast and transcripts.', 'share'], ['Partnerships & Outreach', 'Partner organisations, events, Founding Ambassadors and chapters.', 'community']];
+  var ext = { target: '_blank', rel: 'noopener noreferrer' };
+  return h(F, null, h(PageHead, { kicker: 'Get involved', title: 'The bubble is bigger ', emphasis: 'with you in it.', intro: 'Roles at SIB° are flexible and remote, from a few hours a month to longer-term leadership. We respect rest, mental health and time zones.', aside: (ART['join-the-team'] || ART['write-for-us']) ? undefined : h('img', { className: 'pheadart pheadart--tall', src: '/img/get-involved.webp', alt: 'Hands of many people each add a coloured bubble to a growing pile.', width: 900, height: 1280 }) }),
+    h(PageArt, { k: ART['join-the-team'] ? 'join-the-team' : 'write-for-us' }),
+    h(Section, null,
+      h('div', { className: 'gijoin' },
+        h('div', null,
+          h('p', { className: 'sib-meta' }, 'Join us · open all year'),
+          h('h2', { className: 'gijoin__title' }, 'Be a ', h('mark', null, 'SIB° member'), '.'),
+          h('p', { className: 'gijoin__sub' }, 'Sign up to volunteer in one of our four departments. The form takes about 10 minutes, no experience is needed, and we review sign-ups on a rolling basis.')),
+        h('div', { className: 'gijoin__ctas' },
+          h(S.Button, Object.assign({ href: VOLUNTEER_FORM, size: 'l', iconEnd: 'arrow-up-right' }, ext), 'Sign up to volunteer'),
+          h('p', { className: 'sib-meta' }, 'Opens a Google Form · Questions: ', h('a', { href: 'mailto:' + CONTACT.careers }, CONTACT.careers)))),
       h('div', { className: 'gi' },
-      h('div', null, h('h2', { className: 'subhead' }, 'Ways to volunteer'), h('ol', { className: 'giroutes' }, roles.map(function (r, i) { return h('li', { key: i }, h('span', { className: 'principle__ring' }, h(S.Icon, { name: r[1], size: 24 })), h('div', null, h('h3', { className: 'giroutes__t' }, r[0]))); })),
-        h('p', null, 'Activism should be sustainable, not exhausting.'),
-        ART['join-the-team'] && (function () { var a = artFor('write-for-us', '4 / 3', '(min-width: 900px) 40vw, 90vw'); return a && h('figure', { className: 'giart' }, h('img', { src: a.src, srcSet: a.srcSet, sizes: a.sizes, alt: a.alt, loading: 'lazy', decoding: 'async', style: a.focus ? { objectPosition: a.focus } : undefined })); })()),
-      h('div', { className: 'giform' }, sent ? h(S.Notice, { tone: 'success', live: true, title: 'Your email app should now be open.' }, h('p', null, 'Press send there and we’ll reply from ' + CONTACT.careers + '. If nothing opened, email us at that address directly.')) :
-        h('form', { onSubmit: submit, noValidate: true, className: 'stack' }, h('h2', { className: 'subhead' }, 'Tell us what you’d like to do'),
-          Object.keys(err).length > 0 && h(S.Notice, { tone: 'error', live: true, title: 'Check the highlighted fields.' }),
-          h(S.TextField, { id: 'gi_name', name: 'gi_name', label: 'Your name', autoComplete: 'name', error: err.name }),
-          h(S.TextField, { id: 'gi_email', name: 'gi_email', label: 'Email address', type: 'email', autoComplete: 'email', error: err.email }),
-          h(S.Select, { id: 'gi_role', name: 'gi_role', label: 'I’d like to help with', options: roles.map(function (r, i) { return { value: String(i), label: r[0] }; }).concat([{ value: 'x', label: 'Something else' }]) }),
-          h(S.TextField, { id: 'gi_msg', name: 'gi_msg', label: 'Anything we should know?', multiline: true, optional: true, hint: 'A sentence is enough.' }),
-          h('p', { className: 'sib-meta' }, 'Sending opens your email app. Nothing is stored on this website.'),
-          h(S.Button, { type: 'submit', size: 'l', iconEnd: 'arrow-right' }, 'Write the email'))))));
+        h('div', null, h('h2', { className: 'subhead' }, 'Where you could help'), h('ol', { className: 'giroutes' }, depts.map(function (r, i) { return h('li', { key: i }, h('span', { className: 'principle__ring' }, h(S.Icon, { name: r[2], size: 24 })), h('div', null, h('h3', { className: 'giroutes__t' }, r[0]), h('p', { className: 'giroutes__d' }, r[1]))); })),
+          h('p', null, 'Activism should be sustainable, not exhausting.'),
+          ART['join-the-team'] && (function () { var a = artFor('write-for-us', '4 / 3', '(min-width: 900px) 40vw, 90vw'); return a && h('figure', { className: 'giart' }, h('img', { src: a.src, srcSet: a.srcSet, sizes: a.sizes, alt: a.alt, loading: 'lazy', decoding: 'async', style: a.focus ? { objectPosition: a.focus } : undefined })); })()),
+        h('div', { className: 'gimore' }, h('h2', { className: 'subhead' }, 'More ways to join'),
+          h('a', Object.assign({ className: 'compteaser', href: LEADERSHIP_FORM }, ext), h('span', { className: 'compteaser__tag' }, 'Applications open'), h('span', { className: 'compteaser__title' }, 'Leadership roles'), h('span', { className: 'compteaser__sub' }, 'Director and Lead roles across our four departments, with a 6-month commitment'), h('span', { className: 'compteaser__go' }, 'Apply on Google Forms ↗')),
+          h('a', { className: 'compteaser', href: '#ambassadors' }, h('span', { className: 'compteaser__tag' }, 'Applications open'), h('span', { className: 'compteaser__title' }, 'Founding Ambassador Programme'), h('span', { className: 'compteaser__sub' }, 'A volunteer role connecting your community with SIB°'), h('span', { className: 'compteaser__go' }, 'Open the programme page →')),
+          !HELD['chapters-start'] && h('a', { className: 'compteaser', href: '#chapters-start' }, h('span', { className: 'compteaser__tag' }, 'Applications open'), h('span', { className: 'compteaser__title' }, 'Start a chapter'), h('span', { className: 'compteaser__sub' }, 'Bring SIB to your campus or city: up to three founding chapters, apply by 31 December'), h('span', { className: 'compteaser__go' }, 'Open the chapter page →'))))));
 }
 // Policy pages: text comes from site/content/policies.json, written from the policy documents and rendered at build time.
 function PolicyPage(p) {
@@ -1964,7 +1970,7 @@ function Shell(p) {
   var menu = useMemo(menuContent, []);
   return h(F, null,
     h(S.SiteHeader, { nav: NAV.map(function (n) { return { label: n[1], href: '#' + n[0], current: current === n[0] }; }), secondary: SECONDARY.map(function (n) { return { label: n[1], href: '#' + n[0] }; }),
-      onSearch: function () { setSearchInit(''); setSearch(true); }, routeKey: route.page + ':' + (route.id || ''), featured: menu.featured, menuTopics: menu.topics, menuGroups: menu.groups, tagline: 'Stay curious. Stay informed.', onToggleTheme: function () { var n = theme === 'dark' ? 'light' : 'dark'; setTheme(n); try { localStorage.setItem('sib-theme', n); } catch (e) { } }, dark: theme === 'dark', subscribeHref: '#subscribe', homeHref: '#home', skipHref: '#main' }),
+      onSearch: function () { setSearchInit(''); setSearch(true); }, routeKey: route.page + ':' + (route.id || ''), featured: menu.featured, menuTopics: menu.topics, menuGroups: menu.groups, tagline: 'Stay curious. Stay informed.', joinHref: '#get-involved', onToggleTheme: function () { var n = theme === 'dark' ? 'light' : 'dark'; setTheme(n); try { localStorage.setItem('sib-theme', n); } catch (e) { } }, dark: theme === 'dark', subscribeHref: '#subscribe', homeHref: '#home', skipHref: '#main' }),
     h('main', { id: 'main', tabIndex: -1, className: 'main', 'data-page': route.page }, p.children),
     h('div', { id: 'subscribe' }, h(S.Footer, { legal: '© ' + new Date().getFullYear() + ' Social Issues Bubble (SIB°).',
       newsletterDesc: 'New essays, research and curations from SIB°, delivered by Substack.',
