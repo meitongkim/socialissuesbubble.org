@@ -33,8 +33,8 @@ var P = {}; PEOPLE.forEach(function (p) { P[p.id] = p; });
 
 var PUBS = [
   // Real posts from SIB°'s Substack, newest first. Text as published; Substack sign-up and invitation blocks removed.
-  realPub('where-words-breathe', { topics: ['culture', 'identity', 'education'], authors: ['contributor-mei-tong'], img: { tone: 'lilac', label: 'SIB° Perspectives · Essay' }, art: 'Culture', source: 'Published on socialissuesbubble.org, 6 December 2026.' }),
-  realPub('end-of-wonder', { topics: ['education', 'technology', 'media', 'youth', 'culture'], authors: ['contributor-mei-tong'], img: { tone: 'blue', label: 'SIB° Perspectives · Essay' }, art: 'Education', source: 'Published on socialissuesbubble.org, 6 December 2026.' }),
+  realPub('where-words-breathe', { topics: ['culture', 'identity', 'education'], authors: ['contributor-mei-tong'], img: { tone: 'lilac' }, art: 'Culture', source: 'Published on socialissuesbubble.org, 6 December 2026.' }),
+  realPub('end-of-wonder', { topics: ['education', 'technology', 'media', 'youth', 'culture'], authors: ['contributor-mei-tong'], img: { tone: 'blue' }, art: 'Education', source: 'Published on socialissuesbubble.org, 6 December 2026.' }),
   realPub('spirituality', { topics: ['identity', 'culture', 'healthcare'], authors: ['contributor-ryna', 'contributor-mei-tong'], img: { tone: 'blue' }, art: 'Identity' }),
   realPub('things-we-dont-pause-on', { topics: ['technology', 'media', 'human-rights', 'international-affairs'], authors: ['contributor-harman', 'contributor-mei-tong'], img: { tone: 'blue' }, art: 'Technology' }),
   realPub('women-for-women', { topics: ['healthcare', 'inequality', 'community', 'economics'], authors: ['contributor-ryna', 'contributor-mei-tong'], img: { tone: 'lilac' }, art: 'Healthcare' }),
@@ -44,6 +44,8 @@ var PUBS = [
 var PB = {}; PUBS.forEach(function (p) { PB[p.id] = p; });
 // Batch 02 covers: generated concept illustrations for the sample pieces, badged "Sample image" until commissioned art replaces them.
 var COVERS = {
+  'end-of-wonder': 'A museum visitor looks up from her phone and meets the gaze of a bust of Plato while others keep scrolling.',
+  'where-words-breathe': 'A bilingual writer pauses with her brush above Chinese calligraphy, an open English book beside her.',
   'who-gets-to-be-sick': 'Cut-paper illustration: two people wait on a row of clinic chairs beneath a wall clock, on Lilac.',
   'feed-not-town-square': 'Cut-paper illustration: overlapping Blue, Red and Lilac bubbles crowd a phone screen and spill out towards an empty bench, on Acid.',
   'rights-and-rules': 'Cut-paper illustration: two hands reach across ruled lines towards an Acid document on a lectern, on Canvas.',

@@ -208,6 +208,27 @@
       "og": "/art/_gen/editorial-standards-og.jpg"
     }
   },
+  "end-of-wonder": {
+    "16x9": {
+      "srcSet": [
+        [
+          "/art/_gen/end-of-wonder-16x9-800.webp",
+          800
+        ],
+        [
+          "/art/_gen/end-of-wonder-16x9-1600.webp",
+          1600
+        ],
+        [
+          "/art/_gen/end-of-wonder-16x9-1672.webp",
+          1672
+        ]
+      ],
+      "alt": "A museum visitor looks up from her phone and meets the gaze of a bust of Plato while others keep scrolling.",
+      "credit": "",
+      "og": "/art/_gen/end-of-wonder-og.jpg"
+    }
+  },
   "essay-competition": {
     "16x9": {
       "srcSet": [
@@ -588,6 +609,27 @@
       "credit": "",
       "position": "48% 45%",
       "og": "/art/_gen/things-we-dont-pause-on-og.jpg"
+    }
+  },
+  "where-words-breathe": {
+    "16x9": {
+      "srcSet": [
+        [
+          "/art/_gen/where-words-breathe-16x9-800.webp",
+          800
+        ],
+        [
+          "/art/_gen/where-words-breathe-16x9-1600.webp",
+          1600
+        ],
+        [
+          "/art/_gen/where-words-breathe-16x9-1672.webp",
+          1672
+        ]
+      ],
+      "alt": "A bilingual writer pauses with her brush above Chinese calligraphy, an open English book beside her.",
+      "credit": "",
+      "og": "/art/_gen/where-words-breathe-og.jpg"
     }
   },
   "women-for-women": {
