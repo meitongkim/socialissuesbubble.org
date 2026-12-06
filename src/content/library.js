@@ -115,7 +115,7 @@ export const REAL_ESSAYS = {
  "spirituality": {
   "title": "Spirituality: We all believe in something",
   "standfirst": null,
-  "byline": "Mei Tong and Ryna",
+  "byline": "Ryna and Mei Tong",
   "date": "25 March 2026",
   "iso": "2026-03-25",
   "format": "Essay",
@@ -248,7 +248,7 @@ export const REAL_ESSAYS = {
  "women-for-women": {
   "title": "Women, For Women: Resources worth knowing about",
   "standfirst": "Resources to inform, support, and uplift women everywhere",
-  "byline": "Mei Tong and Ryna",
+  "byline": "Ryna and Mei Tong",
   "date": "16 March 2026",
   "iso": "2026-03-16",
   "format": "Curation",
@@ -357,7 +357,7 @@ export const REAL_ESSAYS = {
  "solving-procrastination": {
   "title": "Solving Procrastination",
   "standfirst": "Unpacking avoidance, rewiring habit, and rebuilding momentum",
-  "byline": "Mei Tong and Ryna",
+  "byline": "Ryna and Mei Tong",
   "date": "23 February 2026",
   "iso": "2026-02-23",
   "format": "Article",
