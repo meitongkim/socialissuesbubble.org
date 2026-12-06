@@ -1069,7 +1069,7 @@ var TEAM = { lead: ['Founder and Editor-in-Chief', 'Sets SIB°’s direction, ed
   groups: [['Editorial & Zine', [['Director of Editorial & Zine', 'Runs the publishing calendar, edits every piece and leads the SIB° Review zine.', 'contributor-ryna'], ['Research & Discussions Member', 'Research briefs, source checks and discussion prompts.', 'Varshitha']]],
     ['Creative & Design', [['Director of Creative & Design', 'Visual identity, infographics, covers and art direction.', 'Tasya'], ['TikTok Lead', 'SIB° on TikTok: short-form video and series.', 'Naya'], ['Social Media & Marketing', 'Instagram, campaigns and audience growth.', 'Sofia']]],
     ['Interviews & Audio', [['Director of Interviews & Audio', 'Interviews, roundtables and The Bubble Podcast.', 'contributor-harman']]],
-    ['Partnerships & Outreach', [['Director of Partnerships & Outreach', 'Collaborations, outreach and partner organisations.', 'Edith'], ['Programmes Coordinator', 'Founding Ambassadors and chapters.', 'contributor-mei-tong', 'acting']]]] };
+    ['Partnerships & Outreach', [['Director of Partnerships & Outreach', 'Collaborations, outreach and partner organisations.', 'contributor-edith'], ['Programmes Coordinator', 'Founding Ambassadors and chapters.', 'contributor-mei-tong', 'acting']]]] };
 function TeamStructure() {
   var role = function (r, key) { var who = r[2] && P[r[2]], label = who ? who.name : r[2], suffix = r[3] ? ' (' + r[3] + ')' : '';
     return h('li', { key: key, className: cx('teamrole', label && 'is-filled') }, label && h(Avatar, { name: label, size: 64, className: 'teamrole__pic' }), h('p', { className: 'teamrole__t' }, r[0]), h('p', { className: 'teamrole__d' }, r[1]),
