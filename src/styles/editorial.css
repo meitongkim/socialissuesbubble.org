@@ -510,3 +510,8 @@ img.compart--supplied { aspect-ratio: 16 / 9; object-fit: cover; border: var(--b
 .gijoin--collab { background: var(--brand-lilac, #C8B8FF); }
 .gijoin .sib-btn { --_bg: var(--brand-ink); --_fg: var(--brand-canvas); --_bd: var(--brand-ink); box-shadow: 6px 6px 0 var(--brand-blue); }
 .gijoin .sib-btn:hover { --_bg: var(--brand-blue); --_fg: var(--brand-canvas); }
+/* Join/collab panel buttons: SIB Blue with cream label (the panel's link colour rule must not reach the button) */
+.gijoin a.sib-btn, .gijoin a.sib-btn:visited { --_bg: var(--brand-blue); --_fg: var(--brand-canvas); --_bd: var(--brand-ink); color: var(--brand-canvas); box-shadow: 6px 6px 0 var(--brand-ink); }
+.gijoin a.sib-btn .sib-btn__label, .gijoin a.sib-btn .sib-btn__end { color: var(--brand-canvas); }
+.gijoin a.sib-btn:hover { --_bg: var(--brand-ink); --_fg: var(--brand-acid); color: var(--brand-acid); }
+.gijoin a.sib-btn:hover .sib-btn__label, .gijoin a.sib-btn:hover .sib-btn__end { color: var(--brand-acid); }
