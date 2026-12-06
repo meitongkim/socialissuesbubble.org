@@ -12,7 +12,7 @@ import { PREVIEW } from './site';
 export type PageName =
   | 'home' | 'publications' | 'research' | 'perspectives' | 'dialogues' | 'review' | 'podcast'
   | 'topics' | 'contributors' | 'our-work' | 'events' | 'about' | 'get-involved' | 'standards'
-  | 'impact' | 'contact' | 'essay-competition-2026' | 'ambassadors' | 'chapters-start'
+  | 'impact' | 'contact' | 'partners' | 'essay-competition-2026' | 'ambassadors' | 'chapters-start'
   | 'privacy' | 'ambassador-terms' | 'ambassador-tracking-policy' | 'chapter-terms'
   | 'topic' | 'article' | 'report' | 'episode' | 'contributor' | 'not-found';
 
@@ -49,6 +49,7 @@ export const STATIC_PAGES: Record<string, { path: string; title: string; descrip
   'essay-competition-2026': { path: '/essay-competition-2026', title: 'SIB × YSP International Youth Essay Competition 2026', description: 'Explore six international essay prompts on social justice and sustainability. Entries run from 1–31 December 2026; results announced 15 January 2027.', priority: 0.7 },
   standards: { path: '/standards', title: 'Editorial standards', description: 'A plain-language summary of how SIB° decides what to publish: accuracy, dialogue, corrections and privacy.', priority: 0.4 },
   impact: { path: '/impact', title: 'Impact & transparency', description: 'What SIB° will report about its reach and funding, and how. We publish numbers only once they have been checked.', priority: 0.4 },
+  partners: { path: '/partners', title: 'Our Partners', description: 'The organisations Social Issues Bubble works with, and how to propose a collaboration.', priority: 0.6 },
   contact: { path: '/contact', title: 'Contact', description: 'Pitches, corrections, partnerships or questions. Every Social Issues Bubble contact address in one place.', priority: 0.5 },
   privacy: { path: '/privacy', title: 'Privacy notice', description: 'How Social Issues Bubble handles personal information.', priority: 0.3 },
   'ambassador-terms': { path: '/ambassador-terms', title: 'Founding Ambassador Programme: Programme Terms', description: 'The terms of SIB°’s Founding Ambassador Programme.', priority: 0.3 },

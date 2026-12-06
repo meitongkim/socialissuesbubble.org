@@ -515,3 +515,28 @@ img.compart--supplied { aspect-ratio: 16 / 9; object-fit: cover; border: var(--b
 .gijoin a.sib-btn .sib-btn__label, .gijoin a.sib-btn .sib-btn__end { color: var(--brand-canvas); }
 .gijoin a.sib-btn:hover { --_bg: var(--brand-ink); --_fg: var(--brand-acid); color: var(--brand-acid); }
 .gijoin a.sib-btn:hover .sib-btn__label, .gijoin a.sib-btn:hover .sib-btn__end { color: var(--brand-acid); }
+
+/* ---- Partners (6 Dec 2026) ---- */
+.partnergrid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); margin-top: var(--space-6, 40px); }
+.partnercard { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 24px; align-items: start; padding: 28px; background: var(--bg-raised); border: var(--border-poster, 4px) solid var(--outline, #111); box-shadow: 8px 8px 0 var(--outline, #111); min-width: 0; }
+.partnercard__logo { width: 140px; height: 140px; display: grid; place-items: center; border-radius: 50%; background: var(--brand-canvas); border: 3px solid var(--outline, #111); overflow: hidden; }
+.partnercard__logo img { width: 82%; height: 82%; object-fit: contain; }
+.partnercard__mark { padding: 12px; text-align: center; font: 700 17px/1.05 var(--font-display, 'Space Grotesk', sans-serif); letter-spacing: -.02em; text-transform: uppercase; color: var(--brand-ink); }
+.partnercard__name { margin: 6px 0 10px; font: 700 clamp(24px, 2.4vw, 32px)/1 var(--font-display, 'Space Grotesk', sans-serif); letter-spacing: -.03em; }
+.partnercard__body p { margin: 0 0 10px; }
+.partnercard__together { padding-left: 12px; border-left: 4px solid var(--brand-acid); }
+@media (max-width: 560px) { .partnercard { grid-template-columns: 1fr; } .partnercard__logo { width: 112px; height: 112px; } }
+.partnerstrip { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); margin-top: var(--space-6, 40px); }
+.partnerstrip__item { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 24px; background: var(--bg-raised); color: var(--text); border: 3px solid var(--outline, #111); box-shadow: 6px 6px 0 var(--outline, #111); text-decoration: none; transition: transform .15s, box-shadow .15s; min-width: 0; }
+.partnerstrip__item:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--outline, #111); }
+.partnerstrip__logo { width: 96px; height: 96px; display: grid; place-items: center; border-radius: 50%; background: var(--brand-canvas); border: 3px solid var(--outline, #111); overflow: hidden; margin-bottom: 6px; }
+.partnerstrip__logo img { width: 84%; height: 84%; object-fit: contain; }
+.partnerstrip__logo .partnercard__mark { font-size: 12px; padding: 8px; }
+.partnerstrip__name { font: 700 22px/1.05 var(--font-display, 'Space Grotesk', sans-serif); letter-spacing: -.02em; }
+.partnerstrip__item--cta { background: var(--brand-acid); color: var(--brand-ink); }
+.partnerstrip__item--cta .sib-meta { color: var(--brand-ink); }
+.partnerstrip__plus { width: 96px; height: 96px; display: grid; place-items: center; border-radius: 50%; border: 3px dashed var(--brand-ink); font: 700 48px/1 var(--font-display, 'Space Grotesk', sans-serif); margin-bottom: 6px; }
+.giroutes--cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); column-gap: 40px; }
+/* Homepage: closer spacing between 05 Research → 06 Podcast and 07 Review → 08 Community */
+.sec.sec--tight-b { padding-bottom: clamp(24px, 3vw, 40px); }
+.sec.sec--tight-t { padding-top: clamp(24px, 3vw, 40px); }

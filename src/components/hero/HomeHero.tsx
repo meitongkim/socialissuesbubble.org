@@ -57,7 +57,7 @@ export default function HomeHero({ headline, eyebrow, showCompetition = false }:
                 Explore publications
               </SIB.Button>
               <SIB.Button href={routeToPath({ page: 'get-involved' })} size="l" variant="band-outline" iconEnd="arrow-right" className="hero2__join">
-                Join us
+                Join Us
               </SIB.Button>
               <Link href={routeToPath({ page: 'topics' })} className="sib-meta hero2__alt">Or browse all {TOPICS.length} topics →</Link>
             </div>

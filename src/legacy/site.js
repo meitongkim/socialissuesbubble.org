@@ -936,7 +936,7 @@ var HERO_MAP = layout(HERO_IDS, LINKS, 1.25);
 var HERO_LINKS = LINKS.filter(function (l) { return HERO_IDS.indexOf(l[0]) > -1 && HERO_IDS.indexOf(l[1]) > -1; });
 
 /* ---------------- Routing (plain #name hashes) ---------------- */
-var STATIC = ['home', 'publications', 'research', 'perspectives', 'dialogues', 'review', 'podcast', 'topics', 'contributors', 'our-work', 'events', 'about', 'get-involved', 'standards', 'impact', 'contact', 'not-found', 'essay-competition-2026', 'ambassadors', 'chapters-start', 'privacy', 'ambassador-terms', 'ambassador-tracking-policy', 'chapter-terms'];
+var STATIC = ['home', 'publications', 'research', 'perspectives', 'dialogues', 'review', 'podcast', 'topics', 'contributors', 'our-work', 'events', 'about', 'get-involved', 'standards', 'impact', 'contact', 'partners', 'not-found', 'essay-competition-2026', 'ambassadors', 'chapters-start', 'privacy', 'ambassador-terms', 'ambassador-tracking-policy', 'chapter-terms'];
 function parse(hash) {
   var hs = (hash || '').replace(/^#/, '');
   if (!hs) return { page: 'home' };
@@ -953,7 +953,7 @@ function personHref(id) { return '#' + id; }
 
 var HAS = function (k) { return PUBS.some(function (p) { return p.kind === k; }); };
 var NAV = [['publications', 'Publications'], ['perspectives', 'Perspectives'], ['topics', 'Topics'], ['research', 'Research', 'research'], ['podcast', 'Podcast', 'podcast'], ['review', 'The SIB Review', 'review']];
-var SECONDARY = [['about', 'About'], ['our-work', 'Our work'], ['events', 'Events'], ['contributors', 'Contributors'], ['get-involved', 'Get involved'], ['standards', 'Editorial standards'], ['impact', 'Impact & transparency'], ['contact', 'Contact']];
+var SECONDARY = [['about', 'About'], ['our-work', 'Our work'], ['events', 'Events'], ['contributors', 'Contributors'], ['get-involved', 'Get involved'], ['standards', 'Editorial standards'], ['impact', 'Impact & transparency'], ['partners', 'Partners'], ['contact', 'Contact']];
 var SECTION_OF = { ambassadors: 'get-involved', 'chapters-start': 'get-involved', article: 'perspectives', dialogues: 'publications', report: 'research', episode: 'podcast', topic: 'topics', contributor: 'contributors' };
 
 
@@ -1189,20 +1189,20 @@ function Home() {
         related: [{ label: 'The Things We Don’t Pause On', href: '#article-things-we-dont-pause-on' }, { label: 'The Grammar of Power', href: '#article-grammar-of-power' }, { label: 'Editorial standards', href: '#standards' }] })))),
 
     // F — SIB Research (preview)
-    h(Section, { id: 'research-home' }, h(Reveal, { kind: 'sweep' }, h(S.SectionHeader, { number: h(Scramble, { text: '05', hidden: true }), id: 'research-home-h', title: 'SIB', emphasis: 'Research', action: { label: 'About research', href: '#research' } })),
+    h(Section, { id: 'research-home', className: 'sec--tight-b' }, h(Reveal, { kind: 'sweep' }, h(S.SectionHeader, { number: h(Scramble, { text: '05', hidden: true }), id: 'research-home-h', title: 'SIB', emphasis: 'Research', action: { label: 'About research', href: '#research' } })),
       h('div', { className: 'soongrid' }, RESEARCH_FORMATS.map(function (f, i) { var a = artFor(['research-briefs', 'data-notes', 'explainers'][i], '4 / 3', '(min-width: 900px) 30vw, 90vw'); return h(Soon, { key: f[0], img: a ? a.src : f[2], imgSet: a && a.srcSet, imgSizes: a && a.sizes, imgFocus: a && a.focus, title: f[0], body: f[1] }); }))),
 
     // G — The Bubble Podcast (preview)
-    h('section', { className: 'sec podband', 'aria-labelledby': 'pod-h' }, h(Wrap, null,
+    h('section', { className: 'sec podband sec--tight-t', 'aria-labelledby': 'pod-h' }, h(Wrap, null,
       h(Reveal, { kind: 'sweep' }, h(S.SectionHeader, { number: h(Scramble, { text: '06', hidden: true }), id: 'pod-h', title: 'The Bubble', emphasis: 'Podcast', action: { label: 'About the podcast', href: '#podcast' } })),
       h(Soon, { className: 'soon--wide soon--band', img: (artFor('podcast', 1, '(min-width: 900px) 33vw, 90vw') || { src: '/img/ep-00-800.webp' }).src, title: 'The Bubble Podcast', body: PODCAST_BLURB, cta: ['Help make the podcast', '#get-involved'] }))),
 
     // H — The SIB Review (preview)
-    h(Section, { id: 'review-home' }, h(Reveal, { kind: 'sweep' }, h(S.SectionHeader, { number: h(Scramble, { text: '07', hidden: true }), id: 'review-home-h', title: 'The SIB', emphasis: 'Review', action: { label: 'About the Review', href: '#review' } })),
+    h(Section, { id: 'review-home', className: 'sec--tight-b' }, h(Reveal, { kind: 'sweep' }, h(S.SectionHeader, { number: h(Scramble, { text: '07', hidden: true }), id: 'review-home-h', title: 'The SIB', emphasis: 'Review', action: { label: 'About the Review', href: '#review' } })),
       h(Soon, { className: 'soon--wide soon--cover', art: h(ReviewCover, { no: '00', title: 'First issue in planning', art: true }), title: 'The SIB Review', body: REVIEW_BLURB, cta: ['Contribute to the first issue', '#get-involved'] })),
 
     // I — From the community
-    h(Section, { id: 'community' }, h(Reveal, { kind: 'sweep' }, h(S.SectionHeader, { number: h(Scramble, { text: '08', hidden: true }), id: 'community-h', title: 'From the', emphasis: 'community', action: { label: 'Contributors', href: '#contributors' } })),
+    h(Section, { id: 'community', className: 'sec--tight-t' }, h(Reveal, { kind: 'sweep' }, h(S.SectionHeader, { number: h(Scramble, { text: '08', hidden: true }), id: 'community-h', title: 'From the', emphasis: 'community', action: { label: 'Contributors', href: '#contributors' } })),
       h('div', { className: 'community' },
         h('div', { className: 'community__people' }, PEOPLE.slice(0, 3).map(function (p) { return h(AuthorCardP, { key: p.id, name: pname(p), role: p.role, bio: p.bio, href: personHref(p.id), topics: p.topics.map(function (t) { return T[t].label; }) }); })),
         h('div', { className: 'community__events' }, h('p', { className: 'sib-meta' }, 'Join us'),
@@ -1211,6 +1211,7 @@ function Home() {
         h('div', { className: 'community__call' }, h('p', { className: 'sib-meta' }, 'Write for us'), h('p', { className: 'community__calltitle' }, 'Pitch an essay, article or curation'), h('p', null, 'You don’t need prior knowledge or the “right” vocabulary. Curiosity and care matter more.'), h(S.Button, { href: 'mailto:' + CONTACT.submissions + '?subject=' + encodeURIComponent('Pitch for SIB°'), variant: 'secondary', iconEnd: 'arrow-right' }, 'Email a pitch')))),
 
     // J — Get involved
+    h(PartnerStrip),
     h(GetInvolvedBand, { ring: true }));
 }
 
@@ -1705,6 +1706,49 @@ function Impact() {
       h('h2', { className: 'subhead' }, 'Funding'),
       h('p', null, 'All SIB° roles are volunteer. Any funding SIB° receives will be listed here with its source, and funders will have no say over what we publish.')));
 }
+// Partner organisations. Add an entry when a partnership is confirmed; logos only as supplied by the partner.
+var PARTNERS = [
+  { id: 'ysp', name: 'Youth for Sustainable Policy', kind: 'Programme partner', logo: null,
+    about: 'Youth for Sustainable Policy connects young people with sustainability and policy discussions.',
+    together: 'Co-organiser of the SIB × YSP International Youth Essay Competition 2026, Across Borders, Unequal Futures.' },
+  { id: 'brainink', name: 'BrainInk Magazine', kind: 'Publication partner', logo: '/img/partners/brainink.png', about: '', together: '' }
+];
+function PartnerCard(p) {
+  var d = p.d;
+  return h('article', { className: 'partnercard' },
+    h('div', { className: 'partnercard__logo' }, d.logo ? h('img', { src: d.logo, alt: d.name + ' logo', loading: 'lazy' }) : h('span', { className: 'partnercard__mark' }, d.name)),
+    h('div', { className: 'partnercard__body' },
+      h('p', { className: 'sib-meta' }, d.kind),
+      h('h3', { className: 'partnercard__name' }, d.name),
+      d.about && h('p', null, d.about),
+      d.together && h('p', { className: 'partnercard__together' }, d.together),
+      d.url && h(S.TextLink, { href: d.url, external: true }, 'Visit ' + d.name)));
+}
+function CollabPanel() {
+  return h('div', { className: 'gijoin gijoin--collab' },
+    h('div', null,
+      h('p', { className: 'sib-meta' }, 'Partnerships · open all year'),
+      h('h2', { className: 'gijoin__title' }, 'Let’s ', h('mark', null, 'work together'), '.'),
+      h('p', { className: 'gijoin__sub' }, 'Schools, NGOs, youth organisations, publications and researchers: propose a co-published series, an interview, an event or a campaign. The form takes about 15 minutes and our Partnerships & Outreach team replies by email.')),
+    h('div', { className: 'gijoin__ctas' },
+      h(S.Button, { href: COLLAB_FORM, size: 'l', iconEnd: 'arrow-up-right', target: '_blank', rel: 'noopener noreferrer' }, 'Send a collaboration request'),
+      h('p', { className: 'sib-meta' }, 'Opens a Google Form · Or email ', h('a', { href: 'mailto:' + CONTACT.partnerships }, CONTACT.partnerships))));
+}
+function Partners() {
+  var ways = [['Co-published essays and series', 'perspectives'], ['Interviews, roundtables and podcast episodes', 'share'], ['Research and data projects', 'education'], ['Events, workshops and competitions', 'community'], ['Campaigns and cross-promotion', 'media'], ['Contributions to The SIB Review zine', 'culture']];
+  return h(F, null, h(PageHead, { kicker: 'Partners', title: 'Our ', emphasis: 'partners.', intro: 'The organisations we work with to help young people understand and act on social issues.' }), h(PageArt, { k: 'partnerships' }),
+    h(Section, null, h(S.SectionHeader, { id: 'partners-h', title: 'Who we ', emphasis: 'work with' }),
+      h('div', { className: 'partnergrid' }, PARTNERS.map(function (d) { return h(PartnerCard, { key: d.id, d: d }); }))),
+    h(Section, null, h('div', null, h('h2', { className: 'subhead' }, 'How we partner'), h('ol', { className: 'giroutes giroutes--cols' }, ways.map(function (r, i) { return h('li', { key: i }, h('span', { className: 'principle__ring' }, h(S.Icon, { name: r[1], size: 24 })), h('div', null, h('h3', { className: 'giroutes__t' }, r[0]))); })))),
+    h(Section, null, h(CollabPanel)));
+}
+// Homepage strip: partner logos and a way in.
+function PartnerStrip() {
+  return h(Section, { id: 'partners-home', className: 'partners-home' }, h(Reveal, { kind: 'sweep' }, h(S.SectionHeader, { id: 'partners-home-h', title: 'Our', emphasis: 'partners', action: { label: 'All partners', href: '#partners' } })),
+    h('div', { className: 'partnerstrip' },
+      PARTNERS.map(function (d) { return h('a', { key: d.id, href: '#partners', className: 'partnerstrip__item' }, h('span', { className: 'partnerstrip__logo' }, d.logo ? h('img', { src: d.logo, alt: '', loading: 'lazy' }) : h('span', { className: 'partnercard__mark' }, d.name)), h('span', { className: 'partnerstrip__name' }, d.name), h('span', { className: 'sib-meta' }, d.kind)); }),
+      h('a', { href: COLLAB_FORM, target: '_blank', rel: 'noopener noreferrer', className: 'partnerstrip__item partnerstrip__item--cta' }, h('span', { className: 'partnerstrip__plus', 'aria-hidden': 'true' }, '+'), h('span', { className: 'partnerstrip__name' }, 'Become a partner'), h('span', { className: 'sib-meta' }, 'Send a collaboration request ↗'))));
+}
 function Contact() {
   var _c = useState(''), msg = _c[0], setMsg = _c[1];
   var _s = useState(null), sent = _s[0], setSent = _s[1];
@@ -1714,14 +1758,7 @@ function Contact() {
   function copy() { try { navigator.clipboard.writeText(email).then(function () { setMsg('Copied'); }, function () { setMsg('Select the address to copy it'); }); } catch (e) { setMsg('Select the address to copy it'); } }
   return h(F, null, h(PageHead, { kicker: 'Contact', title: 'Say hello', intro: 'Pitches, corrections, partnerships or questions. We read everything.' }), h(PageArt, { k: 'partnerships' }),
     h(Section, null,
-      h('div', { className: 'gijoin gijoin--collab' },
-        h('div', null,
-          h('p', { className: 'sib-meta' }, 'Partnerships · open all year'),
-          h('h2', { className: 'gijoin__title' }, 'Let’s ', h('mark', null, 'work together'), '.'),
-          h('p', { className: 'gijoin__sub' }, 'Schools, NGOs, youth organisations, publications and researchers: propose a co-published series, an interview, an event or a campaign. The form takes about 15 minutes and our Partnerships & Outreach team replies by email.')),
-        h('div', { className: 'gijoin__ctas' },
-          h(S.Button, { href: COLLAB_FORM, size: 'l', iconEnd: 'arrow-up-right', target: '_blank', rel: 'noopener noreferrer' }, 'Send a collaboration request'),
-          h('p', { className: 'sib-meta' }, 'Opens a Google Form · Or email ', h('a', { href: 'mailto:' + CONTACT.partnerships }, CONTACT.partnerships)))),
+      h(CollabPanel),
       h('div', { className: 'gi' },
       h('div', { className: 'stack' },
         h('div', { className: 'contactline' }, h('p', { className: 'sib-meta' }, 'Email'), h('p', { className: 'contactline__v' }, h('span', { className: 'selectable' }, email)), h(S.Button, { variant: 'secondary', size: 's', icon: 'link', onClick: copy }, 'Copy address'), h('span', { className: 'sib-meta', role: 'status' }, msg)),
@@ -1924,7 +1961,7 @@ function PageView(p) {
     case 'contributors': return h(Contributors); case 'contributor': return h(Profile, { id: route.id, key: route.id }); case 'our-work': return h(OurWork);
     case 'events': return h(Events); case 'about': return h(About); case 'get-involved': return h(GetInvolved); case 'privacy': case 'ambassador-terms': case 'ambassador-tracking-policy': case 'chapter-terms': return h(PolicyPage, { id: route.page, key: route.page });
     case 'standards': return h(Standards);
-    case 'impact': return h(Impact); case 'contact': return h(Contact); case 'essay-competition-2026': return h(Competition); case 'ambassadors': return h(Ambassadors); case 'chapters-start': return h(Chapters);
+    case 'impact': return h(Impact); case 'contact': return h(Contact); case 'partners': return h(Partners); case 'essay-competition-2026': return h(Competition); case 'ambassadors': return h(Ambassadors); case 'chapters-start': return h(Chapters);
     default: return h(NotFoundPage);
   }
 }
@@ -1939,7 +1976,7 @@ function menuContent() {
     featured: featured,
     topics: counts.slice(0, 6).map(function (c) { return { label: c.t.label, href: '#topic-' + c.t.id, count: c.n || null }; }).concat([{ label: 'All 16 topics', href: '#topics' }]),
     groups: [
-      { title: 'Participate', links: [{ label: 'Write for SIB°', href: 'mailto:' + CONTACT.submissions + '?subject=' + encodeURIComponent('Pitch for SIB°') }, { label: 'Join the team', href: '#get-involved' }, { label: 'Partner with us', href: 'mailto:' + CONTACT.partnerships }, { label: 'Events', href: '#events' }] },
+      { title: 'Participate', links: [{ label: 'Write for SIB°', href: 'mailto:' + CONTACT.submissions + '?subject=' + encodeURIComponent('Pitch for SIB°') }, { label: 'Join the team', href: '#get-involved' }, { label: 'Our partners', href: '#partners' }, { label: 'Events', href: '#events' }] },
       { title: 'Institution', links: [{ label: 'About SIB°', href: '#about' }, { label: 'Masthead', href: '/about#team' }, { label: 'Editorial standards', href: '#standards' }, { label: 'Contact', href: '#contact' }] }]
   };
 }

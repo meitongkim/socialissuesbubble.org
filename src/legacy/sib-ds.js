@@ -231,7 +231,7 @@ function SiteHeader(p) {
         h('div', { className: 'sib-header__actions' },
           p.onSearch && h(IconButton, { icon: 'search', label: 'Search', onClick: p.onSearch }),
           p.onToggleTheme && h(IconButton, { icon: 'theme', label: p.dark ? 'Switch to light theme' : 'Switch to dark theme', onClick: p.onToggleTheme, className: 'sib-header__theme' }),
-          p.joinHref && h('a', { href: p.joinHref, className: 'sib-header__join' }, h('span', { className: 'sib-header__joindot', 'aria-hidden': 'true' }), 'Join us'),
+          p.joinHref && h('a', { href: p.joinHref, className: 'sib-header__join' }, h('span', { className: 'sib-header__joindot', 'aria-hidden': 'true' }), 'Join Us'),
           p.subscribeHref && h(Button, { href: p.subscribeHref, size: 's', className: 'sib-header__subscribe' }, 'Subscribe'),
           h('button', { type: 'button', className: 'sib-header__menu', 'aria-expanded': open, 'aria-controls': menuId, onClick: function () { setOpen(true); } }, h(Icon, { name: 'menu', size: 20 }), h('span', null, 'Menu'))))),
     h(MobileMenu, { id: menuId, open: open, onClose: function () { setOpen(false); }, primary: p.nav || [], secondary: p.secondary || [], groups: p.menuGroups, featured: p.featured, topics: p.menuTopics, tagline: p.tagline, onSearch: p.onSearch, homeHref: p.homeHref, subscribeHref: p.subscribeHref, joinHref: p.joinHref }));
@@ -290,7 +290,7 @@ function MobileMenu(p) {
       h('div', { className: 'sib-mega__foot' },
         h('div', null, h('p', { className: 'sib-mega__tag' }, p.tagline || 'Stay curious. Stay informed.'), h('p', { className: 'sib-mega__small' }, 'Social Issues Bubble / Independent perspectives')),
         h('div', { className: 'sib-mega__ctas' },
-          p.joinHref && h('a', { href: p.joinHref, className: 'sib-mega__join' }, 'Join us · be a SIB° member ', h(Icon, { name: 'arrow-right', size: 16 })),
+          p.joinHref && h('a', { href: p.joinHref, className: 'sib-mega__join' }, 'Join Us · Be a SIB° Member ', h(Icon, { name: 'arrow-right', size: 16 })),
           p.subscribeHref && h('a', { href: p.subscribeHref, className: 'sib-mega__sub' }, 'Subscribe ', h(Icon, { name: 'arrow-up-right', size: 16 }))))));
 }
 
