@@ -559,3 +559,6 @@ img.compart--supplied { aspect-ratio: 16 / 9; object-fit: cover; border: var(--b
 .gimore2__art { display: block; width: 100%; height: auto; }
 .gimore2__cards { display: grid; gap: 20px; margin-top: clamp(16px, 2vw, 28px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .gimore2__cards .compteaser { margin: 0; height: 100%; box-sizing: border-box; }
+/* Highlighted headlines: give each line room so the highlight never covers the line above */
+.gijoin__title, .memberband__title { line-height: 1.1; }
+.gijoin__title mark, .memberband__title mark { display: inline-block; line-height: 1; padding: .04em .12em .02em; margin-top: .06em; }
