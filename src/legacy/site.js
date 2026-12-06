@@ -25,6 +25,7 @@ var LIVE = !PREVIEW;
 var SUBSTACK = SOCIAL.substack;
 // Google Forms supplied by the administrator (6 December 2026).
 var VOLUNTEER_FORM = 'https://forms.gle/2HFSyS1n6KBEWJzZ6';
+var COLLAB_FORM = 'https://forms.gle/Q8HRX4UFcLrWQt3Q7';
 var LEADERSHIP_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScvtolfnvHXVd2fCJbmIW5nwN_jpFQ8L4QAsiv2SnSxJKDUWg/viewform';
 var EMAIL = CONTACT.general;
 // Pages kept out of the public build until their open items are resolved.
@@ -1253,7 +1254,7 @@ function GetInvolvedBand(p) {
     h('div', { className: 'joinband__grid' },
       h('h2', { id: 'join-h', className: 'joinband__title' }, 'The bubble is bigger with ', p.ring ? h(RingWord, null, 'you') : 'you', ' in it.'),
       h('div', { className: 'joinband__routes' },
-        [['Join', 'Be a SIB° member: sign up to volunteer.', VOLUNTEER_FORM], ['Collaborate', 'Partner with us on campaigns, events or features.', '#contact'], ['Subscribe', 'New pieces from SIB° on Substack.', SUBSTACK], ['Lead', 'Apply for a Director or Lead role.', LEADERSHIP_FORM]].map(function (r, i) {
+        [['Join', 'Be a SIB° member: sign up to volunteer.', VOLUNTEER_FORM], ['Collaborate', 'Propose a project with SIB°.', COLLAB_FORM], ['Subscribe', 'New pieces from SIB° on Substack.', SUBSTACK], ['Lead', 'Apply for a Director or Lead role.', LEADERSHIP_FORM]].map(function (r, i) {
           var ext = /^https?:/.test(r[2]);
           return h('a', { key: r[0], href: r[2], className: 'route', target: ext ? '_blank' : undefined, rel: ext ? 'noopener noreferrer' : undefined }, h('span', { className: 'route__n', 'aria-hidden': 'true' }, String(i + 1).padStart(2, '0')), h('span', { className: 'route__body' }, h('span', { className: 'route__t' }, r[0]), h('span', { className: 'route__d' }, r[1])), h(S.Icon, { name: 'arrow-right', size: 24 }));
         })))));
@@ -1649,7 +1650,8 @@ function About() {
         h('p', null, h('a', { href: '#get-involved' }, 'Ways to get involved'), ', including the ', h('a', { href: '#ambassadors' }, 'Founding Ambassador Programme'), ' and ', h(S.TextLink, { href: LEADERSHIP_FORM, external: true }, 'leadership roles'), '.')),
       h('div', { className: 'sib-prose' }, h('h2', null, 'Collaborate with us'), P('We welcome collaboration with youth-led organisations, student clubs, nonprofits, educators, artists and grassroots collectives. Collaborations may include:'),
         ul(['Cross-posting partnerships.', 'Joint social media campaigns.', 'Zine and archive features.', 'Guest interviews and columns.', 'Co-hosted virtual events.', 'Content localisation and translation.', 'Volunteer exchanges and platform shoutouts.']),
-        P('We believe collective education and storytelling can create real-world awareness when done with care.')))),
+        P('We believe collective education and storytelling can create real-world awareness when done with care.'),
+        h('p', null, h(S.TextLink, { href: COLLAB_FORM, external: true }, 'Send a collaboration request'), '.')))),
     h(Section, { className: 'about-invite' }, h('div', { className: 'aboutinvite' },
       h('div', null, h('p', { className: 'aboutinvite__lead' }, 'Social Issues Bubble is not a finished product. It is a living space.'), P('Whether you are here to read quietly, question deeply, contribute creatively or build alongside us, you are welcome.'), h('p', { className: 'aboutinvite__close' }, 'Awareness is not the end. It is the beginning of care.')),
       h('dl', { className: 'facts aboutcontact' }, h('dt', null, 'Email'), h('dd', null, h('a', { href: 'mailto:' + CONTACT.general }, CONTACT.general)), h('dt', null, 'Instagram'), h('dd', null, h(S.TextLink, { href: 'https://www.instagram.com/socialissuesbubble/', external: true }, '@socialissuesbubble')), h('dt', null, 'TikTok'), h('dd', null, h(S.TextLink, { href: 'https://www.tiktok.com/@socialissuesbubble', external: true }, '@socialissuesbubble')), h('dt', null, 'LinkedIn'), h('dd', null, 'Social Issues Bubble')))),
@@ -1711,7 +1713,16 @@ function Contact() {
   var topics = [{ value: 'submissions', label: 'A pitch' }, { value: 'editorial', label: 'A correction' }, { value: 'partnerships', label: 'A partnership' }, { value: 'careers', label: 'Volunteering' }, { value: 'competitions', label: 'A competition' }, { value: 'privacy', label: 'Privacy' }, { value: 'general', label: 'Something else' }];
   function copy() { try { navigator.clipboard.writeText(email).then(function () { setMsg('Copied'); }, function () { setMsg('Select the address to copy it'); }); } catch (e) { setMsg('Select the address to copy it'); } }
   return h(F, null, h(PageHead, { kicker: 'Contact', title: 'Say hello', intro: 'Pitches, corrections, partnerships or questions. We read everything.' }), h(PageArt, { k: 'partnerships' }),
-    h(Section, null, h('div', { className: 'gi' },
+    h(Section, null,
+      h('div', { className: 'gijoin gijoin--collab' },
+        h('div', null,
+          h('p', { className: 'sib-meta' }, 'Partnerships · open all year'),
+          h('h2', { className: 'gijoin__title' }, 'Let’s ', h('mark', null, 'work together'), '.'),
+          h('p', { className: 'gijoin__sub' }, 'Schools, NGOs, youth organisations, publications and researchers: propose a co-published series, an interview, an event or a campaign. The form takes about 15 minutes and our Partnerships & Outreach team replies by email.')),
+        h('div', { className: 'gijoin__ctas' },
+          h(S.Button, { href: COLLAB_FORM, size: 'l', iconEnd: 'arrow-up-right', target: '_blank', rel: 'noopener noreferrer' }, 'Send a collaboration request'),
+          h('p', { className: 'sib-meta' }, 'Opens a Google Form · Or email ', h('a', { href: 'mailto:' + CONTACT.partnerships }, CONTACT.partnerships)))),
+      h('div', { className: 'gi' },
       h('div', { className: 'stack' },
         h('div', { className: 'contactline' }, h('p', { className: 'sib-meta' }, 'Email'), h('p', { className: 'contactline__v' }, h('span', { className: 'selectable' }, email)), h(S.Button, { variant: 'secondary', size: 's', icon: 'link', onClick: copy }, 'Copy address'), h('span', { className: 'sib-meta', role: 'status' }, msg)),
         h('div', { className: 'contactline' }, h('p', { className: 'sib-meta' }, 'Corrections'), h('p', null, 'Tell us the page and what’s wrong at ', h('a', { className: 'sib-link', href: 'mailto:' + CONTACT.editorial + '?subject=' + encodeURIComponent('Correction') }, CONTACT.editorial), '. See our ', h('a', { className: 'sib-link', href: '#standards' }, 'editorial standards'), '.')),

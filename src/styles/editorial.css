@@ -507,3 +507,6 @@ img.compart--supplied { aspect-ratio: 16 / 9; object-fit: cover; border: var(--b
 .sib-mega__joinbig .sib-mega__fkicker { color: var(--brand-ink); }
 .sib-mega__jtitle { font: 700 clamp(28px, 4vw, 40px)/.95 var(--font-display, 'Space Grotesk', sans-serif); letter-spacing: -.03em; text-transform: uppercase; }
 .sib-mega__joinbig:hover .sib-mega__jtitle { background: var(--brand-acid); align-self: flex-start; }
+.gijoin--collab { background: var(--brand-lilac, #C8B8FF); }
+.gijoin .sib-btn { --_bg: var(--brand-ink); --_fg: var(--brand-canvas); --_bd: var(--brand-ink); box-shadow: 6px 6px 0 var(--brand-blue); }
+.gijoin .sib-btn:hover { --_bg: var(--brand-blue); --_fg: var(--brand-canvas); }
