@@ -1067,7 +1067,8 @@ var DEPT_INTRO = {
 };
 var TEAM = { lead: ['Founder and Editor-in-Chief', 'Sets SIB°’s direction, edits the publication, and leads the website, LinkedIn and shared content calendar.', 'contributor-mei-tong'],
   groups: [['Editorial & Zine', [['Director of Editorial & Zine', 'Runs the publishing calendar, edits every piece and leads the SIB° Review zine.', 'contributor-ryna'], ['Research & Discussions Member', 'Research briefs, source checks and discussion prompts.', 'Varshitha']]],
-    ['Creative & Design', [['Director of Creative & Design', 'Visual identity, infographics, covers and art direction.', 'Tasya'], ['TikTok Lead', 'SIB° on TikTok: short-form video and series.', 'Naya'], ['Social Media & Marketing', 'Instagram, campaigns and audience growth.', 'Sofia']]],
+    ['Creative & Design', [['Director of Creative & Design', 'Visual identity, infographics, covers and art direction.', 'Tasya'], ['TikTok Lead', 'SIB° on TikTok: short-form video and series.', 'Naya'], ['Social Media & Marketing', 'Instagram, campaigns and audience growth.', 'Sofia'],
+    ['Social Media & Marketing', 'Campaigns, audience growth, and business and finance content.', 'contributor-leila']]],
     ['Interviews & Audio', [['Director of Interviews & Audio', 'Interviews, roundtables and The Bubble Podcast.', 'contributor-harman']]],
     ['Partnerships & Outreach', [['Director of Partnerships & Outreach', 'Collaborations, outreach and partner organisations.', 'contributor-edith'], ['Programmes Coordinator', 'Founding Ambassadors and chapters.', 'contributor-mei-tong', 'acting']]]] };
 function TeamStructure() {
