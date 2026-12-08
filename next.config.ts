@@ -24,7 +24,10 @@ const nextConfig: NextConfig = {
       { source: '/chapters', destination: '/chapters-start', permanent: false },
       { source: '/articles', destination: '/perspectives', permanent: false },
       // Contributor pages use first names only (Dec 2026).
-      { source: '/contributors/mei-tong-k', destination: '/contributors/mei-tong', permanent: true },
+      { source: '/contributors/mei-tong-k', destination: '/team/mei-tong', permanent: true },
+      // The team page moved from /contributors to /team (Dec 2026).
+      { source: '/contributors', destination: '/team', permanent: true },
+      { source: '/contributors/:slug', destination: '/team/:slug', permanent: true },
     ];
   },
 };

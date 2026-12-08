@@ -39,7 +39,7 @@ export const STATIC_PAGES: Record<string, { path: string; title: string; descrip
   review: { path: '/review', title: 'The SIB Review', description: 'A curated digital magazine. Each issue takes one idea and follows it across every topic, with its own art direction.', priority: 0.6 },
   podcast: { path: '/podcast', title: 'The Bubble Podcast', description: 'Audio-first conversations about the issues that won’t stay in their lanes, planned for Spotify and YouTube.', priority: 0.6 },
   topics: { path: '/topics', title: 'Topics', description: '16 issues, one map. Each topic page gathers every publication tagged with it and shows the topics it connects to.', priority: 0.8 },
-  contributors: { path: '/contributors', title: 'Contributors', description: 'The core team, writers and editors behind SIB°.', priority: 0.6 },
+  contributors: { path: '/team', title: 'Our Team', description: 'The core team, writers and editors behind SIB°.', priority: 0.6 },
   'our-work': { path: '/our-work', title: 'Our work', description: 'Social Issues Bubble works across formats and platforms to meet people where they are.', priority: 0.6 },
   events: { path: '/events', title: 'Events', description: 'Workshops, talks and co-hosted virtual events from Social Issues Bubble.', priority: 0.5 },
   about: { path: '/about', title: 'About', description: 'A youth-led, awareness-driven platform unpacking social stigmas, amplifying underrepresented voices and cultivating spaces for thoughtful, critical conversation.', priority: 0.8 },
@@ -63,7 +63,7 @@ const DETAIL = {
   article: { base: '/articles', has: (id: string) => Boolean(PB[id]) },
   report: { base: '/research', has: (id: string) => Boolean(PB[id] && PB[id].kind === 'research') },
   episode: { base: '/podcast', has: (id: string) => Boolean(PB[id] && PB[id].kind === 'podcast') },
-  contributor: { base: '/contributors', has: (id: string) => Boolean(P['contributor-' + id]) },
+  contributor: { base: '/team', has: (id: string) => Boolean(P['contributor-' + id]) },
 } as const;
 type DetailKind = keyof typeof DETAIL;
 

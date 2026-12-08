@@ -953,7 +953,7 @@ function personHref(id) { return '#' + id; }
 
 var HAS = function (k) { return PUBS.some(function (p) { return p.kind === k; }); };
 var NAV = [['publications', 'Publications'], ['perspectives', 'Perspectives'], ['topics', 'Topics'], ['research', 'Research', 'research'], ['podcast', 'Podcast', 'podcast'], ['review', 'The SIB Review', 'review']];
-var SECONDARY = [['about', 'About'], ['our-work', 'Our work'], ['events', 'Events'], ['contributors', 'Contributors'], ['get-involved', 'Get involved'], ['standards', 'Editorial standards'], ['impact', 'Impact & transparency'], ['partners', 'Partners'], ['contact', 'Contact']];
+var SECONDARY = [['about', 'About'], ['our-work', 'Our work'], ['events', 'Events'], ['contributors', 'Our Team'], ['get-involved', 'Get involved'], ['standards', 'Editorial standards'], ['impact', 'Impact & transparency'], ['partners', 'Partners'], ['contact', 'Contact']];
 var SECTION_OF = { ambassadors: 'get-involved', 'chapters-start': 'get-involved', article: 'perspectives', dialogues: 'publications', report: 'research', episode: 'podcast', topic: 'topics', contributor: 'contributors' };
 
 
@@ -1583,14 +1583,14 @@ function Report(p) {
 function Contributors() {
   var _t = useState(null), t = _t[0], setT = _t[1];
   var list = PEOPLE.filter(function (p) { return !t || p.topics.indexOf(t) > -1; });
-  return h(F, null, h(PageHead, { kicker: 'Contributors', title: 'The people in the bubble', intro: 'The core team, writers and editors behind SIB°. People appear here with their consent.' }),
+  return h(F, null, h(PageHead, { kicker: 'Our Team', title: 'The people in the bubble', intro: 'The core team, writers and editors behind SIB°. People appear here with their consent.' }),
     h(Section, { id: 'core-team' }, h(S.SectionHeader, { id: 'core-team-h', title: 'Core', emphasis: 'team' }), h(TeamStructure)),
-    h(Section, null, h(S.SectionHeader, { title: 'Contributors' }), h(S.TopicFilter, { topics: TOPICS.filter(function (x) { return PEOPLE.some(function (p) { return p.topics.indexOf(x.id) > -1; }); }).map(function (x) { return { id: x.id, label: x.label }; }), value: t, onChange: setT }),
+    h(Section, null, h(S.SectionHeader, { title: 'Meet', emphasis: 'everyone' }), h(S.TopicFilter, { topics: TOPICS.filter(function (x) { return PEOPLE.some(function (p) { return p.topics.indexOf(x.id) > -1; }); }).map(function (x) { return { id: x.id, label: x.label }; }), value: t, onChange: setT }),
       list.length ? h('div', { className: 'people3 peoplegrid' }, list.map(function (p) { return h(AuthorCardP, { key: p.id, name: pname(p), role: p.role, bio: p.bio, href: personHref(p.id), topics: p.topics.map(function (x) { return T[x].label; }) }); })) : h(S.EmptyState, null)));
 }
 function Profile(p) {
   var c = P[p.id], items = PUBS.filter(function (x) { return (x.authors || [x.author]).indexOf(c.id) > -1; });
-  return h(F, null, h('header', { className: 'phead' }, h(Wrap, null, h(S.Breadcrumbs, { items: [{ label: 'Home', href: '#home' }, { label: 'Contributors', href: '#contributors' }, { label: c.name }] }),
+  return h(F, null, h('header', { className: 'phead' }, h(Wrap, null, h(S.Breadcrumbs, { items: [{ label: 'Home', href: '#home' }, { label: 'Our Team', href: '#contributors' }, { label: c.name }] }),
     h('div', { className: 'profilehead' }, h(AuthorCardP, { name: pname(c), role: c.role, bio: c.bio, size: 'l', level: 1, topics: c.topics.map(function (x) { return T[x].label; }) }),
       h('dl', { className: 'facts' }, h('dt', null, 'Pieces'), h('dd', null, items.length), h('dt', null, 'Writes about'), h('dd', null, c.topics.map(function (x) { return T[x].label; }).join(', ')), h('dt', null, c.real ? 'Contact' : 'Elsewhere'), h('dd', null, c.real ? h(F, null, h('a', { href: 'mailto:' + CONTACT.editorial }, CONTACT.editorial), (c.links || []).map(function (l) { return h(F, { key: l.label }, h('br'), h(S.TextLink, { href: l.href, external: true }, l.label)); })) : '[Links the contributor chooses to share]'))))),
     c.quote && h(Section, { className: 'profilequote' }, h(S.PullQuote, { tone: 'perspectives', cite: '— ' + c.quoteBy + ' · chosen by ' + c.name }, c.quote)),
@@ -1644,7 +1644,7 @@ function About() {
         P('Our primary platforms are Instagram, LinkedIn and Substack, with plans to expand to YouTube and Spotify with our own podcast. Substack is where we go deeper: essays, letters, reflections and long-form analysis that need time, care and attention.')),
       h('div', { className: 'sib-prose' }, h('h2', null, 'Who this space is for'), P('Students, educators, youth advocates, researchers and anyone passionate about equity, history and justice.'), P('You don’t need prior knowledge. You don’t need the “right” vocabulary. What matters is curiosity, respect and the willingness to learn.'),
         h('h2', null, 'The people behind SIB'), P('Social Issues Bubble is sustained by a global, youth-led team of volunteers, editors, designers, researchers, translators, strategists and community caretakers. We believe diverse lived experiences are valid forms of expertise, and we welcome contributors from around the world.'),
-        h('p', null, h('a', { href: '#contributors' }, 'Meet our contributors'), '.')))),
+        h('p', null, h('a', { href: '#contributors' }, 'Meet our team'), '.')))),
     h(Section, { id: 'team', anchor: 'team' }, h(S.SectionHeader, { id: 'team-h', title: 'Our core', emphasis: 'team' }), h(TeamStructure)),
     h(Section, null, h('div', { className: 'aboutcols' },
       h('div', { className: 'sib-prose' }, h('h2', null, 'Volunteer with us'), P('Roles at Social Issues Bubble are flexible, remote and designed to nurture growth rather than extract labour. Involvement ranges from a few hours a month to longer-term leadership roles. Volunteers may contribute through:'),
@@ -1991,7 +1991,7 @@ function menuContent() {
     topics: counts.slice(0, 6).map(function (c) { return { label: c.t.label, href: '#topic-' + c.t.id, count: c.n || null }; }).concat([{ label: 'All 16 topics', href: '#topics' }]),
     groups: [
       { title: 'Participate', links: [{ label: 'Write for SIB°', href: 'mailto:' + CONTACT.submissions + '?subject=' + encodeURIComponent('Pitch for SIB°') }, { label: 'Join the team', href: '#get-involved' }, { label: 'Our partners', href: '#partners' }, { label: 'Events', href: '#events' }] },
-      { title: 'Institution', links: [{ label: 'About SIB°', href: '#about' }, { label: 'Masthead', href: '/about#team' }, { label: 'Editorial standards', href: '#standards' }, { label: 'Contact', href: '#contact' }] }]
+      { title: 'Institution', links: [{ label: 'About SIB°', href: '#about' }, { label: 'Editorial standards', href: '#standards' }, { label: 'Contact', href: '#contact' }] }]
   };
 }
 // Header, footer, search and cursor around every page. Rendered once by the root layout.
@@ -2039,7 +2039,7 @@ function Shell(p) {
       columns: [
         { title: 'Explore', links: [{ label: 'Publications', href: '#publications' }, { label: 'Perspectives', href: '#perspectives' }, { label: 'Topics', href: '#topics' }, { label: 'Research', href: '#research' }, { label: 'Dialogues', href: '#dialogues' }, { label: 'The SIB Review', href: '#review' }, { label: 'Podcast', href: '#podcast' }] },
         { title: 'Participate', links: [{ label: 'Write for SIB°', href: 'mailto:' + CONTACT.submissions + '?subject=' + encodeURIComponent('Pitch for SIB°') }].concat(HELD['essay-competition-2026'] ? [] : [{ label: 'Competitions', href: '#essay-competition-2026' }]).concat([{ label: 'Join the team', href: '#get-involved' }, { label: 'Founding Ambassadors', href: '#ambassadors' }, { label: 'Start a chapter', href: '#chapters-start' }, { label: 'Our partners', href: '#partners' }, { label: 'Events', href: '#events' }]) },
-        { title: 'Institution', links: [{ label: 'About us', href: '#about' }, { label: 'Masthead', href: '/about#team' }, { label: 'Our work', href: '#our-work' }, { label: 'Contributors', href: '#contributors' }, { label: 'Editorial standards', href: '#standards' }, { label: 'Impact & transparency', href: '#impact' }, { label: 'Privacy policy', href: '#privacy' }, { label: 'Contact', href: '#contact' }] }],
+        { title: 'Institution', links: [{ label: 'About us', href: '#about' }, { label: 'Our work', href: '#our-work' }, { label: 'Our Team', href: '#contributors' }, { label: 'Editorial standards', href: '#standards' }, { label: 'Impact & transparency', href: '#impact' }, { label: 'Privacy policy', href: '#privacy' }, { label: 'Contact', href: '#contact' }] }],
       social: [{ label: 'Instagram', href: 'https://www.instagram.com/socialissuesbubble/' }, { label: 'TikTok', href: 'https://www.tiktok.com/@socialissuesbubble' }, { label: 'LinkedIn', href: SOCIAL.linkedin }, { label: 'Substack', href: SUBSTACK }, { label: 'Email', href: 'mailto:' + EMAIL }] })),
     h(Search, { open: search, initial: searchInit, onClose: function () { setSearch(false); } }),
     h(S.BubbleCursor, null));
