@@ -454,6 +454,26 @@
       "credit": ""
     }
   },
+  "portrait-leila": {
+    "1x1": {
+      "srcSet": [
+        [
+          "/art/_gen/portrait-leila-1x1-320.webp",
+          320
+        ],
+        [
+          "/art/_gen/portrait-leila-1x1-800.webp",
+          800
+        ],
+        [
+          "/art/_gen/portrait-leila-1x1-1254.webp",
+          1254
+        ]
+      ],
+      "alt": "Portrait of Leila, SIB° Social Media & Marketing",
+      "credit": ""
+    }
+  },
   "portrait-mei": {
     "1x1": {
       "srcSet": [
