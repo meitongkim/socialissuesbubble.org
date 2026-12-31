@@ -120,7 +120,7 @@ function TopicBubbles() {
         return h('li', { key: t.k }, h('span', { className: 'compbubbles__dot', style: { background: tone[0] === 'transparent' ? 'transparent' : tone[0], borderStyle: t.prompt ? 'solid' : 'dashed' } }),
           h('span', null, h('strong', null, t.label), ' · ' + t.n + (t.n === 1 ? ' essay' : ' essays') + (t.prompt ? ' · Prompt ' + String(t.prompt).padStart(2, '0') : '')));
       })),
-      h('p', { className: 'compstats__note' }, 'Each bubble is a theme, grouped by our editors from essay titles and summaries. Bubble size shows how many essays took it on; colour shows the prompt it answers.')));
+      h('p', { className: 'compstats__note' }, 'Each essay is coded to one main topic by our editors. Bubble size shows how many essays took it on; colour shows the prompt it relates to.')));
 }
 function CompStats() {
   var big = [[String(STATS.entries), 'Essays submitted'], [String(STATS.countries), 'Countries'], [String(STATS.continents), 'Continents'], [STATS.roles.pct + '%', 'Want to stay involved with SIB° or YSP']];
@@ -130,11 +130,11 @@ function CompStats() {
     h(TopicBubbles),
     h('div', { className: 'compstats__grid' },
       h(StatBars, { title: 'Prompts chosen', rows: STATS.prompts.map(function (p) { return { label: String(p.n).padStart(2, '0') + ' · ' + p.label, pct: p.pct }; }) }),
-      h(StatBars, { title: 'Where entrants live', note: 'Share of the ' + STATS.countryKnown + ' entries that gave a country.', rows: STATS.regions.map(function (r) { return { label: r.label, pct: r.pct, sub: r.countries.join(', ') }; }) }),
+      h(StatBars, { title: 'Where entrants live', note: 'Countries with a single entry are grouped together.', rows: STATS.countriesTable.map(function (r) { return { label: r.label, pct: r.pct }; }) }),
       h(StatBars, { title: 'What entrants study or do', rows: STATS.fields.map(function (f) { return { label: f.label, pct: f.pct }; }) }),
       h(StatBars, { title: 'How they heard about it', note: 'Entrants could choose more than one.', rows: STATS.heard.map(function (f) { return { label: f.label, pct: f.pct }; }) }),
       h(StatBars, { title: 'Declared use of AI tools', note: 'As stated by entrants under the competition’s AI policy.', rows: STATS.ai.map(function (f) { return { label: f.label, pct: f.pct }; }) })),
-    h('p', { className: 'sib-meta compstats__asof' }, 'Figures from entry forms as of ' + STATS.asOf + '. Percentages are rounded. Shown as totals only, never combined, so no entrant can be identified.'));
+    h('p', { className: 'sib-meta compstats__asof' }, 'All responses in the entry forms as of ' + STATS.asOf + ', including submissions still under eligibility review. Percentages are rounded. Shown as totals only, never combined, so no entrant can be identified.'));
 }
 /* ---------- dates, formatted once from COMP.dates in Singapore time ---------- */
 function compFmt(iso, opts) { return new Intl.DateTimeFormat('en-GB', Object.assign({ timeZone: COMP.tz }, opts)).format(new Date(iso)); }
@@ -1776,7 +1776,7 @@ function Impact() {
   return h(F, null, h(PageHead, { kicker: 'Impact & transparency', title: 'What we do with what we’re given', intro: 'We publish numbers only once they have been checked. This page shows what we will report and how.' }),
     h(Section, null,
       h(S.SectionHeader, { title: 'Essay competition ', emphasis: '2026' }),
-      h('div', { className: 'impactgrid' }, [[String(STATS.entries), 'Young writers entered', 'SIB × YSP International Youth Essay Competition 2026'], [String(STATS.countries), 'Countries', 'From Rwanda, India and Indonesia to Haiti, New Zealand and Timor-Leste'], ['5', 'Continents', 'Africa, Asia, Europe, the Americas and Oceania']].map(function (k) { return h('div', { key: k[1], className: 'impact' }, h('p', { className: 'impact__v' }, k[0]), h('p', { className: 'sib-meta' }, k[1]), h('p', null, k[2])); })),
+      h('div', { className: 'impactgrid' }, [[String(STATS.entries), 'Young writers entered', 'SIB × YSP International Youth Essay Competition 2026'], [String(STATS.countries), 'Countries', 'The most entries came from India, Indonesia and Rwanda'], ['5', 'Continents', 'Africa, Asia, Europe, the Americas and Oceania']].map(function (k) { return h('div', { key: k[1], className: 'impact' }, h('p', { className: 'impact__v' }, k[0]), h('p', { className: 'sib-meta' }, k[1]), h('p', null, k[2])); })),
       h('p', { className: 'sib-meta' }, 'Counted from entry forms as of ' + STATS.asOf + ', with invalid entries removed. Full breakdown on the competition page.'),
       h(S.Notice, { tone: 'info', title: 'More figures coming soon.' }, h('p', null, 'SIB° will not publish reach or impact numbers before they are verified. The first full report will follow the founding Ambassador cohort, which ends on 23 February 2027.')),
       h('div', { className: 'impactgrid' }, will.map(function (k) { return h('div', { key: k[0], className: 'impact' }, h('p', { className: 'impact__v' }, h('span', { className: 'soon__tag' }, 'Coming soon')), h('p', { className: 'sib-meta' }, k[0]), h('p', { className: 'impact__how' }, k[1])); })),

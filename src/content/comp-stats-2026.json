@@ -126,14 +126,19 @@
  ],
  "fields": [
   {
-   "label": "Development & social sciences",
+   "label": "Policy, development & social sciences",
+   "count": 8,
+   "pct": 20
+  },
+  {
+   "label": "Business, economics & management",
    "count": 7,
    "pct": 17
   },
   {
-   "label": "Economics, business & management",
-   "count": 6,
-   "pct": 15
+   "label": "Health & psychology",
+   "count": 5,
+   "pct": 12
   },
   {
    "label": "Education & languages",
@@ -141,126 +146,94 @@
    "pct": 12
   },
   {
-   "label": "Politics, law & policy",
-   "count": 5,
-   "pct": 12
-  },
-  {
-   "label": "Health & medicine",
+   "label": "Science, engineering & computing",
    "count": 4,
    "pct": 10
   },
   {
-   "label": "Science, engineering & computing",
-   "count": 3,
-   "pct": 8
-  },
-  {
-   "label": "Environment & agriculture",
+   "label": "Agriculture, environment & natural resources",
    "count": 3,
    "pct": 7
   },
   {
-   "label": "Secondary school",
-   "count": 3,
-   "pct": 7
+   "label": "Law",
+   "count": 2,
+   "pct": 5
   },
   {
-   "label": "Not specified",
-   "count": 5,
-   "pct": 12
+   "label": "Student, discipline unspecified",
+   "count": 6,
+   "pct": 15
+  },
+  {
+   "label": "Field not stated",
+   "count": 1,
+   "pct": 2
   }
  ],
  "topics": [
   {
    "k": "care",
-   "label": "Nurse and care-worker migration",
+   "label": "Care-worker migration",
    "prompt": 1,
    "n": 8,
-   "x": 0.2873,
-   "y": -0.2579,
-   "r": 0.3536
-  },
-  {
-   "k": "climate",
-   "label": "Climate talks: visas, funding and voice",
-   "prompt": 6,
-   "n": 8,
-   "x": -0.4198,
-   "y": -0.2579,
-   "r": 0.3536
+   "x": 0.1875,
+   "y": -0.2808,
+   "r": 0.3369
   },
   {
    "k": "minerals",
-   "label": "Critical minerals and Indigenous consent",
+   "label": "Critical minerals & consent",
    "prompt": 2,
-   "n": 7,
-   "x": -0.0662,
-   "y": 0.328,
-   "r": 0.3307
+   "n": 8,
+   "x": -0.4864,
+   "y": -0.2808,
+   "r": 0.3369
   },
   {
-   "k": "pacific",
-   "label": "Pacific climate mobility and the right to remain",
-   "prompt": 3,
-   "n": 4,
-   "x": -0.0662,
-   "y": -0.7471,
-   "r": 0.25
-  },
-  {
-   "k": "waste",
-   "label": "Shipping and waste exports",
-   "prompt": 4,
-   "n": 4,
-   "x": 0.5139,
-   "y": 0.3015,
-   "r": 0.25
+   "k": "climate",
+   "label": "Access to climate talks",
+   "prompt": 6,
+   "n": 8,
+   "x": -0.1495,
+   "y": 0.3028,
+   "r": 0.3369
   },
   {
    "k": "ai",
-   "label": "AI’s hidden labour and accountability",
+   "label": "AI & digital rights",
    "prompt": 5,
-   "n": 4,
-   "x": -0.6464,
-   "y": 0.3015,
-   "r": 0.25
+   "n": 5,
+   "x": 0.4524,
+   "y": 0.2612,
+   "r": 0.2664
   },
   {
-   "k": "sovereign",
-   "label": "Green supply chains and sovereignty",
-   "prompt": 2,
-   "n": 2,
-   "x": 0.3052,
-   "y": 0.6738,
-   "r": 0.1768
+   "k": "displace",
+   "label": "Climate displacement",
+   "prompt": 3,
+   "n": 4,
+   "x": -0.7216,
+   "y": 0.2441,
+   "r": 0.2382
+  },
+  {
+   "k": "waste",
+   "label": "Waste across borders",
+   "prompt": 4,
+   "n": 4,
+   "x": -0.1495,
+   "y": -0.747,
+   "r": 0.2382
   },
   {
    "k": "other",
-   "label": "Outside the six prompts",
+   "label": "Other topics",
    "prompt": 0,
-   "n": 2,
-   "x": -0.4377,
-   "y": 0.6738,
-   "r": 0.1768
-  },
-  {
-   "k": "heat",
-   "label": "Heat, dust and daily-wage workers",
-   "prompt": 6,
-   "n": 1,
-   "x": -0.1534,
-   "y": 0.7753,
-   "r": 0.125
-  },
-  {
-   "k": "lang",
-   "label": "Endangered languages",
-   "prompt": 0,
-   "n": 1,
-   "x": 0.0773,
-   "y": 0.8716,
-   "r": 0.125
+   "n": 4,
+   "x": 0.7472,
+   "y": -0.1484,
+   "r": 0.2382
   }
  ],
  "ai": [
@@ -341,5 +314,51 @@
   "India",
   "Indonesia",
   "Iraq"
- ]
+ ],
+ "countriesTable": [
+  {
+   "label": "India",
+   "count": 5,
+   "pct": 12
+  },
+  {
+   "label": "Indonesia",
+   "count": 5,
+   "pct": 12
+  },
+  {
+   "label": "Rwanda",
+   "count": 5,
+   "pct": 12
+  },
+  {
+   "label": "Iraq",
+   "count": 3,
+   "pct": 7
+  },
+  {
+   "label": "Bangladesh",
+   "count": 2,
+   "pct": 5
+  },
+  {
+   "label": "Pakistan",
+   "count": 2,
+   "pct": 5
+  },
+  {
+   "label": "18 other countries, one entry each",
+   "count": 18,
+   "pct": 44
+  },
+  {
+   "label": "Residence unclear",
+   "count": 1,
+   "pct": 3
+  }
+ ],
+ "age": {
+  "confirmed": 38,
+  "pct": 93
+ }
 }
