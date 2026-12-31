@@ -1715,7 +1715,10 @@ function Impact() {
   var will = [['Readers reached', 'Across the website, Substack and social media'], ['Young contributors published', 'Writers, artists and researchers'], ['Ambassadors and chapters', 'With their current status'], ['Events held', 'Online and in person']];
   return h(F, null, h(PageHead, { kicker: 'Impact & transparency', title: 'What we do with what we’re given', intro: 'We publish numbers only once they have been checked. This page shows what we will report and how.' }),
     h(Section, null,
-      h(S.Notice, { tone: 'info', title: 'First figures coming soon.' }, h('p', null, 'SIB° will not publish reach or impact numbers before they are verified. The first report will follow the founding Ambassador cohort, which ends on 23 February 2027.')),
+      h(S.SectionHeader, { title: 'Essay competition ', emphasis: '2026' }),
+      h('div', { className: 'impactgrid' }, [['39', 'Young writers entered', 'SIB × YSP International Youth Essay Competition 2026'], ['24', 'Countries', 'From Rwanda, India and Indonesia to Haiti, New Zealand and Timor-Leste'], ['5', 'Continents', 'Africa, Asia, Europe, the Americas and Oceania']].map(function (k) { return h('div', { key: k[1], className: 'impact' }, h('p', { className: 'impact__v' }, k[0]), h('p', { className: 'sib-meta' }, k[1]), h('p', null, k[2])); })),
+      h('p', { className: 'sib-meta' }, 'Counted from entry forms on 31 December 2026, with duplicates and invalid entries removed.'),
+      h(S.Notice, { tone: 'info', title: 'More figures coming soon.' }, h('p', null, 'SIB° will not publish reach or impact numbers before they are verified. The first full report will follow the founding Ambassador cohort, which ends on 23 February 2027.')),
       h('div', { className: 'impactgrid' }, will.map(function (k) { return h('div', { key: k[0], className: 'impact' }, h('p', { className: 'impact__v' }, h('span', { className: 'soon__tag' }, 'Coming soon')), h('p', { className: 'sib-meta' }, k[0]), h('p', { className: 'impact__how' }, k[1])); })),
       h('h2', { className: 'subhead' }, 'Funding'),
       h('p', null, 'All SIB° roles are volunteer. Any funding SIB° receives will be listed here with its source, and funders will have no say over what we publish.')));
@@ -1724,7 +1727,7 @@ function Impact() {
 var PARTNERS = [
   { id: 'ysp', name: 'Youth for Sustainable Policy', kind: 'Programme partner', logo: null,
     about: 'Youth for Sustainable Policy connects young people with sustainability and policy discussions.',
-    together: 'Co-organiser of the SIB × YSP International Youth Essay Competition 2026, Across Borders, Unequal Futures.' },
+    together: 'Co-organiser of the SIB × YSP International Youth Essay Competition 2026, Across Borders, Unequal Futures, which drew 39 young writers from 24 countries.' },
   { id: 'brainink', name: 'BrainInk Magazine', kind: 'Publication partner', logo: '/img/partners/brainink.png', about: '', together: '' }
 ];
 function PartnerCard(p) {
