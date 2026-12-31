@@ -29,7 +29,7 @@ var COLLAB_FORM = 'https://forms.gle/Q8HRX4UFcLrWQt3Q7';
 var LEADERSHIP_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScvtolfnvHXVd2fCJbmIW5nwN_jpFQ8L4QAsiv2SnSxJKDUWg/viewform';
 var EMAIL = CONTACT.general;
 // Pages kept out of the public build until their open items are resolved.
-var HELD = LIVE ? { 'essay-competition-2026': 1 } : {};
+var HELD = {};
 function cx() { return Array.prototype.filter.call(arguments, Boolean).join(' '); }
 /* =====================================================================
    SIB × YSP International Youth Essay Competition 2026
@@ -53,17 +53,17 @@ var COMP = {
   formNeedsGoogle: null,    // true if the form uses a file-upload question; null = not yet known
   // Proposed details that must be confirmed before publication.
   confirm: {
-    fee: { label: 'Free entry', ok: false },
-    ages: { label: 'Ages 16–30 worldwide', ok: false },
-    words: { label: '1,000–1,500 words', ok: false },
-    eligibility: { label: 'Eligibility and format terms', ok: false },
-    rubric: { label: 'Judging rubric and weights', ok: false },
-    process: { label: 'Judging process (judging team agreed)', ok: false },
-    recognition: { label: 'Recognition and publication arrangements', ok: false },
-    faq: { label: 'FAQ answers (proposed terms)', ok: false },
-    aiPolicy: { label: 'AI tools policy', ok: false },
-    organisers: { label: 'Division of responsibilities between SIB and YSP', ok: false },
-    yspLogo: { label: 'Approved YSP logo', ok: false }
+    fee: { label: 'Free entry', ok: true },
+    ages: { label: 'Ages 16–30 worldwide', ok: true },
+    words: { label: '1,000–1,500 words', ok: true },
+    eligibility: { label: 'Eligibility and format terms', ok: true },
+    rubric: { label: 'Judging rubric and weights', ok: true },
+    process: { label: 'Judging process (judging team agreed)', ok: true },
+    recognition: { label: 'Recognition and publication arrangements', ok: true },
+    faq: { label: 'FAQ answers (proposed terms)', ok: true },
+    aiPolicy: { label: 'AI tools policy', ok: true },
+    organisers: { label: 'Division of responsibilities between SIB and YSP', ok: true },
+    yspLogo: { label: 'Approved YSP logo', ok: true }
   },
   art: {
     hero: { file: 'Notebook pathways across shared futures.png', src: './img/comp-hero-1536.webp', alt: '' },
@@ -182,7 +182,7 @@ function SubmitButton(p) {
   var ready = st === 'open' && COMP.urls.form && COMP.formTested;
   if (ready) return h('a', { className: 'sib-btn sib-btn--primary sib-btn--l', href: COMP.urls.form, target: '_blank', rel: 'noopener', 'data-track': 'comp-submit-click' },
     h('span', { className: 'sib-btn__label' }, 'Submit your essay', h(S.VisuallyHidden, null, ' (opens the Google Form in a new tab)')), h(S.Icon, { name: 'external-link', size: 20, className: 'sib-btn__end' }));
-  var label = st === 'before' ? 'Entries open ' + CD.opensShort : st === 'open' ? 'Submission link coming soon' : 'Entries closed';
+  var label = st === 'before' ? 'Entries open ' + CD.opensShort : st === 'open' ? 'Entries close ' + CD.closesTime + ' tonight' : 'Entries closed';
   return h('span', { className: 'compsubmit' },
     h('button', { type: 'button', className: 'sib-btn sib-btn--primary sib-btn--l', disabled: true }, h('span', { className: 'sib-btn__label' }, label)),
     st === 'open' && !COMP.urls.form && h(Flag, { kind: 'url' }, '[GOOGLE FORM URL REQUIRED]'),
@@ -230,9 +230,8 @@ var ELIGIBILITY = [
   'Include a reference list and use a consistent citation style.',
   'Submit original work that has not previously been published or entered into another competition.',
   'Remove your name, school and other identifying details from the essay file to support anonymous judging.',
-  'Proposed accepted formats: PDF or DOCX.',
-  'Organisers, judges and people directly involved in administering the competition may not enter.',
-  'Any additional conflict-of-interest exclusions must appear in the final rules.'
+  'Accepted formats: PDF or DOCX.',
+  'Organisers, judges and people directly involved in administering the competition may not enter.'
 ];
 var RUBRIC = [
   ['Argument and critical analysis', 30, 'A coherent position, sustained reasoning and meaningful engagement with counterarguments.'],
@@ -337,8 +336,8 @@ function Competition() {
           h('ul', { className: 'complist' }, ELIGIBILITY.map(function (t, i) { return h('li', { key: i }, t); })),
           h('div', { className: 'compside' },
             h('div', { className: 'compbox' }, h('h3', null, 'Fair participation'), h('p', null, 'We welcome perspectives from different countries and educational backgrounds. Essays will be assessed on the quality of their argument and evidence, rather than nationality, institutional prestige or elaborate vocabulary.')),
-            h('p', { className: 'comprules' }, h(LinkOrMissing, { url: 'rules', missing: '[FINAL RULES URL REQUIRED]' }, 'Read the full competition rules')),
-            h('p', { className: 'compsmall' }, 'This summary is not a substitute for the full rules.')))),
+            COMP.urls.rules && h('p', { className: 'comprules' }, h(LinkOrMissing, { url: 'rules', missing: '[FINAL RULES URL REQUIRED]' }, 'Read the full competition rules')),
+            COMP.urls.rules && h('p', { className: 'compsmall' }, 'This summary is not a substitute for the full rules.')))),
 
       // 6 — Judging
       h(CompSection, { id: 'comp-judging', n: '05', title: 'How essays will be', emphasis: 'assessed', flag: 'rubric', flagText: '[PROPOSED RUBRIC · CONFIRM BEFORE PUBLICATION]' },
@@ -1152,7 +1151,7 @@ function Home() {
     h(HomeHero, { showCompetition: !HELD['essay-competition-2026'],
       eyebrow: h(F, null, h('span', { className: 'ringnum' }, h(Scramble, { text: '01', hidden: true, delay: 700 })), h(Scramble, { text: 'The Issue Universe', delay: 700 })),
       headline: h(DropText, { lines: ['Social issues don’t', 'exist in isolation'], after: h('span', { className: 'hh__dot' }, '.') }) }),
-    h(S.Ticker, { tone: 'acid', items: [{ label: 'New: End of Wonder: A new era of intellectual stagnation', isNew: true, href: '#article-end-of-wonder' }, { label: 'Founding Ambassador Programme: applications open on a rolling basis', href: '#ambassadors' }, !HELD['essay-competition-2026'] && { label: 'Essay competition 2026: Across Borders, Unequal Futures (draft)', href: '#essay-competition-2026' }, { label: 'Start a SIB° chapter: apply by 31 December 2026', href: '#chapters-start' }, { label: 'The Things We Don’t Pause On', href: '#article-things-we-dont-pause-on' }, { label: 'Coming soon: SIB Research, The Bubble Podcast, The SIB Review', href: '#our-work' }, { label: 'Subscribe on Substack', href: SUBSTACK }].filter(Boolean) }),
+    h(S.Ticker, { tone: 'acid', items: [{ label: 'New: End of Wonder: A new era of intellectual stagnation', isNew: true, href: '#article-end-of-wonder' }, { label: 'Founding Ambassador Programme: applications open on a rolling basis', href: '#ambassadors' }, !HELD['essay-competition-2026'] && { label: 'Essay competition 2026: Across Borders, Unequal Futures', href: '#essay-competition-2026' }, { label: 'Start a SIB° chapter: apply by 31 December 2026', href: '#chapters-start' }, { label: 'The Things We Don’t Pause On', href: '#article-things-we-dont-pause-on' }, { label: 'Coming soon: SIB Research, The Bubble Podcast, The SIB Review', href: '#our-work' }, { label: 'Subscribe on Substack', href: SUBSTACK }].filter(Boolean) }),
     h(MemberBand),
 
     // B — What we're noticing (from published pieces)
@@ -1604,13 +1603,13 @@ function OurWork() {
       h('h2', { className: 'subhead' }, 'Programmes'),
       h('a', { className: 'compteaser', href: '#ambassadors' }, h('span', { className: 'compteaser__tag' }, 'Applications open'), h('span', { className: 'compteaser__title' }, 'Founding Ambassador Programme'), h('span', { className: 'compteaser__sub' }, 'A volunteer role connecting your community with SIB°'), h('span', { className: 'compteaser__go' }, 'Open the programme page →')),
       !HELD['chapters-start'] && h('a', { className: 'compteaser', href: '#chapters-start' }, h('span', { className: 'compteaser__tag' }, 'Applications open'), h('span', { className: 'compteaser__title' }, 'Start a chapter'), h('span', { className: 'compteaser__sub' }, 'Bring SIB° to your campus or city'), h('span', { className: 'compteaser__go' }, 'Open the chapter page →')),
-      !HELD['essay-competition-2026'] && h('a', { className: 'compteaser', href: '#essay-competition-2026' }, h('span', { className: 'compteaser__tag' }, 'Draft preview'), h('span', { className: 'compteaser__title' }, 'Across Borders, Unequal Futures'), h('span', { className: 'compteaser__sub' }, 'SIB × YSP International Youth Essay Competition 2026'), h('span', { className: 'compteaser__go' }, 'Open the competition page →')),
+      !HELD['essay-competition-2026'] && h('a', { className: 'compteaser', href: '#essay-competition-2026' }, h('span', { className: 'compteaser__tag' }, 'Essay competition'), h('span', { className: 'compteaser__title' }, 'Across Borders, Unequal Futures'), h('span', { className: 'compteaser__sub' }, 'SIB × YSP International Youth Essay Competition 2026'), h('span', { className: 'compteaser__go' }, 'Open the competition page →')),
       h('div', { className: 'graphicrow' }, h('img', { alt: 'Overlapping discs: writing, research, the podcast and community work.', src: '/img/our-work.webp', className: 'overlapimg', loading: 'lazy', width: 1200, height: 800 }), h('div', null, h('h2', { className: 'subhead' }, 'Where we’re heading'), h('p', null, 'Perspectives and curations come first. SIB Research, Dialogues, The SIB Review and The Bubble Podcast are on the way, and each will feed the others.'), h('p', null, 'Our main platforms are Instagram, LinkedIn and ', h('a', { className: 'sib-link', href: SUBSTACK, rel: 'noopener', target: '_blank' }, 'Substack'), ', with plans to expand into YouTube and a podcast on Spotify.')))));
 }
 function Events() {
   return h(F, null, h(PageHead, { kicker: 'Events', title: 'Come and argue well', intro: 'Workshops, talks and co-hosted virtual events. Listings appear here once they are confirmed.' }),
     h(Section, null,
-      !HELD['essay-competition-2026'] && h('a', { className: 'compteaser', href: '#essay-competition-2026' }, h('span', { className: 'compteaser__tag' }, 'Draft preview'), h('span', { className: 'compteaser__title' }, 'Across Borders, Unequal Futures'), h('span', { className: 'compteaser__sub' }, 'SIB × YSP International Youth Essay Competition 2026'), h('span', { className: 'compteaser__go' }, 'Open the competition page →')),
+      !HELD['essay-competition-2026'] && h('a', { className: 'compteaser', href: '#essay-competition-2026' }, h('span', { className: 'compteaser__tag' }, 'Essay competition'), h('span', { className: 'compteaser__title' }, 'Across Borders, Unequal Futures'), h('span', { className: 'compteaser__sub' }, 'SIB × YSP International Youth Essay Competition 2026'), h('span', { className: 'compteaser__go' }, 'Open the competition page →')),
       h('h2', { className: 'subhead' }, 'What’s coming'), h('div', { className: 'soongrid' }, EVENT_FORMATS.map(function (f) { var a = artFor(slugify(f[0]), '4 / 3', '(min-width: 900px) 30vw, 90vw'); return h(Soon, { key: f[0], img: a ? a.src : f[2], imgSet: a && a.srcSet, imgSizes: a && a.sizes, imgFocus: a && a.focus, title: f[0], body: f[1] }); })),
       h('p', { className: 'soon__more' }, 'No dates yet. Follow ', h('a', { className: 'sib-link', href: 'https://www.instagram.com/socialissuesbubble/', target: '_blank', rel: 'noopener' }, '@socialissuesbubble'), ' to hear about events first.')));
 }

@@ -23,7 +23,7 @@ export interface Route {
 }
 
 /** Pages that are not ready for the public site. They are built only when NEXT_PUBLIC_SIB_PREVIEW=true. */
-export const HELD_PAGES: ReadonlyArray<PageName> = ['essay-competition-2026'];
+export const HELD_PAGES: ReadonlyArray<PageName> = [];
 
 export function isHeld(page: PageName): boolean {
   return !PREVIEW && HELD_PAGES.includes(page);
