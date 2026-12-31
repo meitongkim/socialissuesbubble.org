@@ -16,6 +16,7 @@ import TopicsAtlas from '../components/topics/TopicsAtlas';
 import { STATIC_PAGES } from '../lib/routes';
 import { TOPIC_DESCRIPTIONS } from '../content/topic-descriptions';
 import ART from '../content/art-manifest.json';
+import STATS from '../content/comp-stats-2026.json';
 var __exports = {};
 (function () {
 var h = createElement, S = SIB_DS, F = React.Fragment;
@@ -24,7 +25,7 @@ var useState = React.useState, useEffect = React.useEffect, useMemo = React.useM
 var LIVE = !PREVIEW;
 var SUBSTACK = SOCIAL.substack;
 // Google Forms supplied by the administrator (6 December 2026).
-var VOLUNTEER_FORM = 'https://forms.gle/2HFSyS1n6KBEWJzZ6';
+var VOLUNTEER_FORM = 'https://forms.gle/d7m1niVLUZXtDbqJA'; // 2027 volunteer recruitment form (31 December 2026)
 var COLLAB_FORM = 'https://forms.gle/Q8HRX4UFcLrWQt3Q7';
 var LEADERSHIP_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScvtolfnvHXVd2fCJbmIW5nwN_jpFQ8L4QAsiv2SnSxJKDUWg/viewform';
 var EMAIL = CONTACT.general;
@@ -77,6 +78,64 @@ var COMP = {
   }
 };
 
+
+/* ---------- The entries, in numbers (aggregate figures only; no cross-tabulation) ---------- */
+var PROMPT_TONE = { 0: ['transparent', 'var(--text)'], 1: ['#3155FF', '#F4F1EA'], 2: ['#DFFF52', '#111111'], 3: ['#C8B8FF', '#111111'], 4: ['#FF4D42', '#111111'], 5: ['#F4F1EA', '#111111'], 6: ['#111111', '#F4F1EA'] };
+function StatBars(p) {
+  var max = Math.max.apply(null, p.rows.map(function (r) { return r.pct; }));
+  return h('div', { className: 'compstats__panel' },
+    h('h3', { className: 'compstats__h' }, p.title),
+    p.note && h('p', { className: 'compstats__note' }, p.note),
+    h('ol', { className: 'comprubric compstats__bars' }, p.rows.map(function (r) {
+      return h('li', { key: r.label },
+        h('div', { className: 'comprubric__head' }, h('span', { className: 'compstats__label' }, r.label), h('span', { className: 'comprubric__w' }, r.pct + '%')),
+        h('span', { className: 'comprubric__bar', 'aria-hidden': 'true' }, h('span', { style: { width: (r.pct / max * 100) + '%' } })),
+        r.sub && h('p', null, r.sub));
+    })));
+}
+function wrapWords(text, max) {
+  var words = text.split(' '), lines = [], cur = '';
+  words.forEach(function (w) { if ((cur + ' ' + w).trim().length > max && cur) { lines.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); });
+  if (cur) lines.push(cur);
+  return lines;
+}
+function TopicBubbles() {
+  var S0 = 300, pad = 8;
+  return h('figure', { className: 'compbubbles' },
+    h('svg', { viewBox: (-S0 - pad) + ' ' + (-S0 - pad) + ' ' + (2 * S0 + 2 * pad) + ' ' + (2 * S0 + 2 * pad), role: 'img', 'aria-labelledby': 'compbubbles-t' },
+      h('title', { id: 'compbubbles-t' }, 'Bubble map of essay topics. ' + STATS.topics.map(function (t) { return t.label + ': ' + t.n; }).join('; ') + '.'),
+      STATS.topics.map(function (t, i) {
+        var cx = t.x * S0, cy = -t.y * S0, r = t.r * S0 - 3, tone = PROMPT_TONE[t.prompt];
+        var big = r > 60, lines = big ? wrapWords(t.label, r > 90 ? 16 : 13) : [];
+        var fs = r > 90 ? 15 : 12.5, lh = fs * 1.15, top = cy - (lines.length * lh) / 2 + 10;
+        return h('g', { key: t.k, className: 'compbubbles__b' },
+          h('circle', { cx: cx + 5, cy: cy + 5, r: r, fill: '#111111' }),
+          h('circle', { cx: cx, cy: cy, r: r, fill: tone[0] === 'transparent' ? 'var(--bg)' : tone[0], stroke: '#111111', strokeWidth: 3, strokeDasharray: t.prompt ? null : '6 6' }),
+          h('text', { x: cx, y: big ? top - 14 : cy + 8, textAnchor: 'middle', className: 'compbubbles__n', fill: tone[0] === 'transparent' ? 'currentColor' : tone[1] }, t.n),
+          lines.map(function (l, j) { return h('text', { key: j, x: cx, y: top + 8 + j * lh, textAnchor: 'middle', className: 'compbubbles__l', style: { fontSize: fs + 'px' }, fill: tone[0] === 'transparent' ? 'currentColor' : tone[1] }, l); }));
+      })),
+    h('figcaption', null,
+      h('ul', { className: 'compbubbles__key' }, STATS.topics.map(function (t) {
+        var tone = PROMPT_TONE[t.prompt];
+        return h('li', { key: t.k }, h('span', { className: 'compbubbles__dot', style: { background: tone[0] === 'transparent' ? 'transparent' : tone[0], borderStyle: t.prompt ? 'solid' : 'dashed' } }),
+          h('span', null, h('strong', null, t.label), ' · ' + t.n + (t.n === 1 ? ' essay' : ' essays') + (t.prompt ? ' · Prompt ' + String(t.prompt).padStart(2, '0') : '')));
+      })),
+      h('p', { className: 'compstats__note' }, 'Each bubble is a theme, grouped by our editors from essay titles and summaries. Bubble size shows how many essays took it on; colour shows the prompt it answers.')));
+}
+function CompStats() {
+  var big = [[String(STATS.entries), 'Essays submitted'], [String(STATS.countries), 'Countries'], [String(STATS.continents), 'Continents'], [STATS.roles.pct + '%', 'Want to stay involved with SIB° or YSP']];
+  return h('div', { className: 'compstats' },
+    h('div', { className: 'impactgrid compstats__big' }, big.map(function (b) { return h('div', { key: b[1], className: 'impact' }, h('p', { className: 'impact__v' }, b[0]), h('p', { className: 'sib-meta' }, b[1])); })),
+    h('h3', { className: 'compstats__h compstats__h--lead' }, 'What they chose to write about'),
+    h(TopicBubbles),
+    h('div', { className: 'compstats__grid' },
+      h(StatBars, { title: 'Prompts chosen', rows: STATS.prompts.map(function (p) { return { label: String(p.n).padStart(2, '0') + ' · ' + p.label, pct: p.pct }; }) }),
+      h(StatBars, { title: 'Where entrants live', note: 'Share of the ' + STATS.countryKnown + ' entries that gave a country.', rows: STATS.regions.map(function (r) { return { label: r.label, pct: r.pct, sub: r.countries.join(', ') }; }) }),
+      h(StatBars, { title: 'What entrants study or do', rows: STATS.fields.map(function (f) { return { label: f.label, pct: f.pct }; }) }),
+      h(StatBars, { title: 'How they heard about it', note: 'Entrants could choose more than one.', rows: STATS.heard.map(function (f) { return { label: f.label, pct: f.pct }; }) }),
+      h(StatBars, { title: 'Declared use of AI tools', note: 'As stated by entrants under the competition’s AI policy.', rows: STATS.ai.map(function (f) { return { label: f.label, pct: f.pct }; }) })),
+    h('p', { className: 'sib-meta compstats__asof' }, 'Figures from entry forms as of ' + STATS.asOf + '. Percentages are rounded. Shown as totals only, never combined, so no entrant can be identified.'));
+}
 /* ---------- dates, formatted once from COMP.dates in Singapore time ---------- */
 function compFmt(iso, opts) { return new Intl.DateTimeFormat('en-GB', Object.assign({ timeZone: COMP.tz }, opts)).format(new Date(iso)); }
 var CD = (function () {
@@ -384,11 +443,13 @@ function Competition() {
         state === 'results' && (COMP.urls.results ? h('p', { className: 'compresults' }, h(S.Button, { href: COMP.urls.results, iconEnd: 'arrow-right' }, 'Read the results')) : h('p', { className: 'compresults' }, h(Flag, { kind: 'url' }, '[RESULTS LINK APPEARS HERE ONCE RESULTS ARE PUBLISHED · RESULTS URL REQUIRED]')))),
 
       // 10 — FAQ
-      h(CompSection, { id: 'comp-faq', n: '09', title: 'Frequently asked', emphasis: 'questions', flag: 'faq', flagText: '[ANSWERS REFLECT PROPOSED TERMS · CONFIRM]' },
+      h(CompSection, { id: 'comp-entries', n: '09', title: 'The entries,', emphasis: 'in numbers.' }, h(CompStats)),
+
+      h(CompSection, { id: 'comp-faq', n: '10', title: 'Frequently asked', emphasis: 'questions', flag: 'faq', flagText: '[ANSWERS REFLECT PROPOSED TERMS · CONFIRM]' },
         h(S.Accordion, { items: compFaq(), level: 3, className: 'compfaq' })),
 
       // 11 — Organisers
-      h(CompSection, { id: 'comp-organisers', n: '10', title: 'Two platforms.', emphasis: 'A shared invitation.', flag: 'organisers', flagText: '[CONFIRM THE FINAL DIVISION OF RESPONSIBILITIES]' },
+      h(CompSection, { id: 'comp-organisers', n: '11', title: 'Two platforms.', emphasis: 'A shared invitation.', flag: 'organisers', flagText: '[CONFIRM THE FINAL DIVISION OF RESPONSIBILITIES]' },
         h('div', { className: 'comporgs' },
           h('article', { className: 'comporg' },
             h('div', { className: 'comporg__logo' }, h(S.Logo, { height: 40, decorative: true })),
@@ -1715,8 +1776,8 @@ function Impact() {
   return h(F, null, h(PageHead, { kicker: 'Impact & transparency', title: 'What we do with what we’re given', intro: 'We publish numbers only once they have been checked. This page shows what we will report and how.' }),
     h(Section, null,
       h(S.SectionHeader, { title: 'Essay competition ', emphasis: '2026' }),
-      h('div', { className: 'impactgrid' }, [['39', 'Young writers entered', 'SIB × YSP International Youth Essay Competition 2026'], ['24', 'Countries', 'From Rwanda, India and Indonesia to Haiti, New Zealand and Timor-Leste'], ['5', 'Continents', 'Africa, Asia, Europe, the Americas and Oceania']].map(function (k) { return h('div', { key: k[1], className: 'impact' }, h('p', { className: 'impact__v' }, k[0]), h('p', { className: 'sib-meta' }, k[1]), h('p', null, k[2])); })),
-      h('p', { className: 'sib-meta' }, 'Counted from entry forms on 31 December 2026, with duplicates and invalid entries removed.'),
+      h('div', { className: 'impactgrid' }, [[String(STATS.entries), 'Young writers entered', 'SIB × YSP International Youth Essay Competition 2026'], [String(STATS.countries), 'Countries', 'From Rwanda, India and Indonesia to Haiti, New Zealand and Timor-Leste'], ['5', 'Continents', 'Africa, Asia, Europe, the Americas and Oceania']].map(function (k) { return h('div', { key: k[1], className: 'impact' }, h('p', { className: 'impact__v' }, k[0]), h('p', { className: 'sib-meta' }, k[1]), h('p', null, k[2])); })),
+      h('p', { className: 'sib-meta' }, 'Counted from entry forms as of ' + STATS.asOf + ', with invalid entries removed. Full breakdown on the competition page.'),
       h(S.Notice, { tone: 'info', title: 'More figures coming soon.' }, h('p', null, 'SIB° will not publish reach or impact numbers before they are verified. The first full report will follow the founding Ambassador cohort, which ends on 23 February 2027.')),
       h('div', { className: 'impactgrid' }, will.map(function (k) { return h('div', { key: k[0], className: 'impact' }, h('p', { className: 'impact__v' }, h('span', { className: 'soon__tag' }, 'Coming soon')), h('p', { className: 'sib-meta' }, k[0]), h('p', { className: 'impact__how' }, k[1])); })),
       h('h2', { className: 'subhead' }, 'Funding'),
@@ -1726,7 +1787,7 @@ function Impact() {
 var PARTNERS = [
   { id: 'ysp', name: 'Youth for Sustainable Policy', kind: 'Programme partner', logo: null,
     about: 'Youth for Sustainable Policy connects young people with sustainability and policy discussions.',
-    together: 'Co-organiser of the SIB × YSP International Youth Essay Competition 2026, Across Borders, Unequal Futures, which drew 39 young writers from 24 countries.' },
+    together: 'Co-organiser of the SIB × YSP International Youth Essay Competition 2026, Across Borders, Unequal Futures, which drew ' + STATS.entries + ' essays from ' + STATS.countries + ' countries.' },
   { id: 'brainink', name: 'BrainInk Magazine', kind: 'Publication partner', logo: '/img/partners/brainink.png', about: '', together: '' }
 ];
 function PartnerCard(p) {
