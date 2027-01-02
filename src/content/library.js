@@ -4,6 +4,599 @@
  */
 /* eslint-disable */
 export const REAL_ESSAYS = {
+ "more-complicated-than-men-are-bad": {
+  "title": "Breaking News: It’s More Complicated Than “Men Are Bad.”",
+  "standfirst": "How Society, Geography, Psychology, Theology, and Language Shaped the Historical Evolution of Sexism",
+  "byline": "Mei Tong",
+  "date": "2 January 2027",
+  "iso": "2027-01-02",
+  "format": "Narrative review",
+  "sections": [
+   {
+    "id": "abstract",
+    "h": "1. Abstract",
+    "p": [
+     "Sexism has changed form across time and place. This article asks how historical institutions and everyday practices produce, transmit, and sometimes weaken gender hierarchy. It uses a comparative narrative review spanning sociology, geography, psychology, theology, and linguistics. Examples from China, Singapore, the United States, and the United Kingdom are examined alongside cases from Peru, Egypt, Indonesia, Nigeria, Ghana, India, New Zealand, Rwanda, Mexico, and elsewhere. The article argues that gender hierarchy persists when rules governing property, work, care, or leadership shape the roles people see, and when those visible patterns are treated as evidence of natural ability or social obligation. It also shows how legal reform, repeated exposure to women leaders, religious reinterpretation, and changes in language can interrupt specific parts of this process. Graphs distinguish parliamentary representation, unpaid care as a barrier to labour-force participation, and differences in median hourly pay. Together, these measures demonstrate why progress in one domain can coexist with inequality in another. The historical record is uneven, and contemporary indicators capture only selected outcomes. A single origin story would therefore obscure the variation that makes comparison valuable. Understanding sexism requires locating the rules, incentives, and interpretations that maintain it in particular settings."
+    ]
+   },
+   {
+    "id": "introduction",
+    "h": "2. Introduction",
+    "p": [
+     {
+      "h3": "2.1 Background"
+     },
+     "A parliament can approach gender parity while many households still divide unpaid care unequally. A country can reform marriage law while employers continue to screen applicants by sex. These outcomes come from different institutions, so their timing can diverge. China’s early marriage reform and much later evidence of exclusionary job advertising illustrate that divergence. Global parliamentary and labour-force data capture other parts of the same problem (Diamant, 2000; Human Rights Watch, 2018; International Labour Organization [ILO], 2024; Inter-Parliamentary Union [IPU], 2025).",
+     {
+      "h3": "2.2 Research Question"
+     },
+     "How have social institutions, geography, psychological learning, religious interpretation, and language interacted to produce and reproduce sexism, and under what conditions has this interaction changed?",
+     {
+      "h3": "2.3 Thesis Statement"
+     },
+     "Gender hierarchy becomes durable when people with authority can embed a division of labour or power in rules, when those rules make certain social roles more visible than others, and when repeated exposure makes the resulting pattern seem normal. Rules and expectations can also move in the opposite direction. A change in who can inherit, stand for office, or take paid leave can alter who occupies a role. Repeated exposure to that change can then alter some expectations, creating room for further reform (Acker, 1990; Alesina et al., 2013; Beaman et al., 2012; West & Zimmerman, 1987).",
+     {
+      "h3": "2.4 Scope and Limitations"
+     },
+     "This is a comparative narrative review. It draws on archaeological studies, historical scholarship, experiments, institutional documents, and official statistics. The cases were selected to compare mechanisms across settings and to examine evidence that complicates general claims. Country names identify the setting of a case or statistic. Findings about a village, a denomination, or a sample apply first to that setting. The paper focuses mainly on inequalities affecting women and girls because of the historical sources and the way the plotted series classify people. Those binary series leave gaps in what can be said about trans, nonbinary, and intersex people. The quantitative figures are dated snapshots and historical series, with dates and denominators stated in their notes."
+    ]
+   },
+   {
+    "id": "historical-origins-of-sexism",
+    "h": "3. Historical Origins of Sexism",
+    "p": [
+     {
+      "h3": "3.1 Prehistoric Societies"
+     },
+     "In the southern Peruvian Andes, Haas et al. (2020) reported a roughly 9,000-year-old burial of a young adult identified as female and interred with a hunting toolkit. The association challenges the assumption that big-game hunting was exclusively male in early American societies. Burial goods can also express community identity or ritual significance, so an association between a person and a toolkit does not by itself measure how regularly that person hunted or how tasks were divided across a region. Archaeology can challenge a claim of universality with a strong local case. Reconstructing the frequency of a practice requires more evidence.",
+     {
+      "h3": "3.2 Agricultural Revolution"
+     },
+     "Agriculture developed in different places over long periods, with different techniques and land arrangements. Boserup (1970) made the connection between cultivation systems and women’s work central to comparative development research. Alesina et al. (2013) found that historical plough use was associated with lower female participation in some economic and political activities and with less egalitarian attitudes about gender. They used variation in agricultural suitability and examined descendants of immigrants to investigate persistence. Crop suitability, household organisation, and state formation can share historical pathways. The study supports a specific account of cultural persistence, with causal interpretation dependent on assumptions about those pathways.",
+     {
+      "h3": "3.3 Emergence of Patriarchal Institutions"
+     },
+     "Lerner (1986) traced the institutionalisation of male authority in the ancient Near East through developments in family organisation, law, and control over women’s sexuality and reproduction. This history suggests a distinction between performing a task and controlling its product. A person can cultivate a plot or maintain a household while another person controls land transfer, contracts, or inheritance. Once such control passes across generations, unequal bargaining positions can persist even when tasks change. The Near Eastern record offers one account of how this process developed, with its own chronology and sources. A much later case shows how reform can reach households unevenly. China’s 1950 Marriage Law promoted free choice of spouse and widened avenues for divorce. Diamant (2000) documents how people in urban and rural areas used the law in disputes shaped by family pressure and by local officials’ willingness to act. Reform changed the terms on which people could make claims, while outcomes still depended on who could enforce them.",
+     {
+      "h3": "3.4 Ancient Civilizations"
+     },
+     "Ancient Egyptian evidence complicates any uniform account of women’s legal standing. Demotic records discussed by Johnson (n.d.) show women exercising property rights in parts of ancient Egypt. A Ptolemaic annuity contract from Siut, for instance, recognises the property a woman brought into marriage and stipulates how its value should be repaid after divorce. The documents record the exercise of certain legal capacities in a particular period and place. They offer limited visibility into women without assets or access to scribes. Read alongside Lerner’s account of the ancient Near East, the evidence directs attention to the specific right at issue, who could exercise it, and which practices left records (Lerner, 1986; Johnson, n.d.)."
+    ]
+   },
+   {
+    "id": "sociology",
+    "h": "4. Sociology",
+    "p": [
+     {
+      "h3": "4.1 Defining Sexism Sociologically"
+     },
+     "Sexism includes beliefs, interactions, and institutional practices that restrict opportunity or authority on the basis of sex or gender. It can be overt, as when a job advertisement explicitly prefers men. It can also operate through a rule such as requiring constant availability for promotion, which can have unequal effects when responsibility for care is already uneven. An observed disparity is a place to begin an inquiry. Establishing a mechanism requires evidence about the rule, who is subject to it, and how decisions are made (Acker, 1990; Human Rights Watch, 2018).",
+     {
+      "h3": "4.2 Conflict Theory"
+     },
+     "Conflict theory examines who controls resources and who can change the rules governing them (Conerly et al., 2021). In parts of Ghana, Goldstein and Udry (2008) found that political position and tenure security influenced the ability to leave land fallow long enough to restore fertility. People with weaker claims had reason to shorten fallow, with consequences for investment and productivity. This provides a way to analyse gendered outcomes through local authority, competing claims, and access to positions that protect rights.",
+     {
+      "h3": "4.3 Structural Functionalism"
+     },
+     "Structural functionalism asks how institutions coordinate tasks and support social continuity. Applying it to families highlights the importance of care, income, and intergenerational support. It also raises the question of whether the same functions could be provided through a different division of labour. Paid leave for fathers, public childcare, and different working hours can redistribute care among family members, employers, and government. Singapore’s policy changes provide a concrete example of an institution redesigning how households can meet an existing need (Conerly et al., 2021; Ministry of Manpower, n.d.).",
+     {
+      "h3": "4.4 Symbolic Interactionism"
+     },
+     "West and Zimmerman (1987) describe gender as something people accomplish in interaction while anticipating others’ judgments. A workplace can send a signal about whose competence is assumed by who gets introduced as the technical lead, whose idea receives credit, and who is repeatedly assigned support work. Those small decisions accumulate into experience and visibility. The pattern can then shape what newcomers expect to see in the next meeting.",
+     {
+      "h3": "4.5 Feminist Theory"
+     },
+     "Feminist sociology studies how power is organised through households, paid labour, sexuality, and public authority. Acker (1990) argued that organisations can build gender into ostensibly abstract jobs by assuming workers are available to meet demands without substantial caregiving constraints. Glick and Fiske (1996) distinguish hostile sexism from benevolent sexism. The latter can reward people for fitting idealised roles, for example by praising women’s supposed natural aptitude for care while assuming they will absorb its costs. The two forms can reinforce each other by rewarding conformity and punishing departures from it.",
+     {
+      "h3": "4.6 Intersectionality"
+     },
+     "Crenshaw’s (1989) analysis of U.S. antidiscrimination doctrine showed how treating race and sex as separate categories could obscure discrimination experienced by Black women. The principle travels as a question about how institutions classify people. In Singapore’s eldercare sector, for example, the division of intimate labour also depends on migrant status and the employment relations of live-in workers. A household that can purchase care and a migrant worker who supplies it encounter different dependencies within the same system (Yeoh et al., 2023)."
+    ]
+   },
+   {
+    "id": "geography",
+    "h": "5. Geography",
+    "p": [
+     {
+      "h3": "5.1 Environmental Influences"
+     },
+     "Ecology affects which crops, tools, and settlement arrangements are feasible. Institutions determine how people turn those possibilities into rules about work and ownership. Historically plough-intensive cultivation could favour particular arrangements of field labour, while access to oxen, technology, or reciprocal labour could alter the demands faced by individual households. The link between agricultural history and gender attitudes is therefore best understood through the intervening institutions (Alesina et al., 2013; Boserup, 1970).",
+     {
+      "h3": "5.2 Settlement Patterns"
+     },
+     "Kinship structures affect where resources and support are located. Among the Minangkabau of West Sumatra, Indonesia, Blackwood (2000) described how matrilineal kinship could give women influence over lineage houses and land while men held certain named leadership positions. In Ghana, the land study discussed in Section 4.2 found that the security of an individual claim mattered for productive decisions (Goldstein & Udry, 2008). Together, the cases show why descent, day-to-day control, political office, and the right to transfer an asset deserve separate questions.",
+     {
+      "h3": "5.3 Colonialism and Global Diffusion"
+     },
+     "In her study of Òyó-Yorùbá society in what is now Nigeria, Oyěwùmí (1997) argues that seniority mattered in ways British colonial administration and English-language categories could obscure. Her account challenges the assumption that European understandings of gender can simply be applied to all societies. It also opens an empirical question about variation within Yorùbá communities and across periods. New Zealand’s 1893 suffrage reform, which included Māori women, illustrates a different colonial setting. A milestone in national voting rights supplies evidence about the franchise, while questions about Indigenous political power require attention to institutions beyond that law (Manatū Taonga Ministry for Culture and Heritage, n.d.).",
+     {
+      "h3": "5.4 Urbanisation and Industrialisation"
+     },
+     "Cities and wage work can widen access to schooling, employment, and political networks. They can also make work conditional on schedules or commutes that are difficult to reconcile with care. In the United States, Goldin (2014) argued that some high-paying occupations reward long hours or particular hours disproportionately, making flexibility expensive. In Singapore, the purchase of household and eldercare services can enable one person to enter paid work while moving some care to a worker whose ability to negotiate depends on the terms of migrant employment (Yeoh et al., 2023). Figure C3 shows how much the reported importance of care as a barrier varies around the world.",
+     "In Singapore, the path to the Women’s Charter shows how organising can change the formal rules of family life. The Singapore Council of Women brought together activists from different communities and pushed parties to address marriage and divorce law. The 1961 Charter was a milestone for civil marriage. Its scope also illustrates why researchers should distinguish the legal regimes that apply to different households within the same city (Chew, 2018)."
+    ]
+   },
+   {
+    "id": "psychology",
+    "h": "6. Psychology",
+    "p": [
+     {
+      "h3": "6.1 Gender Socialisation"
+     },
+     "Families, peers, schools, media, and workplaces communicate which forms of behaviour are expected and rewarded. A child can learn who is expected to lead from who regularly leads in the settings they see. The message can be strengthened when adults praise different behaviours in different children. Over time, those experiences can influence aspirations and self-evaluation. People also respond to competing models, which makes socialisation a continuing process (Bem, 1981; Bussey & Bandura, 1999).",
+     {
+      "h3": "6.2 Social Learning Theory"
+     },
+     "Social cognitive theory connects learning to observation, feedback, and beliefs about what a person can do (Bussey & Bandura, 1999). In West Bengal, India, village council leadership positions were reserved for women in randomly selected councils. Beaman et al. (2012) found that repeated exposure to women leaders narrowed the gap in aspirations reported for adolescent girls and boys and eliminated the measured gender gap in adolescent educational attainment in the study villages after two election cycles. The researchers found no corresponding change in young women’s labour-market opportunities during the period they studied. A change in role models can affect beliefs and education before the local economy offers different jobs.",
+     {
+      "h3": "6.3 Gender Schema Theory"
+     },
+     "A schema is a mental framework for organising information. Bem (1981) proposed that people learn to use gender as one such framework. A reader who routinely sees women described as carers and men as experts can more readily remember new examples that fit those categories. An institution can supply different cues by showing who actually performs the work, including people whose roles are otherwise less visible. Language experiments offer a narrower way to test how a cue changes interpretation in the moment (Gygax et al., 2008).",
+     {
+      "h3": "6.4 Implicit Bias"
+     },
+     "Implicit measures assess associations indirectly, often through the speed with which participants make classifications (Greenwald & Lai, 2020). Their interpretation depends on the task and its context. In a meta-analysis, Forscher et al. (2019) found that procedures could change implicit measures, while changes in behaviour were generally small or difficult to establish. An employer evaluating a change in selection procedures would therefore learn more by tracking actual shortlists, offers, and promotion outcomes alongside any attitude measures.",
+     {
+      "h3": "6.5 Cognitive Biases and Stereotypes"
+     },
+     "Role congruity theory predicts prejudice when expectations for a leadership role conflict with expectations for women. Evaluators can judge women less suitable before they lead and evaluate some of the same leadership behaviour less favourably when performed by a woman (Eagly & Karau, 2002). This mechanism can be tested by holding behaviour or qualifications constant and varying perceived gender. It also makes a prediction about variation. When institutions define leadership in different ways or people see effective leaders from a wider range of backgrounds, the perceived conflict can shift."
+    ]
+   },
+   {
+    "id": "theology",
+    "h": "7. Theology",
+    "p": [
+     {
+      "h3": "7.1 Religion as a Social Institution"
+     },
+     "Religious communities organise authority, teaching, ritual, charity, and sometimes services to families. A useful comparison asks who attends, who performs unpaid or paid work, who interprets texts, and who holds office. Pew Research Center (2016) found that gender patterns in worship attendance varied across religions and settings. For example, women tended to report more frequent attendance among Christians, while men generally reported higher weekly attendance among Muslims in the countries surveyed. Attendance reflects local practice and religious obligations, and it measures a different dimension from access to ordained leadership.",
+     {
+      "h3": "7.2 Historical Interpretations of Sacred Texts"
+     },
+     "Sacred texts reach readers through translation, commentary, jurisprudence, liturgy, and teaching. Wadud (1999) develops a Qur’anic interpretation attentive to textual context and the relationship between individual passages and the work as a whole. Her approach asks which claims follow from the text and which depend on inherited interpretation. In Christian scholarship, Schüssler Fiorenza (1983) reads early sources with attention to women’s participation and to the way historical accounts can make that participation less visible.",
+     {
+      "h3": "7.3 Religious Leadership and Gender"
+     },
+     "Two Christian institutions show how governance affects access to offices. In 1994, Pope John Paul II stated that the Roman Catholic Church had no authority to ordain women to the priesthood (John Paul II, 1994). In November 2014, legislation enabling women to become bishops became law in the Church of England (Church of England, 2014). The offices and systems of authority differ. The comparison shows how institutional procedures determine who can revise eligibility and how the change is formalised.",
+     {
+      "h3": "7.4 Feminist Theology"
+     },
+     "Feminist theology examines how inherited interpretations affect who can speak with authority and how a tradition’s resources might support a different reading. Wadud’s textual approach and Schüssler Fiorenza’s historical reconstruction use different methods. They share an interest in making interpretive choices visible. Evaluating their arguments requires attention to the sources they use and the communities in which their readings circulate (Schüssler Fiorenza, 1983; Wadud, 1999).",
+     {
+      "h3": "7.5 Contemporary Perspectives"
+     },
+     "Morocco’s 2004 family-law reform illustrates how religious interpretation, political authority, and civic advocacy can meet in state law. The reform revised rules governing marriage and divorce within Morocco’s family code. The legal change provides a starting point for examining implementation, including access to courts and room for judicial discretion. Comparisons of religious influence should identify the country, legal institution, and disputed rule, since the same religious tradition can operate through different institutions (VanderMeulen, 2024)."
+    ]
+   },
+   {
+    "id": "linguistics",
+    "h": "8. Linguistics",
+    "p": [
+     {
+      "h3": "8.1 Language and Social Reality"
+     },
+     "Language can reflect an existing distribution of roles and guide readers’ expectations about who belongs in them. A job title, pronoun, or form of address can make gender more or less salient. Evidence is strongest when a study compares how people interpret different wording under similar conditions. Changes in comprehension, self-perception, and hiring outcomes are separate questions requiring different evidence (Gygax et al., 2008; Sczesny et al., 2016).",
+     {
+      "h3": "8.2 Gendered Vocabulary"
+     },
+     "Terms such as “chairman” and “fireman” mark a role as masculine, while “chair” and “firefighter” identify the function without requiring that mark. When a role is routinely labelled without a gender marker for men but described with a modifier for women, the asymmetry can imply who is expected to occupy it. A person’s chosen title and the conventions of the local language matter in deciding how to describe them (Sczesny et al., 2016; United Nations, n.d.).",
+     {
+      "h3": "8.3 Generic Masculine Language"
+     },
+     "Gygax et al. (2008) gave readers role nouns and measured how they processed sentences that linked those roles to men or women. In French and German, masculine plural role nouns intended generically prompted male-biased readings in the experiment. English readers relied more on occupational stereotypes because the corresponding role nouns lacked the same masculine marking. The finding concerns interpretation in the tested conditions. It gives a reason to check whether a message meant to include everyone is understood that way.",
+     {
+      "h3": "8.4 Semantic Derogation"
+     },
+     "Semantic derogation is a shift toward a more devalued or stigmatised meaning. Schulz (1975) documented patterns in the history of some English terms applied to women. A term such as “mistress” can still mean a woman who has authority in particular expressions, yet it also acquired a familiar meaning tied to a sexual relationship. Historical comparisons need to account for the coexistence of meanings and for changes in who uses a word, in what setting, and about whom.",
+     {
+      "h3": "8.5 Inclusive Language"
+     },
+     "The United Nations’ guidance recommends selecting forms that fit the language and making gender visible where it is relevant. Options in English include a role noun, a plural construction, or singular “they,” depending on the sentence. Gender-fair wording has evidence for some effects on interpretation and perceived role fit. Evaluations of a hiring campaign can also test actual applicant behaviour and track who moves through each stage (Sczesny et al., 2016; United Nations, n.d.).",
+     {
+      "h3": "8.6 Cross-Linguistic Comparisons"
+     },
+     "French and German often mark gender in role nouns, while English draws more heavily on pronouns, particular nouns, and occupational stereotypes. In Mandarin, the modern written forms 他 and 她 can distinguish gender, while both are pronounced tā. That contrast concerns one feature of third-person reference. Speakers can still convey gender through names, titles, and context, and the gender-marked written form emerged in the early twentieth century. These distinctions make individual forms and settings better units of analysis than rankings of entire languages (Chiang & Yang, 2020; Gygax et al., 2008)."
+    ]
+   },
+   {
+    "id": "interdisciplinary-synthesis",
+    "h": "9. Interdisciplinary Synthesis",
+    "p": [
+     {
+      "h3": "9.1 How the Five Disciplines Interact"
+     },
+     "Consider an employer who assumes a good manager will be available at short notice. Sociology asks who set this promotion criterion and whose circumstances it rewards. Geography asks how transport and access to care affect who can meet it. Psychology asks how evaluators infer dedication from availability. Theology can help explain the influence of religious teachings on family duties in a setting where those teachings matter. Linguistics asks what the firm’s wording communicates about a typical manager. Each discipline identifies something measurable, including schedules, commuting conditions, evaluation decisions, local teachings, or recruitment language (Acker, 1990; Goldin, 2014; Sczesny et al., 2016).",
+     {
+      "h3": "9.2 Feedback Loops that Sustain Sexism"
+     },
+     "Figure C5 shows one way unequal care and leadership can reinforce each other. When care falls unevenly, fewer carers may meet an organisation’s expectations for urgent availability. Leadership then becomes less diverse. The people who do get promoted are the most visible examples of whom the organisation rewards, which can make the original requirement feel justified and sustain the expectation that someone else at home will take on care. The Indian village-council study shows how changing who holds office can interrupt part of an analogous loop. The effects on aspirations and education demonstrate the importance of repeated exposure, while job opportunities remain a separate outcome (Acker, 1990; Beaman et al., 2012; Goldin, 2014).",
+     {
+      "h3": "9.3 Contemporary Implications"
+     },
+     "The country cases identify different places to look for change. In China, job-advertisement evidence points to recruitment criteria and enforcement. The revised women’s rights law includes explicit employment provisions, allowing researchers to ask whether job ads, complaints, and remedies change after implementation (Human Rights Watch, 2018; Ministry of Justice of the People’s Republic of China, 2023). In Singapore, the 2022 white paper sets out 25 action plans, and eligible fathers of children born from April 2025 are entitled to four weeks of government-paid paternity leave. Actual uptake and the distribution of care are outcomes to measure (Ministry of Manpower, n.d.; Ministry of Social and Family Development, 2022).",
+     "The history of the franchise illustrates different routes to formal political equality. Britain’s 1918 legislation enfranchised some women under age and qualification rules, and the Equal Franchise Act established equal voting terms in 1928. In the United States, the 19th Amendment barred sex-based denial of voting rights in 1920. Other discriminatory barriers persisted, particularly for Black citizens, and federal enforcement changed with the Voting Rights Act of 1965 (National Archives, n.d.-a, n.d.-b; UK Parliament, n.d.).",
+     "In the United States, Goldin’s work points to how employers price flexibility, while in the United Kingdom the official pay series makes it possible to compare full-time, part-time, and all employee jobs. The April 2026 all-employee pay gap was 12.3%, with a 6.8% full-time gap and a −2.1% part-time gap (Figure C4). Those measures use different groups of jobs, so changes in the mix of jobs and hours matter to interpretation (Goldin, 2014; Office for National Statistics [ONS], 2026). Rwanda and Mexico, meanwhile, both reached at least 50% women in the lower house in the IPU’s 2026 snapshot (Figure C2). Globally, women’s share of seats in all chambers rose from 11.3% in 1995 to 27.2% in 2025 (Figure C1) and reached 27.5% in January 2026. The share of seats is evidence of descriptive representation. Authority inside a chamber, policy priorities, and the experiences of constituents require additional evidence (IPU, 2025, 2026; IPU & UN Women, 2026)."
+    ]
+   },
+   {
+    "id": "counterarguments",
+    "h": "10. Counterarguments",
+    "p": [
+     {
+      "h3": "10.1 Alternative Explanations"
+     },
+     "One alternative emphasises pregnancy, lactation, and average physical differences as influences on how tasks were allocated historically. These constraints make some divisions of labour plausible in particular settings. Their ability to explain inheritance, voting, or eligibility for office depends on an additional argument about how a practical arrangement became an enforceable hierarchy. Another explanation emphasises individual choice. Choices matter, and preferences can be genuine while also responding to wages, leave, childcare, or experience of discrimination. The child-penalty literature documents substantial cross-country variation in post-parenthood employment patterns, creating an opportunity to test which constraints and policies account for that variation (Alesina et al., 2013; Haas et al., 2020; Kleven et al., 2025).",
+     {
+      "h3": "10.2 Limitations of the Evidence"
+     },
+     "Burials selectively preserve material evidence. Legal records show what authorities wrote and, in surviving cases, what some people could claim. Surveys depend on how questions are phrased and on who is counted. A pay gap compares distributions and cannot show on its own whether equal work was paid equally. A care statistic based on people already outside the labour force says little about people combining paid work with substantial care. A parliamentary share cannot show whether a representative can set the agenda. The strongest comparison uses each source for the outcome it actually measures (Haas et al., 2020; ILO, 2024; IPU & UN Women, 2026; ONS, 2026).",
+     {
+      "h3": "10.3 Areas of Scholarly Debate"
+     },
+     "Three debates run through the evidence. First, researchers disagree about the weight of agricultural technology relative to inheritance, state formation, and conflict. Second, studies of leadership and implicit bias ask when short-term changes in beliefs produce lasting changes in opportunity. Third, historians and anthropologists debate how far familiar gender categories can travel across languages and periods. Each disagreement suggests a research design, including comparisons within similar agricultural settings, follow-up studies of actual behaviour, and historical work attentive to local categories and translation (Alesina et al., 2013; Beaman et al., 2012; Forscher et al., 2019; Oyěwùmí, 1997)."
+    ]
+   },
+   {
+    "id": "conclusion",
+    "h": "11. Conclusion",
+    "p": [
+     "Sexism has a history because the rules and expectations that sustain it have a history. The Peruvian burial challenges an assumption about early hunting. Evidence from China and Singapore shows how family or employment reform can coexist with inequalities elsewhere in the same society. Research in India shows that exposure to women leaders can change some aspirations and educational outcomes. Cases from the United States and the United Kingdom show how paid work remains sensitive to schedules and the sorting of jobs. Taken together, these findings favour an explanation in which institutions organise opportunity, people learn from the roles they see, and those expectations feed back into the rules.",
+     "The practical question is which process sustains a particular inequality and what evidence would show it had changed. Seat counts answer a question about presence. Pay distributions answer a question about earnings. Time-use, leave uptake, and employment data can show different parts of how care is allocated. Reading those measures together with local history makes it possible to explain why reforms take hold in some places, where they stall, and how people change the institutions they inherit."
+    ]
+   },
+   {
+    "id": "glossary",
+    "h": "Glossary",
+    "p": [
+     {
+      "dl": [
+       [
+        "Benevolent sexism",
+        "Approval or idealisation that rewards conformity to a conventional gender role."
+       ],
+       [
+        "Child penalty",
+        "A persistent change in an employment or earnings outcome after parenthood, typically estimated relative to a comparison trajectory."
+       ],
+       [
+        "Descriptive representation",
+        "The extent to which officeholders share a characteristic with the people they represent."
+       ],
+       [
+        "Gender pay gap",
+        "A difference between men’s and women’s pay distributions. The ONS figure uses median hourly earnings excluding overtime."
+       ],
+       [
+        "Gender schema",
+        "A mental framework that organises and interprets information through gender categories."
+       ],
+       [
+        "Gender socialisation",
+        "The process through which people learn, negotiate, or resist expectations about gender."
+       ],
+       [
+        "Generic masculine",
+        "A masculine form used with the intention of referring to people regardless of gender."
+       ],
+       [
+        "Hostile sexism",
+        "Antagonism toward people perceived to threaten conventional gender roles or male authority."
+       ],
+       [
+        "Implicit bias",
+        "An association inferred from indirect measures, such as performance on a speeded classification task."
+       ],
+       [
+        "Intersectionality",
+        "A framework for examining how systems such as racism and sexism interact to produce distinct experiences."
+       ],
+       [
+        "Matriliny",
+        "Tracing descent or transmitting certain rights through the maternal line."
+       ],
+       [
+        "Patriarchy",
+        "A historically specific institutional pattern in which men disproportionately control important resources or positions of authority."
+       ],
+       [
+        "Role congruity",
+        "The perceived fit between attributes expected of a social group and attributes expected in a particular role."
+       ],
+       [
+        "Semantic derogation",
+        "A shift in use or meaning toward a less valued or more stigmatised sense."
+       ],
+       [
+        "Unpaid care work",
+        "Unpaid activities that support other people, including childcare, eldercare, and related household work."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "appendix-a",
+    "h": "Appendix A. Timeline of Major Historical Developments",
+    "p": [
+     {
+      "table": {
+       "n": "Table A1",
+       "title": "Selected Milestones in Gender, Law, and Political Participation",
+       "head": [
+        "Date",
+        "Place or institution",
+        "Development and significance"
+       ],
+       "rows": [
+        [
+         "c. 9,000 years ago",
+         "Andes, present-day Peru",
+         "Burial evidence associates a female individual with big-game hunting tools (Haas et al., 2020)."
+        ],
+        [
+         "332–30 BCE",
+         "Ptolemaic Egypt",
+         "Demotic contracts document women’s participation in property transactions (Johnson, n.d.)."
+        ],
+        [
+         "1893",
+         "New Zealand",
+         "Women, including Māori women, gained the parliamentary vote (Manatū Taonga Ministry for Culture and Heritage, n.d.)."
+        ],
+        [
+         "1918 and 1928",
+         "United Kingdom",
+         "The 1918 reform enfranchised some women. Equal voting terms with men followed in 1928 (UK Parliament, n.d.)."
+        ],
+        [
+         "1920 and 1965",
+         "United States",
+         "The 19th Amendment barred sex-based denial or abridgment of voting rights. The Voting Rights Act addressed discriminatory barriers, including tests used to exclude Black voters (National Archives, n.d.-a, n.d.-b)."
+        ],
+        [
+         "1950",
+         "China",
+         "The new Marriage Law promoted free choice of spouse and changed formal rules around divorce and family authority (Diamant, 2000)."
+        ],
+        [
+         "1961",
+         "Singapore",
+         "The Women’s Charter followed organised campaigning for changes to civil marriage and other family protections (Chew, 2018)."
+        ],
+        [
+         "1979 and 1995",
+         "United Nations",
+         "The General Assembly adopted CEDAW in 1979. The 1995 Beijing conference adopted a declaration and platform for action (United Nations, 1979, 1995)."
+        ],
+        [
+         "2004",
+         "Morocco",
+         "A revised family code altered marriage and divorce rules and created new implementation questions (VanderMeulen, 2024)."
+        ],
+        [
+         "2014",
+         "Church of England",
+         "Legislation enabling women to become bishops became law (Church of England, 2014)."
+        ],
+        [
+         "2022–2025",
+         "China and Singapore",
+         "China revised its women’s rights law in 2022, effective 2023. Singapore published its white paper in 2022 and expanded government-paid paternity leave in 2025 (Ministry of Justice of the People’s Republic of China, 2023; Ministry of Manpower, n.d.; Ministry of Social and Family Development, 2022)."
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "appendix-b",
+    "h": "Appendix B. Key Sociological Theories",
+    "p": [
+     {
+      "table": {
+       "n": "Table B1",
+       "title": "How Five Sociological Perspectives Approach Gender Inequality",
+       "head": [
+        "Perspective",
+        "Question",
+        "Evidence that could answer it"
+       ],
+       "rows": [
+        [
+         "Conflict theory",
+         "Who controls valued resources and the rules for distributing them?",
+         "Land tenure, political office, security of claims, and investment in Ghana (Conerly et al., 2021; Goldstein & Udry, 2008)."
+        ],
+        [
+         "Structural functionalism",
+         "How do families and institutions organise socially necessary work?",
+         "Care arrangements and parental leave rules (Conerly et al., 2021; Ministry of Manpower, n.d.)."
+        ],
+        [
+         "Symbolic interactionism",
+         "How do people signal, enforce, or resist gender expectations in daily interaction?",
+         "Observations of speech, task assignment, and how others respond (West & Zimmerman, 1987)."
+        ],
+        [
+         "Feminist theory",
+         "How do apparently neutral institutions incorporate unequal assumptions?",
+         "Promotion rules and work schedules where care is unevenly distributed (Acker, 1990)."
+        ],
+        [
+         "Intersectionality",
+         "Whose experiences disappear when institutions use one category at a time?",
+         "Cases involving race and sex in U.S. legal doctrine and migrant care work in Singapore (Crenshaw, 1989; Yeoh et al., 2023)."
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "appendix-c",
+    "h": "Appendix C. Figures, Tables & Infographics",
+    "p": [
+     {
+      "fig": {
+       "id": "figure-c1",
+       "n": "Figure C1",
+       "title": "Women’s Share of Parliamentary Seats Worldwide, 1995–2025",
+       "src": "/img/articles/more-complicated-than-men-are-bad/figure-c1.png",
+       "w": 1560,
+       "h": 624,
+       "alt": "Line chart of the share of parliamentary seats held by women worldwide, rising steadily from 11.3% in 1995 to 13.1% in 2000, 15.7% in 2005, 18.8% in 2010, 22.1% in 2015, 24.9% in 2020 and 27.2% in 2025.",
+       "note": "Global aggregate across lower, single, and upper chambers. Values shown at five-year intervals. The 2025 endpoint is the year-opening snapshot. Source data from IPU (2025, p. 3)."
+      }
+     },
+     {
+      "fig": {
+       "id": "figure-c2",
+       "n": "Figure C2",
+       "title": "Women in Selected National Parliaments, 1 January 2026",
+       "src": "/img/articles/more-complicated-than-men-are-bad/figure-c2.png",
+       "w": 1560,
+       "h": 866,
+       "alt": "Horizontal bar chart of women’s share of seats in the lower or single chamber, with a dashed line at 50% parity: Rwanda 63.8%, Cuba 57.2%, Bolivia 50.8%, Mexico 50.4%, United Arab Emirates 50.0%, Australia 46.0%, New Zealand 45.5%, South Africa 44.8%, Sweden 44.7%, United Kingdom 40.6%, Singapore 32.3%, United States 28.9%, China 26.5%, Japan 15.5%, India 13.8%. The United Kingdom, Singapore, the United States and China are highlighted.",
+       "note": "Share of seats in each lower or single chamber. Teal highlights the four central cases. Countries were selected to show regional variation. The dashed line marks 50%. Source data from IPU and UN Women (2026)."
+      }
+     },
+     {
+      "fig": {
+       "id": "figure-c3",
+       "n": "Figure C3",
+       "title": "Unpaid Care as a Reported Barrier to Labour-Force Participation, 2023",
+       "src": "/img/articles/more-complicated-than-men-are-bad/figure-c3.png",
+       "w": 1560,
+       "h": 694,
+       "alt": "Horizontal bar chart of the share of women outside the labour force who cite care as the reason: Northern Africa 63%, Arab States 59%, Asia and the Pacific 52%, Latin America and the Caribbean 47%, World 45% (highlighted), Europe and Central Asia 21%, Northern America 19%.",
+       "note": "Denominator is women aged 15 or older who were outside the labour force in each area. The bars show selected ILO regions and the global estimate. Globally, 45% of women and 5% of men outside the labour force cited care. Source data from ILO (2024)."
+      }
+     },
+     {
+      "fig": {
+       "id": "figure-c4",
+       "n": "Figure C4",
+       "title": "UK Gender Pay Gap by Employment Status, April 2026",
+       "src": "/img/articles/more-complicated-than-men-are-bad/figure-c4.png",
+       "w": 1560,
+       "h": 464,
+       "alt": "Horizontal bar chart of the UK median hourly gender pay gap in April 2026: all employee jobs 12.3%, full-time 6.8%, part-time −2.1%.",
+       "note": "Difference in median gross hourly earnings excluding overtime, expressed relative to men’s median. A negative value indicates higher median hourly earnings for women within that category. The 2026 estimates are provisional in the cited release. Source data from ONS (2026, Figure 2)."
+      }
+     },
+     {
+      "fig": {
+       "id": "figure-c5",
+       "n": "Figure C5",
+       "title": "How Unequal Care and Leadership Can Reinforce Each Other",
+       "src": "/img/articles/more-complicated-than-men-are-bad/figure-c5.png",
+       "w": 1560,
+       "h": 644,
+       "alt": "Diagram of a four-step loop. 1. Care falls unevenly: households divide unpaid work. 2. Availability is rewarded: promotion favours availability. 3. Leadership skews: fewer carers appear in senior roles. 4. Expectations persist: visible roles shape ideas of fit, which leads back to step 1. A line below reads: Points for change include paid leave and promotion criteria.",
+       "note": "Conceptual diagram developed for this article using Acker (1990), Beaman et al. (2012), and Goldin (2014). Arrows represent proposed mechanisms."
+      }
+     },
+     {
+      "table": {
+       "n": "Table C1",
+       "title": "Comparing Institutional Change Across Countries",
+       "head": [
+        "Setting",
+        "Change or observed mechanism",
+        "Outcome to examine"
+       ],
+       "rows": [
+        [
+         "China",
+         "Revised protections address discrimination in recruitment and employment (Ministry of Justice of the People’s Republic of China, 2023).",
+         "Job-ad language, recruitment decisions, and remedies."
+        ],
+        [
+         "Singapore",
+         "Paid paternity leave expanded for eligible fathers in 2025 (Ministry of Manpower, n.d.).",
+         "Leave uptake, time spent on care, and differences in access."
+        ],
+        [
+         "United States",
+         "Pay can disproportionately reward long or specific hours in some occupations (Goldin, 2014).",
+         "Pay, job retention, and promotion following changes to scheduling."
+        ],
+        [
+         "United Kingdom",
+         "The ONS reports different hourly pay gaps for employee groups (ONS, 2026).",
+         "Trends by hours, occupation, and level of seniority."
+        ],
+        [
+         "India",
+         "Repeated exposure to women leaders changed aspirations and educational outcomes in study villages (Beaman et al., 2012).",
+         "Persistence of the changes and later work opportunities."
+        ],
+        [
+         "Rwanda and Mexico",
+         "Women held at least half the seats in the lower chamber at the start of 2026 (IPU & UN Women, 2026).",
+         "Committee roles, agenda-setting, and legislative outcomes."
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "refs": [
+   "Acker, J. (1990). Hierarchies, jobs, bodies: A theory of gendered organizations. *Gender & Society, 4*(2), 139–158. https://doi.org/10.1177/089124390004002002",
+   "Alesina, A., Giuliano, P., & Nunn, N. (2013). On the origins of gender roles: Women and the plough. *The Quarterly Journal of Economics, 128*(2), 469–530. https://doi.org/10.1093/qje/qjt005",
+   "Beaman, L., Duflo, E., Pande, R., & Topalova, P. (2012). Female leadership raises aspirations and educational attainment for girls: A policy experiment in India. *Science, 335*(6068), 582–586. https://doi.org/10.1126/science.1212382",
+   "Bem, S. L. (1981). Gender schema theory: A cognitive account of sex typing. *Psychological Review, 88*(4), 354–364. https://doi.org/10.1037/0033-295X.88.4.354",
+   "Blackwood, E. (2000). *Webs of power: Women, kin, and community in a Sumatran village.* Rowman & Littlefield. https://books.google.com/books?id=XNFuAAAAMAAJ",
+   "Boserup, E. (1970). *Woman’s role in economic development.* George Allen & Unwin. https://search.worldcat.org/title/82997",
+   "Bussey, K., & Bandura, A. (1999). Social cognitive theory of gender development and differentiation. *Psychological Review, 106*(4), 676–713. https://doi.org/10.1037/0033-295X.106.4.676",
+   "Chew, P. (2018, October). Blazing a trail: The fight for women’s rights in Singapore. *BiblioAsia, 14*(3). https://biblioasia.nlb.gov.sg/all-sections/vol-14-issue-3-oct-dec-2018-blazing-a-trail-fight-for-womens-rights/",
+   "Chiang, M.-H., & Yang, L. (2020). Hanyu nüxing di san rencheng zhidaici “ta” zi de fazhan, shiyong he jiaoxue [The development, function, and teaching of Mandarin third-person female pronoun “ta”]. *Chinese as a Second Language, 55*(2), 91–102. https://doi.org/10.1075/csl.19006.chi",
+   "Church of England. (2014, November 17). *Legislation on women bishops becomes law at General Synod.* https://www.churchofengland.org/news/legislation-women-bishops-becomes-law-general-synod",
+   "Conerly, T. R., Holmes, K., & Tamang, A. L. (2021). *Introduction to sociology 3e.* OpenStax. https://openstax.org/books/introduction-sociology-3e/pages/12-2-gender-and-gender-inequality",
+   "Crenshaw, K. (1989). Demarginalizing the intersection of race and sex: A Black feminist critique of antidiscrimination doctrine, feminist theory and antiracist politics. *University of Chicago Legal Forum, 1989*(1), 139–167. https://chicagounbound.uchicago.edu/uclf/vol1989/iss1/8/",
+   "Diamant, N. J. (2000). *Revolutionizing the family: Politics, love, and divorce in urban and rural China, 1949–1968.* University of California Press. https://doi.org/10.1525/9780520922389",
+   "Eagly, A. H., & Karau, S. J. (2002). Role congruity theory of prejudice toward female leaders. *Psychological Review, 109*(3), 573–598. https://doi.org/10.1037/0033-295X.109.3.573",
+   "Forscher, P. S., Lai, C. K., Axt, J. R., Ebersole, C. R., Herman, M., Devine, P. G., & Nosek, B. A. (2019). A meta-analysis of procedures to change implicit measures. *Journal of Personality and Social Psychology, 117*(3), 522–559. https://doi.org/10.1037/pspa0000160",
+   "Glick, P., & Fiske, S. T. (1996). The Ambivalent Sexism Inventory: Differentiating hostile and benevolent sexism. *Journal of Personality and Social Psychology, 70*(3), 491–512. https://doi.org/10.1037/0022-3514.70.3.491",
+   "Goldin, C. (2014). A grand gender convergence: Its last chapter. *American Economic Review, 104*(4), 1091–1119. https://doi.org/10.1257/aer.104.4.1091",
+   "Goldstein, M., & Udry, C. (2008). The profits of power: Land rights and agricultural investment in Ghana. *Journal of Political Economy, 116*(6), 981–1022. https://doi.org/10.1086/595561",
+   "Greenwald, A. G., & Lai, C. K. (2020). Implicit social cognition. *Annual Review of Psychology, 71*, 419–445. https://doi.org/10.1146/annurev-psych-010419-050837",
+   "Gygax, P., Gabriel, U., Sarrasin, O., Oakhill, J., & Garnham, A. (2008). Generically intended, but specifically interpreted: When beauticians, musicians, and mechanics are all men. *Language and Cognitive Processes, 23*(3), 464–485. https://doi.org/10.1080/01690960701702035",
+   "Haas, R., Watson, J., Buonasera, T., Southon, J., Chen, J. C., Noe, S., Smith, K., Llave, C. V., Eerkens, J., & Parker, G. (2020). Female hunters of the early Americas. *Science Advances, 6*(45), Article eabd0310. https://doi.org/10.1126/sciadv.abd0310",
+   "Human Rights Watch. (2018, April 23). *“Only men need apply”: Gender discrimination in job advertisements in China.* https://www.hrw.org/report/2018/04/23/only-men-need-apply/gender-discrimination-job-advertisements-china",
+   "Inter-Parliamentary Union. (2025). *Women in parliament: 1995–2025.* https://www.ipu.org/resources/publications/reports/2025-03/women-in-parliament-1995-2025",
+   "Inter-Parliamentary Union. (2026, March 6). *Women’s representation in parliament sees sluggish gains.* https://www.ipu.org/news/press-releases/2026-03/womens-representation-in-parliament-sees-sluggish-gains",
+   "Inter-Parliamentary Union & UN Women. (2026). *Women in politics: 2026* [Infographic]. https://www.ipu.org/resources/publications/infographics/2026-03/women-in-politics-2026",
+   "International Labour Organization. (2024, October 29). *Unpaid care work prevents 708 million women from participating in the labour market.* https://www.ilo.org/resource/news/unpaid-care-work-prevents-708-million-women-participating-labour-market",
+   "John Paul II. (1994, May 22). *Ordinatio sacerdotalis* [Apostolic letter]. Holy See. https://www.vatican.va/content/john-paul-ii/en/apost_letters/1994/documents/hf_jp-ii_apl_19940522_ordinatio-sacerdotalis.html",
+   "Johnson, J. H. (n.d.). *Women’s legal rights in ancient Egypt.* University of Chicago. https://fathom.lib.uchicago.edu/1/777777190170/",
+   "Kleven, H., Landais, C., & Leite-Mariante, G. (2025). The child penalty atlas. *The Review of Economic Studies, 92*(5), 3174–3207. https://doi.org/10.1093/restud/rdae104",
+   "Lerner, G. (1986). *The creation of patriarchy.* Oxford University Press. https://search.worldcat.org/title/13323175",
+   "Manatū Taonga Ministry for Culture and Heritage. (n.d.). *Women win the right to vote.* NZ History. https://nzhistory.govt.nz/womens-suffrage-day",
+   "Ministry of Justice of the People’s Republic of China. (2023, December 15). *Law of the People’s Republic of China on the Protection of Rights and Interests of Women.* https://en.moj.gov.cn/2023-12/15/c_948362.htm",
+   "Ministry of Manpower. (n.d.). *Paternity leave.* https://www.mom.gov.sg/employment-practices/leave/paternity-leave",
+   "Ministry of Social and Family Development. (2022). *White paper on Singapore women’s development.* https://www.msf.gov.sg/docs/default-source/celebrating-sg-women-document/white-paper-on-singapore-womens-development.pdf",
+   "National Archives. (n.d.-a). *19th Amendment to the U.S. Constitution: Women’s right to vote (1920).* https://www.archives.gov/milestone-documents/19th-amendment",
+   "National Archives. (n.d.-b). *Voting Rights Act (1965).* https://www.archives.gov/milestone-documents/voting-rights-act",
+   "Office for National Statistics. (2026, October 22). *Gender pay gap in the UK: 2026.* https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/bulletins/genderpaygapintheuk/2026",
+   "Oyěwùmí, O. (1997). *The invention of women: Making an African sense of Western gender discourses.* University of Minnesota Press. https://www.jstor.org/stable/10.5749/j.ctttt0vh.9",
+   "Pew Research Center. (2016, March 22). *The gender gap in religion around the world.* https://www.pewresearch.org/religious-landscape-study/2016/03/22/the-gender-gap-in-religion-around-the-world/",
+   "Schulz, M. R. (1975). The semantic derogation of woman. In B. Thorne & N. Henley (Eds.), *Language and sex: Difference and dominance* (pp. 64–75). Newbury House.",
+   "Schüssler Fiorenza, E. (1983). *In memory of her: A feminist theological reconstruction of Christian origins.* Crossroad.",
+   "Sczesny, S., Formanowicz, M., & Moser, F. (2016). Can gender-fair language reduce gender stereotyping and discrimination? *Frontiers in Psychology, 7*, Article 25. https://doi.org/10.3389/fpsyg.2016.00025",
+   "UK Parliament. (n.d.). *Equal Franchise Act 1928.* https://www.parliament.uk/about/living-heritage/transformingsociety/electionsvoting/womenvote/parliamentary-collections/collections-the-vote-and-after/equal-franchise-act-1928/",
+   "United Nations. (n.d.). *Gender-inclusive language.* https://www.un.org/en/gender-inclusive-language/index.shtml",
+   "United Nations. (1979, December 18). *Convention on the Elimination of All Forms of Discrimination against Women.* https://legal.un.org/avl/ha/cedaw/cedaw.html",
+   "United Nations. (1995). *Beijing Declaration and Platform for Action.* https://www.unwomen.org/sites/default/files/Headquarters/Attachments/Sections/CSW/PFA_E_Final_WEB.pdf",
+   "VanderMeulen, I. (2024, July). *The opposition effect: Islamism and women’s rights in the midst of Morocco’s Family Code reform* (Middle East Brief No. 159). Crown Center for Middle East Studies, Brandeis University. https://www.brandeis.edu/crown/publications/middle-east-briefs/meb159.html",
+   "Wadud, A. (1999). *Qur’an and woman: Rereading the sacred text from a woman’s perspective.* Oxford University Press. https://books.google.com/books?id=BC97lcIBAncC",
+   "West, C., & Zimmerman, D. H. (1987). Doing gender. *Gender & Society, 1*(2), 125–151. https://doi.org/10.1177/0891243287001002002",
+   "Yeoh, B. S. A., Liew, J. A., Ho, E. L.-E., & Huang, S. (2023). Migrant domestic workers and the household division of intimate labour: Reconfiguring eldercare relations in Singapore. *Gender, Place & Culture, 30*(5), 619–637. https://doi.org/10.1080/0966369X.2021.1956435"
+  ],
+  "pdf": "/pdf/more-complicated-than-men-are-bad.pdf",
+  "mins": 25
+ },
  "letters-to-humanity-1": {
   "title": "Letters to Humanity #1: Memento Vivere",
   "standfirst": "It has become a rarity to live without incessant self-interrogation. A letter on confidence, intuition and remembering the self you began with.",

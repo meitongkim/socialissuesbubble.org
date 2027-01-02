@@ -18,7 +18,7 @@ var T = {}; TOPICS.forEach(function (t) { T[t.id] = t; });
 var ESSAY = REAL_ESSAYS['grammar-of-power'];
 function realPub(id, o) {
   var d = REAL_ESSAYS[id];
-  return Object.assign({ id: id, kind: 'perspectives', pub: 'perspectives', title: d.title, standfirst: d.standfirst || undefined, author: o.authors[0], mins: d.mins, date: d.date, iso: d.iso, format: d.format, real: true, body: d.sections, res: d.resources,
+  return Object.assign({ id: id, kind: 'perspectives', pub: 'perspectives', title: d.title, standfirst: d.standfirst || undefined, author: o.authors[0], mins: d.mins, date: d.date, iso: d.iso, format: d.format, real: true, body: d.sections, res: d.resources, refs: d.refs, pdf: d.pdf,
     caption: 'From the SIB° Issue Universe: ' + o.art + '.', source: 'First published in the SIB° newsletter on Substack, ' + d.date + '.' }, o);
 }
 var PEOPLE = [
@@ -38,6 +38,7 @@ var P = {}; PEOPLE.forEach(function (p) { P[p.id] = p; });
 
 var PUBS = [
   // Real posts from SIB°'s Substack, newest first. Text as published; Substack sign-up and invitation blocks removed.
+  realPub('more-complicated-than-men-are-bad', { topics: ['inequality', 'human-rights', 'culture', 'governance'], authors: ['contributor-mei-tong'], img: { tone: 'lilac' }, art: 'Inequality', source: 'Published on socialissuesbubble.org, 2 January 2027. A PDF edition with the original page layout is available to download.' }),
   realPub('where-words-breathe', { topics: ['culture', 'identity', 'education'], authors: ['contributor-mei-tong'], img: { tone: 'lilac' }, art: 'Culture', source: 'Published on socialissuesbubble.org, 6 December 2026.' }),
   realPub('end-of-wonder', { topics: ['education', 'technology', 'media', 'youth', 'culture'], authors: ['contributor-mei-tong'], img: { tone: 'blue' }, art: 'Education', source: 'Published on socialissuesbubble.org, 6 December 2026.' }),
   realPub('spirituality', { topics: ['identity', 'culture', 'healthcare'], authors: ['contributor-ryna', 'contributor-mei-tong'], img: { tone: 'blue' }, art: 'Identity' }),

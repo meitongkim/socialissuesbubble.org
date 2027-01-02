@@ -1528,7 +1528,8 @@ function Article(p) {
               h('span', null, h('span', { className: 'byline__name' }, aus.map(function (x, i) { return h(F, { key: x.id }, i ? (i === aus.length - 1 ? ' and ' : ', ') : '', h('a', { href: personHref(x.id) }, x.name)); })), h('span', { className: 'sib-meta' }, 'Perspectives' + (a.format ? ' · ' + a.format : ''))))
             : h('a', { className: 'byline__who', href: personHref(au.id) }, h(Avatar, { name: au.name, text: au.name.split(' ').pop(), size: 44, className: 'byline__av' }), h('span', null, h('span', { className: 'byline__name' }, au.name), h('span', { className: 'sib-meta' }, au.role))),
           h('p', { className: 'sib-meta byline__dates' }, h('span', null, 'Published ', h('time', { dateTime: real ? a.iso : undefined }, a.date)), !real && h('span', null, 'Updated ', h('time', null, '[Date]')), h('span', null, (isEpisode ? a.mins + ' min listen' : a.mins + ' min read'))),
-          h(Share, null))),
+          h(Share, null)),
+        real && a.pdf && h('p', { className: 'article__pdf' }, h(S.Button, { variant: 'secondary', size: 's', icon: 'download', href: a.pdf, download: '', type: 'application/pdf' }, 'Download PDF'))),
       isEpisode ? h('div', { className: 'article__player' }, h(S.AudioPlayer, { kicker: 'The Bubble Podcast · Ep. ' + a.ep, art: epArt(a.id), title: a.title, duration: a.mins * 60, transcriptHref: '#transcript' }))
         : COVERS[a.id] ? h(S.ImageFigure, Object.assign({ ratio: '16 / 9', tone: a.img.tone, shape: a.kind === 'perspectives' && !ART[a.id] ? 'arch' : 'rect', eager: true, caption: real ? a.caption : 'Sample cover · concept illustration generated for layout, to be replaced by commissioned artwork.', credit: real ? 'Illustration: SIB°' : 'Illustration: [Artist] for SIB°', className: 'article__hero' }, coverImg(a.id, '16 / 9', '(min-width: 1280px) 1200px, 100vw')))
         : real ? h(S.ImageFigure, { ratio: '16 / 9', tone: a.img.tone, shape: a.kind === 'perspectives' ? 'arch' : 'rect', alt: '', label: 'SIB° ' + (a.format || 'Perspectives'), className: 'article__hero' })
@@ -1537,7 +1538,7 @@ function Article(p) {
         toc.length ? h('nav', { className: 'toc', 'aria-label': 'On this page' }, h('p', { className: 'sib-meta' }, isEpisode ? 'Chapters' : 'On this page'), h('ol', null, toc.map(function (t) { return h('li', { key: t[0] }, h('a', { href: '#' + t[0] }, t[1])); }))) : h('div', { className: 'toc toc--empty', 'aria-hidden': 'true' }),
         h('div', { className: 'sib-prose article__body', id: isEpisode ? 'transcript' : undefined },
           a.body ? RealBody(a) : isDialogue ? DialogueBody() : EssayBody(a, isEpisode),
-          real ? h(F, null, a.refs && h(References, { items: a.refs }), a.res && h(Resources, { groups: a.res }), h('p', { className: 'article__source sib-meta' }, a.source, a.note && h('span', { className: 'article__note' }, ' ' + a.note))) : h(F, null,
+          real ? h(F, null, a.refs && h(References, { items: a.refs }), a.pdf && h('p', { className: 'article__pdf article__pdf--end' }, h(S.Button, { variant: 'secondary', icon: 'download', href: a.pdf, download: '', type: 'application/pdf' }, 'Download the PDF edition')), a.res && h(Resources, { groups: a.res }), h('p', { className: 'article__source sib-meta' }, a.source, a.note && h('span', { className: 'article__note' }, ' ' + a.note))) : h(F, null,
           h(S.Notice, { tone: 'info', word: 'Correction', title: 'Sample correction notice.' }, h('p', null, 'An earlier version of this piece gave the wrong [detail]. This was corrected on [date]. Read our ', h('a', { href: '#standards' }, 'corrections policy'), '.')),
           h(S.Footnotes, { items: ['[Author], [Title] ([Publisher], [Year]).', '[Dataset name], [table or page], [Year].', '[Interview with the author, date]. Quoted with permission.'] }),
           h('section', { className: 'refs', 'aria-labelledby': 'refs-h' }, h('h2', { id: 'refs-h', className: 'sib-footnotes__title' }, 'References'), h('ul', null, h('li', null, '[Reference 1, full citation]'), h('li', null, '[Reference 2, full citation]')))),
@@ -1579,6 +1580,16 @@ function RealBody(a) {
       else if (t.ul) out.push(h('ul', { key: k }, t.ul.map(function (x, j) { return h('li', { key: j }, x); })));
       else if (t.q) out.push(h('blockquote', { key: k, className: 'article__quote' }, h('p', null, '“' + t.q + '”'), t.cite && h('p', { className: 'sib-meta' }, '— ', h('cite', null, t.cite))));
       else if (t.sign) out.push(h('p', { key: k, className: 'article__sign' }, t.sign));
+      else if (t.dl) out.push(h('dl', { key: k, className: 'article__glossary' }, t.dl.map(function (d, j) { return h(F, { key: j }, h('dt', null, d[0]), h('dd', null, d[1])); })));
+      else if (t.table) out.push(h('figure', { key: k, className: 'prose-wide article__table', id: t.table.n.toLowerCase().replace(' ', '-') },
+        h('figcaption', null, h('span', { className: 'article__fign' }, t.table.n), h('span', { className: 'article__figt' }, t.table.title)),
+        h('div', { className: 'article__tablewrap', tabIndex: 0, role: 'region', 'aria-label': t.table.n + ': ' + t.table.title },
+          h('table', null, h('thead', null, h('tr', null, t.table.head.map(function (c, j) { return h('th', { key: j, scope: 'col' }, c); }))),
+            h('tbody', null, t.table.rows.map(function (r, j) { return h('tr', { key: j }, r.map(function (c, m) { return m === 0 ? h('th', { key: m, scope: 'row' }, c) : h('td', { key: m }, c); })); }))))));
+      else if (t.fig) out.push(h('figure', { key: k, className: 'prose-wide article__fig', id: t.fig.id },
+        h('figcaption', { className: 'article__figcap' }, h('span', { className: 'article__fign' }, t.fig.n), h('span', { className: 'article__figt' }, t.fig.title)),
+        h('img', { src: t.fig.src, alt: t.fig.alt, width: t.fig.w, height: t.fig.h, loading: 'lazy', decoding: 'async' }),
+        t.fig.note && h('p', { className: 'article__fignote' }, h('em', null, 'Note. '), t.fig.note)));
     });
   });
   return out;
